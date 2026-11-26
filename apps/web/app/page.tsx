@@ -112,6 +112,55 @@ export default function Home() {
         <DeckGrid decks={decks} limit={12} />
       </section>
 
+      <section className="mx-auto mt-24 max-w-6xl px-4 sm:px-6" aria-labelledby="start">
+        <h2 id="start" className="mb-8 text-[clamp(2rem,5vw,2.75rem)] font-extrabold">Where are you starting?</h2>
+        <ul className="grid gap-4 md:grid-cols-3">
+          {[
+            {
+              who: "Back after a break",
+              need: "Find out which of your old cards still count, see what decks look like now, and pick one to aim for.",
+              links: [
+                ["/rotation", "Check your old cards"],
+                ["/learn#back-after-a-break", "Catch-up videos"],
+                ["/guides/what-is-winning-pokemon-tcg-right-now", "What's winning now"],
+              ],
+            },
+            {
+              who: "Playing League on a budget",
+              need: "Get your next buy in order for your money, and learn the deck you'll face every week.",
+              links: [
+                ["/plan", "Plan your next buy"],
+                ["/guides/how-to-beat-dragapult-ex", "How to beat Dragapult"],
+                ["/guides/best-budget-pokemon-decks", "Cheapest winning decks"],
+              ],
+            },
+            {
+              who: "Helping a kid start",
+              need: "Learn the rules free, turn their pile of cards into a deck that works, and skip the packs.",
+              links: [
+                ["/learn#start-here", "Learn-the-rules videos"],
+                ["/guides/kid-got-pokemon-cards-now-what", "From a pile to a deck"],
+                ["/guides/packs-vs-singles-cheapest-way-to-build", "Packs or singles?"],
+              ],
+            },
+          ].map((p) => (
+            <li key={p.who} className="rounded-[16px] bg-shelf p-5 ring-1 ring-trim/70">
+              <h3 className="text-[22px] font-extrabold">{p.who}</h3>
+              <p className="mt-1.5 text-[15px] text-ink-soft">{p.need}</p>
+              <ul className="mt-4 space-y-1">
+                {p.links.map(([href, label]) => (
+                  <li key={href}>
+                    <Link href={href!} className="inline-flex min-h-10 items-center gap-1 font-bold text-ink underline decoration-trim-dark decoration-2 underline-offset-4 hover:decoration-ink">
+                      {label} <ArrowRight width={15} height={15} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="mx-auto mt-24 max-w-6xl px-4 sm:px-6" aria-labelledby="how">
         <h2 id="how" className="mb-8 text-[clamp(2rem,5vw,2.75rem)] font-extrabold">How it works</h2>
         <ol className="grid gap-8 md:grid-cols-3">

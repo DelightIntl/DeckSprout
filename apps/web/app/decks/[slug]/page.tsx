@@ -9,6 +9,10 @@ import { DeckAnatomy } from "@/components/DeckAnatomy";
 import { featuredDeck, metaAverages, planFromScratch, toPayload } from "@/lib/deck-payload";
 import { money } from "@/lib/money";
 import { ROLE_CHIP } from "@/lib/roles";
+import { guidesForDeck } from "@/lib/guides";
+import { videosForDeck } from "@/lib/videos";
+import { GuideCard } from "@/components/GuideCard";
+import { VideoCard } from "@/components/VideoCard";
 import { absoluteUrl } from "@/lib/site";
 
 export const revalidate = 86400;
@@ -41,6 +45,8 @@ export default async function DeckPage({ params }: { params: P }) {
   const f = featuredDeck(slug)!;
   const pb = f.playbook;
   const avg = metaAverages();
+  const deckGuides = guidesForDeck(slug);
+  const videos = videosForDeck(slug);
   const tiers = TIERS.map((b) => ({ budget: b, plan: planFromScratch(d, b) }));
   const playable = f.playableCost;
   const groups = (["Pokemon", "Trainer", "Energy"] as const).map((c) => ({
@@ -112,7 +118,13 @@ export default async function DeckPage({ params }: { params: P }) {
             <Link href={`/plan?deck=${d.slug}`} className="btn btn-primary">
               Plan it with what you own <ArrowRight />
             </Link>
-            <a href="#list" className="btn btn-quiet">See all 60 cards</a>
+            {deckGuides[0] ? (
+              <Link href={`/guides/${deckGuides[0].slug}`} className="btn btn-quiet">
+                Read the full guide
+              </Link>
+            ) : (
+              <a href="#list" className="btn btn-quiet">See all 60 cards</a>
+            )}
           </div>
           <p className="text-[13px] text-ink-muted">
             Built from {d.lists} top-16 lists · updated {updated} · prices are TCGplayer market, cheapest legal print.
@@ -163,6 +175,30 @@ export default async function DeckPage({ params }: { params: P }) {
               <p className="text-ink-soft">{pb.budgetTip}</p>
             </div>
           </div>
+        </section>
+      ) : null}
+
+      {deckGuides.length || videos.length ? (
+        <section className="mt-20" aria-labelledby="learn">
+          <h2 id="learn" className="mb-6 text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold">Learn {d.name}</h2>
+          {deckGuides.length ? (
+            <ul className="mb-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
+              {deckGuides.map((g) => (
+                <li key={g.slug}>
+                  <GuideCard guide={g} />
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {videos.length ? (
+            <ul className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+              {videos.map((v) => (
+                <li key={v.key}>
+                  <VideoCard v={v} />
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </section>
       ) : null}
 

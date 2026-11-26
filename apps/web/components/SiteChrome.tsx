@@ -8,6 +8,7 @@ const NAV = [
   { href: "/cards", label: "Card checker" },
   { href: "/rotation", label: "Rotation" },
   { href: "/guides", label: "Guides" },
+  { href: "/learn", label: "Learn" },
 ];
 
 function Wordmark() {
@@ -88,6 +89,7 @@ export function SiteFooter() {
         <nav aria-label="Learn" className="flex flex-col gap-1 text-[15px]">
           <span className="mb-1 font-bold text-ink">Learn</span>
           <Link href="/guides" className="text-ink-soft hover:text-ink">Guides</Link>
+          <Link href="/learn" className="text-ink-soft hover:text-ink">Video playlists</Link>
           <Link href="/about" className="text-ink-soft hover:text-ink">How the rankings work</Link>
         </nav>
       </div>

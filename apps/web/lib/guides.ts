@@ -16,6 +16,11 @@ export interface GuideMeta {
   /** Card shown as the guide's cover. */
   cover: string | null;
   tags: string[];
+  /** Deck slug this guide is about; links the guide and the deck page both ways. */
+  deck: string | null;
+  /** Who it's for: new, returning, parent, competitive. */
+  audience: string | null;
+  references: { title: string; url: string }[];
 }
 
 const DIR = join(process.cwd(), "content", "guides");
@@ -35,6 +40,9 @@ function read(file: string): { meta: GuideMeta; body: string } {
       faq: Array.isArray(data.faq) ? (data.faq as GuideMeta["faq"]) : [],
       cover: data.cover ? String(data.cover) : null,
       tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
+      deck: data.deck ? String(data.deck) : null,
+      audience: data.audience ? String(data.audience) : null,
+      references: Array.isArray(data.references) ? (data.references as GuideMeta["references"]) : [],
     },
     body: content,
   };
@@ -57,4 +65,9 @@ export function getGuide(slug: string): { meta: GuideMeta; body: string } | null
   } catch {
     return null;
   }
+}
+
+/** Guides about one deck, newest first. */
+export function guidesForDeck(slug: string): GuideMeta[] {
+  return listGuides().filter((g) => g.deck === slug);
 }

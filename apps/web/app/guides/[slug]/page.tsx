@@ -7,7 +7,8 @@ import { guideComponents } from "@/components/GuideBlocks";
 import { JsonLd, breadcrumbs, faqPage } from "@/components/JsonLd";
 import { CardTile } from "@/components/CardTile";
 import { Tag } from "@/components/Tag";
-import { slipFor } from "@deck60/catalog";
+import { getDeck, slipFor } from "@deck60/catalog";
+import { GuideCard } from "@/components/GuideCard";
 import { getGuide, listGuides } from "@/lib/guides";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
@@ -38,6 +39,15 @@ export default async function GuidePage({ params }: { params: P }) {
   if (!g) notFound();
   const { default: Content } = await evaluate(g.body, { ...runtime, baseUrl: import.meta.url });
   const url = absoluteUrl(`/guides/${g.meta.slug}`);
+  const deck = g.meta.deck ? getDeck(g.meta.deck) : null;
+  const all = listGuides().filter((x) => x.slug !== g.meta.slug);
+  const related = [
+    ...all.filter((x) => (g.meta.deck && x.deck === g.meta.deck) || (g.meta.audience && x.audience === g.meta.audience)),
+    ...all.filter((x) => x.tags[0] && x.tags[0] === g.meta.tags[0]),
+    ...all,
+  ]
+    .filter((x, i, arr) => arr.findIndex((y) => y.slug === x.slug) === i)
+    .slice(0, 3);
 
   return (
     <article className="mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 md:pt-12">
@@ -53,6 +63,7 @@ export default async function GuidePage({ params }: { params: P }) {
             author: { "@type": "Organization", name: g.meta.author },
             publisher: { "@type": "Organization", name: siteConfig.name },
             mainEntityOfPage: url,
+            ...(g.meta.references.length ? { citation: g.meta.references.map((r) => ({ "@type": "CreativeWork", name: r.title, url: r.url })) } : {}),
           },
           breadcrumbs([
             { name: "Guides", url: absoluteUrl("/guides") },
@@ -73,7 +84,25 @@ export default async function GuidePage({ params }: { params: P }) {
         </p>
         <p className="text-[14px] text-ink-muted">
           By {g.meta.author} · updated {fmt(g.meta.updated)}
+          {g.meta.references.length ? (
+            <>
+              {" · "}
+              <a href="#sources" className="underline decoration-trim-dark underline-offset-4">
+                {g.meta.references.length} sources
+              </a>
+            </>
+          ) : null}
         </p>
+        {deck ? (
+          <p className="flex flex-wrap gap-x-5 gap-y-1 text-[15px] font-bold">
+            <Link href={`/decks/${deck.slug}`} className="text-ink underline decoration-trim-dark decoration-2 underline-offset-4">
+              {deck.name}: list, costs and game plan
+            </Link>
+            <Link href={`/plan?deck=${deck.slug}`} className="text-ink-soft underline decoration-trim decoration-2 underline-offset-4 hover:text-ink">
+              Plan it with your cards
+            </Link>
+          </p>
+        ) : null}
       </header>
       {g.meta.cover ? (
         <div className="hidden md:col-span-3 md:col-start-10 md:block">
@@ -95,6 +124,35 @@ export default async function GuidePage({ params }: { params: P }) {
               </div>
             ))}
           </dl>
+        </section>
+      ) : null}
+      {g.meta.references.length ? (
+        <section id="sources" className="mt-14 max-w-3xl scroll-mt-24" aria-labelledby="sources-h">
+          <h2 id="sources-h" className="mb-3 text-[22px] font-extrabold">Sources</h2>
+          <ol className="list-decimal space-y-1.5 pl-5 text-[15px] text-ink-soft">
+            {g.meta.references.map((r) => (
+              <li key={r.url}>
+                <a href={r.url} rel="noopener nofollow" target="_blank" className="text-ink underline decoration-trim-dark underline-offset-4 hover:decoration-ink">
+                  {r.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-3 text-[13px] text-ink-muted">
+            Results and percentages are as reported by these sources on the date above. Check the official Play! Pokémon results before relying on them.
+          </p>
+        </section>
+      ) : null}
+      {related.length ? (
+        <section className="mt-16" aria-labelledby="related">
+          <h2 id="related" className="mb-6 text-[22px] font-extrabold">Keep reading</h2>
+          <ul className="grid gap-x-10 gap-y-10 md:grid-cols-3">
+            {related.map((r) => (
+              <li key={r.slug}>
+                <GuideCard guide={r} />
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
     </article>

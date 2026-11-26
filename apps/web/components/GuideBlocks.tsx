@@ -2,6 +2,8 @@ import Link from "next/link";
 import { deckProfile, getCard, getDeck, getDecks, getFormat, slipFor } from "@deck60/catalog";
 import { deckSummaries, metaAverages } from "@/lib/deck-payload";
 import { CardTile } from "./CardTile";
+import { VideoCard } from "./VideoCard";
+import { video as getVideo } from "@/lib/videos";
 import { money } from "@/lib/money";
 import { CardSearch } from "./CardSearch";
 import { ArrowRight } from "./Icons";
@@ -177,4 +179,41 @@ export function EvolutionLines() {
   );
 }
 
-export const guideComponents = { LegalMarks, CheckCard, PlanDeck, CheapestDecks, CardRow, StapleCards, DeckRatios, EvolutionLines };
+/** One curated YouTube video (must be listed in content/videos.json). */
+export function Video({ id }: { id: string }) {
+  const v = getVideo(id);
+  if (!v) return null;
+  return (
+    <div className="not-prose my-8 max-w-xl">
+      <VideoCard v={v} />
+    </div>
+  );
+}
+
+/** A results table for a guide: rows of [label, value...]. */
+export function Results({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <div className="not-prose my-8 overflow-x-auto">
+      <table className="num w-full min-w-[480px] border-collapse text-left text-[15px]">
+        <thead>
+          <tr className="border-b-2 border-ink">
+            {head.map((h) => (
+              <th key={h} scope="col" className="py-2 pr-4 font-bold">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.join("|")} className="border-b border-rule">
+              {r.map((c, i) => (
+                <td key={i} className={`py-2 pr-4 ${i === 0 ? "font-semibold text-ink" : "text-ink-soft"}`}>{c}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export const guideComponents = { LegalMarks, CheckCard, PlanDeck, CheapestDecks, CardRow, StapleCards, DeckRatios, EvolutionLines, Video, Results };

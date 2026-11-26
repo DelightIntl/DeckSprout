@@ -7,7 +7,7 @@ export const revalidate = 86400;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const fixed = ["/", "/plan", "/decks", "/cards", "/rotation", "/guides", "/about"].map((p) => ({
+  const fixed = ["/", "/plan", "/decks", "/cards", "/rotation", "/guides", "/learn", "/about"].map((p) => ({
     url: absoluteUrl(p),
     lastModified: now,
     changeFrequency: "daily" as const,
