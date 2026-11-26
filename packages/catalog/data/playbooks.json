@@ -1,0 +1,161 @@
+{
+  "$comment": "Editorial game plans per deck slug. Written from the winning lists and card data; every entry needs a review by an active player before launch (set reviewedBy). Keep claims about card text general; the card page is the authority.",
+  "playbooks": {
+    "dragapult-ex": {
+      "tagline": "Spread damage across the bench, then take two prizes at a time.",
+      "bestFor": "Players who like planning a few turns ahead",
+      "difficulty": "Medium",
+      "plan": [
+        { "when": "Turn 1", "do": "Play Buddy-Buddy Poffin for two Dreepy and bench Budew if you have it. Put as many Dreepy down as you can: every one is a future Dragapult ex." },
+        { "when": "Turn 2", "do": "Evolve into Drakloak and use Recon Directive to dig for the next piece. Attach Energy to the Dreepy or Drakloak that will become your first Dragapult ex." },
+        { "when": "Turn 3 on", "do": "Evolve into Dragapult ex and attack with Phantom Dive for 200, placing damage counters on the opponent's Bench to set up knockouts on the following turns. Use Boss's Orders to pull up the damaged Pokémon you can finish." }
+      ],
+      "strengths": ["Takes prizes from the Bench, so the opponent can't hide damaged Pokémon", "Recon Directive makes it consistent once Drakloak is in play"],
+      "watchOut": ["Slow if you can't find Dreepy on turn 1", "Fighting-type decks hit it for weakness"],
+      "budgetTip": "The 4-4-3 Dragapult line and the Poffins are the whole engine. Buy them first; Crushing Hammer and Risky Ruins can wait."
+    },
+    "mega-rayquaza-ex": {
+      "tagline": "Big Basic attackers fed by Energy from the discard pile.",
+      "bestFor": "Players who want simple, aggressive turns",
+      "difficulty": "Easy",
+      "plan": [
+        { "when": "Turn 1", "do": "Bench Mega Kangaskhan ex and Latias ex, and start discarding Fire and Lightning Energy with Ultra Ball so the deck has fuel later." },
+        { "when": "Turn 2", "do": "Use Cyrano to grab the Pokémon ex you need, then Energy Switch and the Stadium to power Mega Rayquaza ex quickly." },
+        { "when": "Turn 3 on", "do": "Attack with Storm Emerald, which scales with the Energy you commit. Use Boss's Orders to take the two-prize targets first." }
+      ],
+      "strengths": ["Every Pokémon is a Basic, so setup rarely fails", "Hits very hard once Energy is flowing"],
+      "watchOut": ["Gives up two prizes per knockout", "Needs a lot of Energy: running out mid-game loses"],
+      "budgetTip": "The Basic Energy is almost free. Spend on Mega Rayquaza ex and Mega Kangaskhan ex, then Energy Switch."
+    },
+    "basic-box-m": {
+      "tagline": "A toolbox of Basic Pokémon ex: pick the right attacker for each matchup.",
+      "bestFor": "Players who like adapting to the opponent",
+      "difficulty": "Hard",
+      "plan": [
+        { "when": "Turn 1", "do": "Bench two or three Pokémon ex and attach Energy. Use Area Zero Underdepths for extra Bench space." },
+        { "when": "Turn 2", "do": "Find the attacker that hits the opponent's weakness with Crispin or Cyrano and move Energy with Energy Switch." },
+        { "when": "Turn 3 on", "do": "Trade knockouts with the attacker that suits each target, and keep a second one powered on the Bench." }
+      ],
+      "strengths": ["No evolutions, so no bricked Stage 2s", "Has an answer to most decks"],
+      "watchOut": ["Many single copies makes it expensive to build fully", "Every knockout gives up two prizes"],
+      "budgetTip": "Start with Mega Kangaskhan ex, Meowth ex and the Energy; add the single-copy attackers one at a time."
+    },
+    "ogerpon-meganium-hydrapple": {
+      "tagline": "Grass Energy everywhere, then one huge attack per turn.",
+      "bestFor": "Players who enjoy building a board",
+      "difficulty": "Medium",
+      "plan": [
+        { "when": "Turn 1", "do": "Bench Teal Mask Ogerpon ex, Chikorita and Applin. Forest of Vitality lets Grass Pokémon evolve on the turn they come down." },
+        { "when": "Turn 2", "do": "Evolve into Meganium and Hydrapple ex and attach Grass Energy every turn with Teal Dance, drawing cards as you go." },
+        { "when": "Turn 3 on", "do": "Attack with Myriad Leaf Shower, which grows with the Energy on both Active Pokémon. Hydrapple ex is the backup attacker when Ogerpon goes down." }
+      ],
+      "strengths": ["Draws extra cards every turn through Teal Dance", "Very hard to run out of Energy with 13 Grass Energy"],
+      "watchOut": ["Fire-type attackers hit it for weakness", "Needs both Stage 2 lines to reach full power"],
+      "budgetTip": "Grass Energy and Forest of Vitality are cheap. Buy 4 Teal Mask Ogerpon ex first; it's the expensive card."
+    },
+    "n-zoroark": {
+      "tagline": "Draw through your deck, then borrow the best attack on your Bench.",
+      "bestFor": "Players who like flexible, combo turns",
+      "difficulty": "Medium",
+      "plan": [
+        { "when": "Turn 1", "do": "Play Buddy-Buddy Poffin for N's Zorua and get Darkness Energy into the discard pile so N's PP Up can recover it later." },
+        { "when": "Turn 2", "do": "Evolve into N's Zoroark ex and use Trade to discard a card and draw more. Power up N's Zekrom on the Bench." },
+        { "when": "Turn 3 on", "do": "Attack with Night Joker to use an attack from your Benched N's Pokémon, picking the right damage for each target." }
+      ],
+      "strengths": ["Trade gives a draw every turn", "Can change attack each turn to fit the target"],
+      "watchOut": ["Grass and Fighting attackers can knock out Zoroark ex in one hit", "Uses a lot of Bench space"],
+      "budgetTip": "4 N's Zorua and 4 N's Zoroark ex first, then N's PP Up. The N's Castle Stadium can wait."
+    },
+    "slowking-scr": {
+      "tagline": "Stack the top of your deck and attack with Stage 1s.",
+      "bestFor": "Experienced players who enjoy control",
+      "difficulty": "Hard",
+      "plan": [
+        { "when": "Turn 1", "do": "Bench Slowpoke and set up Academy at Night so you can put a card back on top of your deck each turn." },
+        { "when": "Turn 2", "do": "Evolve into Slowking and use Ciphermaniac's Codebreaking to choose the next cards you draw." },
+        { "when": "Turn 3 on", "do": "Attack with Slowking while controlling which cards you draw next. Latias ex and Kyurem give backup attacks." }
+      ],
+      "strengths": ["You decide what you draw next", "Cheap Stage 1 attacker gives up one prize"],
+      "watchOut": ["Unforgiving if you sequence wrong", "Slower than aggressive Basic decks"],
+      "budgetTip": "Slowpoke and Slowking are cheap. Most of the cost is in the Pokémon ex support cards."
+    },
+    "mega-lucario-ex": {
+      "tagline": "Recycle Fighting Energy and hit hard from turn 2.",
+      "bestFor": "New players who want a straightforward attacker",
+      "difficulty": "Easy",
+      "plan": [
+        { "when": "Turn 1", "do": "Bench Riolu, Lunatone and Solrock. Use Fighting Gong to find a Basic Fighting Pokémon or Energy." },
+        { "when": "Turn 2", "do": "Evolve into Mega Lucario ex and attack with Aura Jab to get Energy onto your Bench for the next attacker." },
+        { "when": "Turn 3 on", "do": "Swing with Mega Brave for 270, boosted by Premium Power Pro, to knock out big Pokémon ex in one hit." }
+      ],
+      "strengths": ["Only one evolution step", "Reaches very high damage with cheap Items"],
+      "watchOut": ["Psychic-type attackers hit it for weakness", "Gives up two prizes when knocked out"],
+      "budgetTip": "Fighting Energy, Fighting Gong and Premium Power Pro cost very little. Mega Lucario ex is where the money goes."
+    },
+    "crustle-dri": {
+      "tagline": "A wall: make the opponent unable to knock you out.",
+      "bestFor": "Patient players",
+      "difficulty": "Medium",
+      "plan": [
+        { "when": "Turn 1", "do": "Bench Dwebble and start attaching the special Energy (Mist, Spiky and Growing Grass) the list plays." },
+        { "when": "Turn 2", "do": "Evolve into Crustle and start healing with Jumbo Ice Cream and Tasty Rice Ball." },
+        { "when": "Turn 3 on", "do": "Attack with Stone Edge while you heal off damage. Many decks simply can't get through the wall." }
+      ],
+      "strengths": ["Shuts out decks that rely on one big attacker", "Crustle gives up only one prize"],
+      "watchOut": ["Slow games: watch the round timer", "Decks with many different attackers can break through"],
+      "budgetTip": "Crustle and Dwebble are cheap commons. Budget for the special Energy and Mega Kangaskhan ex."
+    },
+    "alakazam-dudunsparce": {
+      "tagline": "Draw a huge hand, then hit for the size of it.",
+      "bestFor": "Players who like a big payoff",
+      "difficulty": "Medium",
+      "plan": [
+        { "when": "Turn 1", "do": "Poffin for Abra and Dunsparce. Get as many Abra down as you can." },
+        { "when": "Turn 2", "do": "Evolve into Kadabra and Dudunsparce. Psychic Draw and Run Away Draw fill your hand when they come into play." },
+        { "when": "Turn 3 on", "do": "Evolve into Alakazam (Rare Candy skips Kadabra) and attack with Powerful Hand, which scales with the cards in your hand." }
+      ],
+      "strengths": ["Draws a lot of cards on its own", "Alakazam gives up only one prize"],
+      "watchOut": ["Hand disruption cuts its damage", "Stage 2 line is slow to set up"],
+      "budgetTip": "The Abra line costs very little. The 4-4-3 line plus Dawn and Hilda is enough to start playing."
+    },
+    "talonflame-dusknoir": {
+      "tagline": "Place damage with Dusknoir, then finish knockouts with Talonflame ex.",
+      "bestFor": "Players who like counting damage",
+      "difficulty": "Hard",
+      "plan": [
+        { "when": "Turn 1", "do": "Use Dusk Ball and Poffin to bench Duskull, and get Talonflame ex ready." },
+        { "when": "Turn 2", "do": "Rare Candy into Dusknoir. Cursed Blast places damage counters where you need them, at the cost of Dusknoir." },
+        { "when": "Turn 3 on", "do": "Combine Cursed Blast with Talon Hunt to take two knockouts in one turn." }
+      ],
+      "strengths": ["Takes knockouts the opponent didn't see coming", "Rare Candy makes the Stage 2 quick"],
+      "watchOut": ["Each Cursed Blast gives the opponent a prize", "Needs precise counting"],
+      "budgetTip": "The Duskull line and Rare Candy are cheap; Talonflame ex and Mega Kangaskhan ex are the costly part."
+    },
+    "cynthia-garchomp-ex": {
+      "tagline": "Two Cynthia's lines that power each other.",
+      "bestFor": "Players who like a themed deck",
+      "difficulty": "Medium",
+      "plan": [
+        { "when": "Turn 1", "do": "Poffin for Cynthia's Gible and Cynthia's Roselia. Bench as many as possible." },
+        { "when": "Turn 2", "do": "Evolve into Cynthia's Gabite and Cynthia's Roserade, and attach Fighting Energy." },
+        { "when": "Turn 3 on", "do": "Evolve into Cynthia's Garchomp ex and attack, using Cynthia's Power Weight to stay alive longer." }
+      ],
+      "strengths": ["Every Pokémon supports the others", "Good into Lightning and Darkness decks"],
+      "watchOut": ["Weak to Grass-type attackers", "Needs a lot of Bench space"],
+      "budgetTip": "Buy the 4-4-3 Garchomp line first; the Roserade line is second."
+    },
+    "rockets-honchkrow": {
+      "tagline": "All Team Rocket: a themed deck that rewards Supporter combos.",
+      "bestFor": "Players who want something different",
+      "difficulty": "Medium",
+      "plan": [
+        { "when": "Turn 1", "do": "Bench Team Rocket's Murkrow and Team Rocket's Porygon, and play Team Rocket's Factory." },
+        { "when": "Turn 2", "do": "Evolve into Team Rocket's Honchkrow and use the Team Rocket's Supporters to find what you need." },
+        { "when": "Turn 3 on", "do": "Attack with Honchkrow and use Team Rocket's Energy to keep it powered." }
+      ],
+      "strengths": ["Cheap commons and uncommons", "Every card has synergy with the others"],
+      "watchOut": ["Weaker against the top two-prize decks", "Only works with Team Rocket's cards"],
+      "budgetTip": "One of the cheapest decks to build in full. Good first deck."
+    }
+  }
+}

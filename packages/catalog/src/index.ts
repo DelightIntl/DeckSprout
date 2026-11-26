@@ -212,3 +212,96 @@ export const catalogStats = {
   names: byName.size,
   decks: decks.length,
 };
+
+/* ---------- Deck profiles and game plans ---------- */
+
+import playbooksJson from "../data/playbooks.json";
+
+export interface Playbook {
+  tagline: string;
+  bestFor: string;
+  difficulty: "Easy" | "Medium" | "Hard";
+  plan: { when: string; do: string }[];
+  strengths: string[];
+  watchOut: string[];
+  budgetTip: string;
+}
+
+const playbooks = (playbooksJson as unknown as { playbooks: Record<string, Playbook> }).playbooks;
+
+export function getPlaybook(slug: string): Playbook | null {
+  return playbooks[slug] ?? null;
+}
+
+export interface EvolutionLine {
+  /** Names from Basic up, with counts, e.g. Dreepy 4 → Drakloak 4 → Dragapult ex 3. */
+  steps: { name: string; count: number }[];
+  /** "4-4-3" */
+  shape: string;
+}
+
+export interface DeckProfile {
+  split: { pokemon: number; trainer: number; energy: number };
+  /** Trainer jobs, in cards. */
+  jobs: { draw: number; search: number; gust: number; switch: number; recovery: number; other: number };
+  basicEnergy: number;
+  specialEnergy: number;
+  lines: EvolutionLine[];
+  stage2: boolean;
+  unique: number;
+}
+
+export function deckProfile(deck: DeckList): DeckProfile {
+  const split = { pokemon: 0, trainer: 0, energy: 0 };
+  const jobs = { draw: 0, search: 0, gust: 0, switch: 0, recovery: 0, other: 0 };
+  let basicEnergy = 0;
+  let specialEnergy = 0;
+  const pokemon: { name: string; count: number; from: string | null; stage: string | null }[] = [];
+  for (const e of deck.entries) {
+    const c = getCard(e.name);
+    const cat = c?.category ?? "Trainer";
+    if (cat === "Pokemon") {
+      split.pokemon += e.count;
+      pokemon.push({ name: e.name, count: e.count, from: c?.face.evolvesFrom ?? null, stage: c?.face.stage ?? null });
+    } else if (cat === "Energy") {
+      split.energy += e.count;
+      if (c && isBasicEnergy(c.face)) basicEnergy += e.count;
+      else specialEnergy += e.count;
+    } else {
+      split.trainer += e.count;
+      const k = e.role in jobs ? (e.role as keyof typeof jobs) : "other";
+      jobs[k] += e.count;
+    }
+  }
+  const norm = (s: string) => normalizeName(s);
+  const lines: EvolutionLine[] = [];
+  const used = new Set<string>();
+  // Walk up from each top-stage Pokémon (one nothing evolves from) to its Basic.
+  const evolvesInto = new Set(pokemon.map((p) => p.from && norm(p.from)).filter(Boolean) as string[]);
+  for (const top of pokemon) {
+    if (!top.from || evolvesInto.has(norm(top.name))) continue;
+    const steps = [{ name: top.name, count: top.count }];
+    let cur: string | null = top.from;
+    while (cur) {
+      const prev = pokemon.find((p) => norm(p.name) === norm(cur!));
+      if (!prev) break;
+      steps.unshift({ name: prev.name, count: prev.count });
+      cur = prev.from;
+    }
+    if (steps.length < 2) continue;
+    const key = steps.map((s) => s.name).join(">");
+    if (used.has(key)) continue;
+    used.add(key);
+    lines.push({ steps, shape: steps.map((s) => s.count).join("-") });
+  }
+  lines.sort((a, b) => b.steps.length - a.steps.length || b.steps[0]!.count - a.steps[0]!.count);
+  return {
+    split,
+    jobs,
+    basicEnergy,
+    specialEnergy,
+    lines,
+    stage2: pokemon.some((p) => p.stage === "Stage2"),
+    unique: deck.entries.length,
+  };
+}

@@ -12,15 +12,14 @@ import {
   type PlanGoal,
   type PlanLine,
 } from "@deck60/engine";
-import { typeBand } from "@deck60/tokens";
 import type { DeckPayload } from "@/lib/deck-payload";
 import { track } from "@/lib/analytics";
 import { loadCollection, saveCollection } from "@/lib/collection";
-import { money, stickerPrice } from "@/lib/money";
+import { money } from "@/lib/money";
+import { ROLE_CHIP } from "@/lib/roles";
 import { BudgetRail } from "../BudgetRail";
+import { CardTile } from "../CardTile";
 import { ArrowLeft, ArrowRight, Cart, Check, Copy, Minus, Plus, Share } from "../Icons";
-import { Slip } from "../Slip";
-import { Sticker } from "../Sticker";
 import { Tag } from "../Tag";
 
 type Step = "own" | "plan";
@@ -30,24 +29,6 @@ const GROUPS: { id: "Pokemon" | "Trainer" | "Energy"; label: string }[] = [
   { id: "Trainer", label: "Trainers" },
   { id: "Energy", label: "Energy" },
 ];
-
-const ROLE_LABEL: Record<DeckEntry["role"], string> = {
-  attacker: "Main attacker",
-  evolution: "Evolution",
-  basic: "Basic of the line",
-  engine: "Support Pokémon",
-  draw: "Draw",
-  search: "Search",
-  gust: "Gust",
-  switch: "Switch",
-  recovery: "Recovery",
-  stadium: "Stadium",
-  tool: "Tool",
-  energy: "Energy",
-  tech: "Tech",
-};
-
-const band = (b: string) => (typeBand as Record<string, string>)[b] ?? typeBand.Colorless;
 
 export function Planner({
   payload,
@@ -143,7 +124,7 @@ export function Planner({
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6">
       <div className="mb-6 flex items-center justify-between gap-3">
         <Link href="/plan" className="inline-flex min-h-11 items-center gap-1 text-[15px] font-semibold text-ink-soft no-underline hover:text-ink">
           <ArrowLeft width={18} height={18} /> Decks
@@ -159,7 +140,7 @@ export function Planner({
         </ol>
       </div>
 
-      <header className="mb-6 space-y-2">
+      <header className="mb-8 max-w-3xl space-y-2">
         <h1 className="text-[clamp(2.25rem,7vw,3.5rem)] font-extrabold">{deck.name}</h1>
         <p className="num text-ink-soft">
           You own <b className="text-ink">{ownedCount} of {deckSize}</b>. The full list costs about {money(fullCost, { cents: false })}; what
@@ -190,6 +171,7 @@ export function Planner({
       )}
 
       <div className="sticky bottom-0 z-20 -mx-4 mt-8 border-t border-trim bg-glass/95 px-4 py-3 backdrop-blur-sm sm:-mx-6 sm:px-6">
+        <div className="mx-auto max-w-3xl">
         {step === "own" ? (
           <button
             type="button"
@@ -227,6 +209,7 @@ export function Planner({
             Edit what I own
           </button>
         ) : null}
+        </div>
       </div>
     </div>
   );
@@ -255,6 +238,7 @@ function OwnStep({
     });
   return (
     <div className="space-y-8">
+      <p className="text-ink-soft">Tap a card you own all copies of. Use − and + for partial sets.</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn btn-quiet min-h-11 px-4 text-[15px]" onClick={allEnergy}>
           I have all the basic Energy
@@ -272,49 +256,52 @@ function OwnStep({
           <section key={g.id} aria-labelledby={`grp-${g.id}`}>
             <h2
               id={`grp-${g.id}`}
-              className="sticky top-16 z-10 flex items-baseline justify-between border-b-2 border-ink bg-glass py-2 text-[22px] font-extrabold"
+              className="sticky top-16 z-10 flex items-baseline justify-between border-b border-trim bg-glass/95 py-2 text-[22px] font-extrabold backdrop-blur-sm"
             >
               <span>{g.label}</span>
               <span className="num text-[14px] font-semibold text-ink-muted" style={{ letterSpacing: 0 }}>
                 {have} of {need} owned
               </span>
             </h2>
-            <ul>
+            <ul className="mt-4 grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 md:grid-cols-6">
               {rows.map((e) => {
                 const n = Math.min(owned[e.name] ?? 0, e.count);
                 const full = n >= e.count;
                 const s = slips[e.name]!;
                 return (
-                  <li key={e.name} className={`flex min-h-[68px] items-center gap-3 border-b border-rule py-2 ${full ? "" : ""}`}>
-                    <span aria-hidden="true" className="h-11 w-1.5 shrink-0 rounded-full" style={{ background: band(s.band) }} />
+                  <li key={e.name}>
                     <button
                       type="button"
                       onClick={() => onSet(e.name, full ? 0 : e.count, e.count)}
-                      className="flex min-h-11 min-w-0 flex-1 flex-col items-start text-left"
-                      aria-label={`${e.name}: mark ${full ? "none" : `all ${e.count}`} owned`}
+                      className="block w-full text-left"
+                      aria-pressed={full}
+                      aria-label={`${e.name}: you own ${n} of ${e.count}. Tap to mark ${full ? "none" : `all ${e.count}`} owned`}
                     >
-                      <span className={`truncate text-[17px] font-bold wd-semi ${s.legal ? "text-ink" : "text-ink-muted line-through"}`}>{e.name}</span>
-                      <span className="num text-[13px] text-ink-muted">
-                        {ROLE_LABEL[e.role]}
-                        {e.inclusion != null ? ` · in ${Math.round(e.inclusion * 100)}% of lists` : ""}
-                        {prices[e.name]?.unit != null ? ` · ${money(prices[e.name]!.unit)} each` : ""}
-                      </span>
+                      <CardTile
+                        slip={s}
+                        name={false}
+                        state={full ? "owned" : "neutral"}
+                        label={full ? "✓ Owned" : n > 0 ? `${n} of ${e.count}` : ROLE_CHIP[e.role]}
+                        qty={e.count}
+                        price={prices[e.name]?.unit ?? null}
+                      />
                     </button>
-                    <div className="flex shrink-0 items-center gap-1">
+                    <p className={`mt-2 truncate px-0.5 text-[14px] font-bold leading-tight wd-semi ${s.legal ? "text-ink" : "text-ink-muted line-through"}`}>{e.name}</p>
+                    <div className="mt-1.5 flex items-center justify-between gap-1">
                       <button
                         type="button"
                         aria-label={`One fewer ${e.name}`}
                         disabled={n === 0}
                         onClick={() => onSet(e.name, n - 1, e.count)}
-                        className="flex h-11 w-11 items-center justify-center rounded-control border border-trim-dark bg-shelf disabled:opacity-40"
+                        className="flex h-10 w-10 items-center justify-center rounded-full bg-glass-deep text-ink disabled:opacity-35"
                       >
-                        <Minus />
+                        <Minus width={16} height={16} />
                       </button>
                       <span
-                        className={`num flex h-11 w-14 items-center justify-center rounded-full text-[16px] font-extrabold wd-condensed transition-colors duration-200 ${
+                        aria-live="polite"
+                        className={`num flex h-8 min-w-[3.25rem] items-center justify-center rounded-full px-2 text-[15px] font-extrabold wd-condensed transition-colors duration-200 ${
                           full ? "bg-owned text-ink" : n > 0 ? "bg-owned-soft text-ink" : "text-ink-muted"
                         }`}
-                        aria-live="polite"
                       >
                         {n}/{e.count}
                       </span>
@@ -323,9 +310,9 @@ function OwnStep({
                         aria-label={`One more ${e.name}`}
                         disabled={full}
                         onClick={() => onSet(e.name, n + 1, e.count)}
-                        className="flex h-11 w-11 items-center justify-center rounded-control border border-trim-dark bg-shelf disabled:opacity-40"
+                        className="flex h-10 w-10 items-center justify-center rounded-full bg-glass-deep text-ink disabled:opacity-35"
                       >
-                        <Plus />
+                        <Plus width={16} height={16} />
                       </button>
                     </div>
                   </li>
@@ -410,15 +397,9 @@ function PlanStep(props: {
     });
   }, []);
 
-  const renderRow = (l: PlanLine) => {
+  const renderTile = (l: PlanLine) => {
     const s = slips[l.name]!;
     const isLit = lit.has(l.name);
-    const data = [
-      l.printLabel,
-      l.qty > 1 ? `${money(l.unitPrice)} each` : null,
-    ]
-      .filter(Boolean)
-      .join(" · ");
     return (
       <li
         key={keyOf(l)}
@@ -429,33 +410,23 @@ function PlanStep(props: {
         onPointerEnter={() => seen(l.name)}
         onFocus={() => seen(l.name)}
         tabIndex={-1}
-        className={`relative grid grid-cols-[auto_1fr_auto] items-start gap-3 border-b border-rule px-3 py-3 transition-colors duration-500 last:border-b-0 sm:gap-4 sm:px-4 ${
-          isLit ? "bg-owned-soft" : ""
-        }`}
+        className={`relative rounded-[14px] p-1 transition-colors duration-500 ${isLit ? "bg-owned-soft" : ""}`}
       >
-        <Slip slip={s} size="xs" state={l.withinBudget ? "neutral" : "over"} />
-        <span className="flex min-w-0 flex-col gap-1">
-          <span className="flex flex-wrap items-baseline gap-x-2">
-            <span className="num text-[13px] font-bold text-ink-muted">{l.rank}</span>
-            <span className={`text-[17px] font-bold wd-semi ${l.withinBudget ? "text-ink" : "text-ink-soft"}`}>{l.name}</span>
-            <span className="num text-[15px] font-semibold text-ink-muted">×{l.qty}</span>
-            {isLit ? <Tag tone="owned">{l.withinBudget ? "Now in budget" : "Moved out"}</Tag> : null}
-          </span>
-          <span className="text-[15px] leading-snug text-ink-soft">{l.reason}</span>
-          {data ? <span className="num text-[12px] text-ink-muted">{data}</span> : null}
-        </span>
-        <span className="pt-1">
-          <Sticker tone={l.withinBudget ? "buy" : "off"} size={50} tilt={l.rank % 2 ? -7 : 5} label={money(l.lineCost)}>
-            <span className={l.withinBudget ? "" : "text-ink-soft"}>{stickerPrice(l.lineCost)}</span>
-          </Sticker>
-        </span>
+        <CardTile
+          slip={s}
+          qty={l.qty}
+          price={l.lineCost}
+          label={isLit ? (l.withinBudget ? "Now in budget" : "Moved out") : `#${l.rank}`}
+          state={l.withinBudget ? "neutral" : "over"}
+          caption={<span className="line-clamp-3">{l.reason}</span>}
+        />
       </li>
     );
   };
 
   return (
     <div className="space-y-6">
-      <div className="case-frame space-y-4 p-5 sm:p-6">
+      <div className="max-w-3xl space-y-4 rounded-[18px] bg-shelf p-5 ring-1 ring-trim/70 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="num text-[clamp(2.5rem,9vw,3.5rem)] font-extrabold leading-none wd-condensed">{money(spend)}</p>
@@ -484,39 +455,42 @@ function PlanStep(props: {
             </label>
           ))}
         </fieldset>
-        <p className="text-[14px] text-ink-muted">Drag the budget at the bottom of the screen and watch the case reorder.</p>
+        <p className="text-[14px] text-ink-muted">Drag the budget at the bottom of the screen and watch the cards reorder.</p>
       </div>
 
       {plan.length === 0 ? (
-        <div className="case-frame p-6">
+        <div className="rounded-[18px] bg-shelf p-6 ring-1 ring-trim/70">
           <p className="text-[20px] font-extrabold">Nothing to buy. You own the whole list.</p>
           <p className="mt-1 text-ink-soft">Write it on a decklist and you're ready for League.</p>
         </div>
       ) : (
-        <div className="case-frame overflow-hidden">
-          {/* Guide words: the span of ranks this shelf holds. */}
-          <h2 className="num shelf-lip flex items-baseline justify-between gap-3 bg-glass-deep px-4 pt-3 text-[20px] font-extrabold">
+        <div className="space-y-6">
+          <h2 className="num flex items-baseline justify-between gap-3 text-[22px] font-extrabold">
             <span>In your budget</span>
-            <span className="text-[13px] font-semibold text-ink-muted" style={{ letterSpacing: 0 }}>
-              {inBudget.length ? `${inBudget[0]!.rank}–${inBudget[inBudget.length - 1]!.rank} of ${plan.length}` : `none of ${plan.length}`}
+            <span className="text-[14px] font-semibold text-ink-muted" style={{ letterSpacing: 0 }}>
+              {inBudget.length ? `${inBudget.length} of ${plan.length} buys` : `none of ${plan.length}`}
             </span>
           </h2>
-          <ol aria-label="Cards to buy within your budget, in order">{inBudget.map(renderRow)}</ol>
-          <div className="flex items-center gap-3 bg-glass px-4 py-3">
-            <span className="h-[3px] flex-1 rounded-full bg-sticker" />
-            <Tag tone="alert">{over.length ? `Your ${money(budget, { cents: false })} ends here` : "Everything fits"}</Tag>
-            <span className="h-[3px] flex-1 rounded-full bg-sticker" />
+          <ol aria-label="Cards to buy within your budget, in order" className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4 md:grid-cols-6">
+            {inBudget.map(renderTile)}
+          </ol>
+          <div className="flex items-center gap-3">
+            <span className="h-px flex-1 bg-trim-dark" />
+            <span className="num rounded-full bg-ink px-3 py-1 text-[13px] font-bold text-shelf wd-semi">
+              {over.length ? `Your ${money(budget, { cents: false })} ends here` : "Everything fits"}
+            </span>
+            <span className="h-px flex-1 bg-trim-dark" />
           </div>
           {over.length ? (
             <>
-              <h2 className="num shelf-lip flex items-baseline justify-between gap-3 bg-glass-deep px-4 pt-3 text-[20px] font-extrabold text-ink-soft">
-                <span>Behind the glass</span>
-                <span className="text-[13px] font-semibold text-ink-muted" style={{ letterSpacing: 0 }}>
-                  {over[0]!.rank}–{over[over.length - 1]!.rank} of {plan.length}
+              <h2 className="num flex items-baseline justify-between gap-3 text-[22px] font-extrabold text-ink-soft">
+                <span>Next, when you have more</span>
+                <span className="text-[14px] font-semibold text-ink-muted" style={{ letterSpacing: 0 }}>
+                  {over.length} more
                 </span>
               </h2>
-              <ol aria-label="Next buys, over your budget" className="bg-glass-deep/60">
-                {over.map(renderRow)}
+              <ol aria-label="Next buys, over your budget" className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4 md:grid-cols-6">
+                {over.map(renderTile)}
               </ol>
             </>
           ) : null}

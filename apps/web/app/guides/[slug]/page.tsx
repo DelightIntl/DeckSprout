@@ -5,7 +5,9 @@ import * as runtime from "react/jsx-runtime";
 import { evaluate } from "@mdx-js/mdx";
 import { guideComponents } from "@/components/GuideBlocks";
 import { JsonLd, breadcrumbs, faqPage } from "@/components/JsonLd";
+import { CardTile } from "@/components/CardTile";
 import { Tag } from "@/components/Tag";
+import { slipFor } from "@deck60/catalog";
 import { getGuide, listGuides } from "@/lib/guides";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: { params: P }): Promise<Metad
   };
 }
 
-const fmt = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+const fmt = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 export default async function GuidePage({ params }: { params: P }) {
   const g = getGuide((await params).slug);
@@ -62,9 +64,10 @@ export default async function GuidePage({ params }: { params: P }) {
       <nav aria-label="Breadcrumb" className="mb-4 text-[14px] text-ink-muted">
         <Link href="/guides" className="hover:text-ink">Guides</Link>
       </nav>
-      <header className="max-w-3xl space-y-4">
+      <div className="grid items-start gap-10 md:grid-cols-12">
+      <header className="space-y-4 md:col-span-8">
         <h1 className="text-[clamp(2.25rem,6vw,3.75rem)] font-extrabold">{g.meta.title}</h1>
-        <p className="rounded-case border-2 border-ink bg-shelf p-5 text-[19px] leading-snug text-ink">
+        <p className="rounded-[16px] bg-shelf p-5 text-[19px] leading-snug text-ink ring-1 ring-trim">
           <Tag className="mr-2 align-[3px]">Short answer</Tag>
           {g.meta.answer}
         </p>
@@ -72,6 +75,12 @@ export default async function GuidePage({ params }: { params: P }) {
           By {g.meta.author} · updated {fmt(g.meta.updated)}
         </p>
       </header>
+      {g.meta.cover ? (
+        <div className="hidden md:col-span-3 md:col-start-10 md:block">
+          <CardTile slip={slipFor(g.meta.cover)} name={false} hiRes priority />
+        </div>
+      ) : null}
+      </div>
       <div className="prose-guide mt-10">
         <Content components={guideComponents} />
       </div>

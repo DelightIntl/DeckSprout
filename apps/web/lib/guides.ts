@@ -13,6 +13,9 @@ export interface GuideMeta {
   updated: string;
   author: string;
   faq: { q: string; a: string }[];
+  /** Card shown as the guide's cover. */
+  cover: string | null;
+  tags: string[];
 }
 
 const DIR = join(process.cwd(), "content", "guides");
@@ -30,6 +33,8 @@ function read(file: string): { meta: GuideMeta; body: string } {
       updated: String(data.updated ?? data.published),
       author: String(data.author ?? "Deck60"),
       faq: Array.isArray(data.faq) ? (data.faq as GuideMeta["faq"]) : [],
+      cover: data.cover ? String(data.cover) : null,
+      tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
     },
     body: content,
   };

@@ -40,3 +40,7 @@ On top of that:
 1. When Play! Pokémon announces the rotation, add `{ "effective": "<date>", "legalMarks": [...] }` to `rotations.json`.
 2. Run `pnpm sync:cards` and `pnpm --filter @deck60/catalog check-decks`.
 3. Publish the rotation guide and point the rotation checker at it (content calendar in `docs/marketing.md`).
+
+## Deck game plans (editorial)
+
+`packages/catalog/data/playbooks.json` holds a hand-written game plan per deck slug (tagline, turn-by-turn plan, strengths, weak spots, budget tip). Decks without an entry still get a data-derived profile (card split, Trainer jobs, evolution line shapes) from `deckProfile()`. Every playbook needs a review by an active player before launch; when the meta shifts and a new archetype enters the top lists, add an entry for it.

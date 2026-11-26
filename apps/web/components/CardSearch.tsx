@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { Search } from "./Icons";
-import { Tag } from "./Tag";
 
 interface Hit {
   name: string;
@@ -15,7 +14,15 @@ interface Hit {
 }
 
 /** Card name search with legality right in the suggestions. Enter opens the card page. */
-export function CardSearch({ label = "Is my card still legal?", autoFocus = false }: { label?: string; autoFocus?: boolean }) {
+export function CardSearch({
+  label = "Is my card still legal?",
+  autoFocus = false,
+  placeholder = "e.g. Rare Candy, Boss's Orders, Charizard ex",
+}: {
+  label?: string;
+  autoFocus?: boolean;
+  placeholder?: string;
+}) {
   const id = useId();
   const router = useRouter();
   const [q, setQ] = useState("");
@@ -47,6 +54,8 @@ export function CardSearch({ label = "Is my card still legal?", autoFocus = fals
     return () => clearTimeout(timer.current);
   }, [q]);
 
+  const exact = hits.find((h) => h.name.toLowerCase() === q.trim().toLowerCase()) ?? null;
+
   const go = (h: Hit) => {
     track("legality_checked", { card: h.name, legal: h.legal });
     router.push(`/cards/${h.slug}`);
@@ -64,7 +73,7 @@ export function CardSearch({ label = "Is my card still legal?", autoFocus = fals
           type="search"
           autoComplete="off"
           autoFocus={autoFocus}
-          placeholder="Type a card name"
+          placeholder={placeholder}
           value={q}
           role="combobox"
           aria-expanded={hits.length > 0}
@@ -83,8 +92,13 @@ export function CardSearch({ label = "Is my card still legal?", autoFocus = fals
               go(hits[Math.max(0, active)]!);
             } else if (e.key === "Escape") setHits([]);
           }}
-          className="field pl-11 text-[17px]"
+          className="field !min-h-[52px] pl-11 pr-36 text-[17px]"
         />
+        {exact ? (
+          <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2">
+            <Verdict hit={exact} />
+          </span>
+        ) : null}
       </div>
       <p aria-live="polite" className="sr-only">
         {status === "empty" ? "No cards found" : hits.length ? `${hits.length} cards found` : ""}
@@ -110,11 +124,17 @@ export function CardSearch({ label = "Is my card still legal?", autoFocus = fals
               className={`flex min-h-12 cursor-pointer items-center justify-between gap-3 px-4 ${i === active ? "bg-glass" : "hover:bg-glass"}`}
             >
               <span className={`font-semibold ${h.legal ? "text-ink" : "text-ink-muted"}`}>{h.name}</span>
-              <Tag tone={!h.legal ? "ink" : h.rotatingAt ? "alert" : "plain"}>{!h.legal ? "Not legal" : h.rotatingAt ? "Rotating soon" : "Legal"}</Tag>
+              <Verdict hit={h} />
             </li>
           ))}
         </ul>
       ) : null}
     </div>
   );
+}
+
+function Verdict({ hit }: { hit: Hit }) {
+  const tone = !hit.legal ? "bg-ink text-shelf" : hit.rotatingAt ? "bg-sticker-soft text-ink" : "bg-owned-soft text-ink";
+  const text = !hit.legal ? "Not legal" : hit.rotatingAt ? "Rotating soon" : "✓ Legal";
+  return <span className={`inline-flex min-h-7 items-center rounded-full px-2.5 text-[13px] font-bold wd-semi ${tone}`}>{text}</span>;
 }

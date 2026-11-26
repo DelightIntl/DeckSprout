@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { GuideCard } from "@/components/GuideCard";
 import { listGuides } from "@/lib/guides";
 
 export const metadata: Metadata = {
@@ -18,15 +18,10 @@ export default function GuidesIndex() {
           Answers to the questions players ask most, each one ending in a tool you can use right away.
         </p>
       </div>
-      <ul className="mt-10 divide-y divide-rule border-y border-rule">
+      <ul className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
         {guides.map((g) => (
           <li key={g.slug}>
-            <Link href={`/guides/${g.slug}`} className="group grid gap-2 py-6 text-ink no-underline md:grid-cols-[1fr_1.2fr] md:gap-8">
-              <span className="text-[26px] font-extrabold leading-tight wd-condensed group-hover:underline group-hover:decoration-sticker group-hover:decoration-2">
-                {g.title}
-              </span>
-              <span className="text-ink-soft">{g.description}</span>
-            </Link>
+            <GuideCard guide={g} />
           </li>
         ))}
       </ul>

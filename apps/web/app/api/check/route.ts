@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCard, getFormat } from "@deck60/catalog";
+import { getCard, getFormat, slipFor } from "@deck60/catalog";
 import { parseDeckText } from "@deck60/engine";
 
 export interface CheckRow {
@@ -9,6 +9,7 @@ export interface CheckRow {
   status: "legal" | "rotating" | "rotated" | "unknown";
   slug: string | null;
   via: string | null;
+  image: string | null;
 }
 
 /** POST /api/check { text } — check a pasted list line by line against Standard. */
@@ -27,6 +28,7 @@ export async function POST(req: Request) {
         status: !c ? "unknown" : !c.legal ? "rotated" : c.rotatingAt ? "rotating" : "legal",
         slug: c?.slug ?? null,
         via: c?.via ?? null,
+        image: c ? slipFor(c.name).image : null,
       };
     });
   const f = getFormat();

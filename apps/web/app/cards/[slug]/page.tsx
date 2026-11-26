@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { decksUsing, getCardBySlug, getDecks, getFormat, slipFor, slugify } from "@deck60/catalog";
 import { ArrowRight } from "@/components/Icons";
 import { JsonLd, breadcrumbs, faqPage } from "@/components/JsonLd";
-import { Slip } from "@/components/Slip";
+import { CardTile } from "@/components/CardTile";
 import { Tag } from "@/components/Tag";
 import { money } from "@/lib/money";
 import { absoluteUrl } from "@/lib/site";
@@ -102,8 +102,8 @@ export default async function CardPage({ params }: { params: P }) {
           </div>
         </div>
         <div className="flex justify-center md:col-span-4 md:justify-end">
-          <div className="case-frame p-6">
-            <Slip slip={slipFor(c.name)} size="lg" state={c.legal ? "neutral" : "rotated"} />
+          <div className="w-full max-w-[300px]">
+            <CardTile slip={slipFor(c.name)} name={false} hiRes priority state={c.legal ? "neutral" : "rotated"} price={c.cheapest?.price ?? null} />
           </div>
         </div>
       </div>

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getDeck } from "@deck60/catalog";
 import { Planner } from "@/components/planner/Planner";
-import { Slip } from "@/components/Slip";
+import { DeckGrid } from "@/components/DeckGrid";
 import { deckPayload, deckSummaries } from "@/lib/deck-payload";
-import { money } from "@/lib/money";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? null;
@@ -58,27 +56,9 @@ export default async function PlanPage({ searchParams }: { searchParams: SP }) {
           These are the decks taking top-16 finishes at online Standard tournaments this month. Pick one, then tick what you own.
         </p>
       </div>
-      <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {decks.map((d) => (
-          <li key={d.slug}>
-            <Link
-              href={`/plan?deck=${d.slug}`}
-              className="case-frame group flex min-h-[176px] items-center gap-4 p-4 text-ink no-underline transition-shadow hover:shadow-lifted"
-            >
-              <Slip slip={d.hero} size="sm" />
-              <span className="flex min-w-0 flex-col gap-1">
-                <span className="text-[22px] font-extrabold leading-tight wd-condensed group-hover:underline group-hover:decoration-sticker group-hover:decoration-2">
-                  {d.name}
-                </span>
-                <span className="num text-[14px] text-ink-soft">{(d.metaShare * 100).toFixed(1)}% of top finishes</span>
-                <span className="num text-[14px] text-ink-soft">
-                  Playable from <b className="text-ink">{money(d.playableCost, { cents: false })}</b> · full {money(d.fullCost, { cents: false })}
-                </span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-10">
+        <DeckGrid decks={decks} linkTo="plan" />
+      </div>
     </div>
   );
 }
