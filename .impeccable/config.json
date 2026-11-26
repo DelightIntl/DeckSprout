@@ -1,0 +1,18 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "apps/web/app/globals.css"
+        ],
+        "createdAt": "2026-11-26T22:09:32.377Z",
+        "reason": "agent decided: shelf-lip ::after is a full-width bottom aluminium shelf edge under card rows (Card Shop Case world), not a one-side accent bar"
+      }
+    ]
+  }
+}

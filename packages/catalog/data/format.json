@@ -1,0 +1,36 @@
+{
+  "id": "standard",
+  "legalMarks": [
+    "H",
+    "I",
+    "J"
+  ],
+  "source": "Derived from TCGdex per-card Standard flags. Verify against the official Play! Pokémon legal card list.",
+  "checkedAt": "2026-11-26T22:22:31.602Z",
+  "markCounts": {
+    "G": {
+      "legal": 1,
+      "total": 1647
+    },
+    "H": {
+      "legal": 1303,
+      "total": 1303
+    },
+    "I": {
+      "legal": 1281,
+      "total": 1281
+    },
+    "None": {
+      "legal": 0,
+      "total": 2
+    },
+    "J": {
+      "legal": 650,
+      "total": 650
+    },
+    "j": {
+      "legal": 0,
+      "total": 1
+    }
+  }
+}

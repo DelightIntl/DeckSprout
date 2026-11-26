@@ -1,0 +1,283 @@
+@import "tailwindcss";
+@import "../../../packages/tokens/css/tokens.css";
+
+@theme inline {
+  --color-glass: var(--dk-glass);
+  --color-glass-deep: var(--dk-glass-deep);
+  --color-shelf: var(--dk-shelf);
+  --color-ink: var(--dk-ink);
+  --color-ink-soft: var(--dk-ink-soft);
+  --color-ink-muted: var(--dk-ink-muted);
+  --color-trim: var(--dk-trim);
+  --color-trim-light: var(--dk-trim-light);
+  --color-trim-dark: var(--dk-trim-dark);
+  --color-rule: var(--dk-rule);
+  --color-sticker: var(--dk-sticker);
+  --color-sticker-deep: var(--dk-sticker-deep);
+  --color-sticker-soft: var(--dk-sticker-soft);
+  --color-owned: var(--dk-owned);
+  --color-owned-deep: var(--dk-owned-deep);
+  --color-owned-soft: var(--dk-owned-soft);
+  --color-bronze: var(--dk-bronze);
+  --color-bronze-soft: var(--dk-bronze-soft);
+  --color-danger: var(--dk-danger);
+  --color-danger-soft: var(--dk-danger-soft);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --radius-slip: var(--dk-radius-slip);
+  --radius-control: var(--dk-radius-control);
+  --radius-case: var(--dk-radius-case);
+  --shadow-slip: var(--dk-shadow-slip);
+  --shadow-lifted: var(--dk-shadow-lifted);
+  --shadow-sticker: var(--dk-shadow-sticker);
+  --ease-case: var(--dk-ease-out);
+}
+
+@layer base {
+  html {
+    background: var(--dk-glass);
+    color: var(--dk-ink);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--dk-trim-dark) var(--dk-glass-deep);
+    scrollbar-width: thin;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--dk-sticker-deep);
+  }
+  ::selection {
+    background: var(--dk-owned);
+    color: var(--dk-ink);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-variation-settings: "wdth" 76;
+    letter-spacing: -0.015em;
+    line-height: 1.04;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--dk-ink);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--dk-ink-muted);
+    opacity: 1;
+  }
+}
+
+@utility wd-condensed {
+  font-variation-settings: "wdth" 72;
+}
+@utility wd-semi {
+  font-variation-settings: "wdth" 86;
+}
+@utility num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* The case: a lit glass cabinet with an aluminium frame and a fluorescent wash at the top. */
+@utility case-frame {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.9) 0, rgb(255 255 255 / 0) 72px),
+    var(--dk-glass-deep);
+  border: 1px solid var(--dk-trim);
+  border-radius: var(--dk-radius-case);
+  box-shadow: var(--dk-shadow-case);
+}
+
+/* The aluminium shelf lip under a row of slips. */
+@utility shelf-lip {
+  position: relative;
+  padding-bottom: 18px;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 7px;
+    border-radius: 0 0 3px 3px;
+    background: linear-gradient(180deg, var(--dk-trim-light), var(--dk-trim) 55%, var(--dk-trim-dark));
+    box-shadow: 0 7px 12px -7px rgb(43 45 37 / 0.45);
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    border-radius: var(--dk-radius-control);
+    font-weight: 700;
+    font-variation-settings: "wdth" 86;
+    font-size: 1.0625rem;
+    line-height: 1.1;
+    text-decoration: none;
+    transition:
+      background-color var(--dk-dur-fast) var(--dk-ease-out),
+      transform var(--dk-dur-fast) var(--dk-ease-out);
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--dk-sticker);
+    color: var(--dk-ink);
+    box-shadow: var(--dk-shadow-sticker);
+  }
+  .btn-primary:hover {
+    background: var(--dk-sticker-deep);
+  }
+  .btn-quiet {
+    background: var(--dk-shelf);
+    color: var(--dk-ink);
+    border: 1px solid var(--dk-trim-dark);
+  }
+  .btn-quiet:hover {
+    background: var(--dk-glass);
+  }
+  .field {
+    min-height: 48px;
+    width: 100%;
+    padding: 0 0.875rem;
+    border-radius: var(--dk-radius-control);
+    border: 1px solid var(--dk-trim-dark);
+    background: var(--dk-shelf);
+  }
+  .field:focus {
+    outline: 2px solid var(--dk-ink);
+    outline-offset: 1px;
+  }
+  .prose-guide {
+    max-width: 68ch;
+  }
+  .prose-guide h2 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin: 2.75rem 0 0.75rem;
+  }
+  .prose-guide h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 2rem 0 0.5rem;
+  }
+  .prose-guide p,
+  .prose-guide ul,
+  .prose-guide ol {
+    margin: 0 0 1.1rem;
+    font-size: 1.0625rem;
+    color: var(--dk-ink-soft);
+  }
+  .prose-guide ul,
+  .prose-guide ol {
+    padding-left: 1.25rem;
+  }
+  .prose-guide ul {
+    list-style: disc;
+  }
+  .prose-guide ol {
+    list-style: decimal;
+  }
+  .prose-guide li {
+    margin: 0.35rem 0;
+  }
+  .prose-guide strong {
+    color: var(--dk-ink);
+  }
+  .prose-guide a {
+    color: var(--dk-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--dk-sticker);
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Budget rail: brushed aluminium track, orange fill up to the budget, sticker thumb. */
+.dk-rail {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+.dk-rail::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--dk-trim-dark);
+  background:
+    linear-gradient(90deg, var(--dk-sticker) 0 var(--fill), transparent var(--fill)),
+    linear-gradient(180deg, var(--dk-trim-light), var(--dk-trim));
+}
+.dk-rail::-moz-range-track {
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--dk-trim-dark);
+  background: linear-gradient(180deg, var(--dk-trim-light), var(--dk-trim));
+}
+.dk-rail::-moz-range-progress {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--dk-sticker);
+}
+.dk-rail::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  margin-top: -11px;
+  border-radius: 999px;
+  background: var(--dk-sticker);
+  border: 3px solid var(--dk-shelf);
+  box-shadow: var(--dk-shadow-sticker), 0 0 0 1px var(--dk-trim-dark);
+}
+.dk-rail::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--dk-sticker);
+  border: 3px solid var(--dk-shelf);
+  box-shadow: var(--dk-shadow-sticker), 0 0 0 1px var(--dk-trim-dark);
+}
+.dk-rail:focus-visible {
+  outline: none;
+}
+.dk-rail:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--dk-ink);
+  outline-offset: 2px;
+}
+.dk-rail:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--dk-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}

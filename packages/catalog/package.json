@@ -1,0 +1,26 @@
+{
+  "name": "@deck60/catalog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "sync": "tsx scripts/sync.ts && tsx scripts/sync-meta.ts",
+    "sync:meta": "tsx scripts/sync-meta.ts",
+    "check-decks": "tsx scripts/check-decks.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@deck60/engine": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

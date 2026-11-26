@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T18:00:00Z",
+  "title": "Design System: Deck60",
+  "extensions": {
+    "colorMeta": {
+      "sticker": { "role": "primary", "displayName": "Price Sticker Orange", "canonical": "#ff7e1b", "tonalRamp": ["#5e2900", "#bc5100", "#ff7e1b", "#ffb378", "#ffe8d6", "#ffedde", "#fff1e7", "#fff6ef", "#fffaf7"] },
+      "sticker-deep": { "role": "primary", "displayName": "Sticker Peach", "canonical": "#ffb378", "tonalRamp": ["#5e2900", "#bc5100", "#ff7e1b", "#ffb378", "#ffe8d6", "#ffedde", "#fff1e7", "#fff6ef", "#fffaf7"] },
+      "sticker-soft": { "role": "primary", "displayName": "Sticker Blush", "canonical": "#ffedde", "tonalRamp": ["#5e2900", "#bc5100", "#ff7e1b", "#ffb378", "#ffe8d6", "#ffedde", "#fff1e7", "#fff6ef", "#fffaf7"] },
+      "owned": { "role": "secondary", "displayName": "Owned Sage", "canonical": "#a8ac9a", "tonalRamp": ["#151612", "#2b2d25", "#404337", "#565a49", "#6b705c", "#8b9178", "#a8ac9a", "#c5c8bc", "#e2e3dd"] },
+      "owned-deep": { "role": "secondary", "displayName": "Deep Sage", "canonical": "#8b9178", "tonalRamp": ["#151612", "#2b2d25", "#404337", "#565a49", "#6b705c", "#8b9178", "#a8ac9a", "#c5c8bc", "#e2e3dd"] },
+      "owned-soft": { "role": "secondary", "displayName": "Lit Row Sage", "canonical": "#e2e2da", "tonalRamp": ["#27271f", "#4e4e3d", "#75755c", "#99997d", "#b7b7a4", "#c6c6b6", "#d4d4c8", "#e2e2da", "#f1f1ed"] },
+      "bronze": { "role": "tertiary", "displayName": "Light Bronze", "canonical": "#b97550", "tonalRamp": ["#2f1d13", "#5f3a26", "#8e5739", "#b97550", "#cb997e", "#d6ae99", "#e0c3b2", "#ebd7cc", "#f5ebe5"] },
+      "bronze-soft": { "role": "tertiary", "displayName": "Bronze Wash", "canonical": "#ebd7cc", "tonalRamp": ["#2f1d13", "#5f3a26", "#8e5739", "#b97550", "#cb997e", "#d6ae99", "#e0c3b2", "#ebd7cc", "#f5ebe5"] },
+      "glass": { "role": "neutral", "displayName": "Counter Sand", "canonical": "#f8f2ed", "tonalRamp": ["#372316", "#6f472c", "#a66a42", "#c69270", "#ddbea9", "#e3cab9", "#ead7ca", "#f1e4dc", "#f8f2ed"] },
+      "glass-deep": { "role": "neutral", "displayName": "Case Sand", "canonical": "#f1e4dc", "tonalRamp": ["#372316", "#6f472c", "#a66a42", "#c69270", "#ddbea9", "#e3cab9", "#ead7ca", "#f1e4dc", "#f8f2ed"] },
+      "shelf": { "role": "neutral", "displayName": "Toploader Petal", "canonical": "#fffaf7", "tonalRamp": ["#5e2900", "#bc5100", "#ff7e1b", "#ffb378", "#ffe8d6", "#ffedde", "#fff1e7", "#fff6ef", "#fffaf7"] },
+      "ink": { "role": "neutral", "displayName": "Olive Ink", "canonical": "#2b2d25", "tonalRamp": ["#151612", "#2b2d25", "#404337", "#565a49", "#6b705c", "#8b9178", "#a8ac9a", "#c5c8bc", "#e2e3dd"] },
+      "ink-soft": { "role": "neutral", "displayName": "Soft Olive", "canonical": "#404337", "tonalRamp": ["#151612", "#2b2d25", "#404337", "#565a49", "#6b705c", "#8b9178", "#a8ac9a", "#c5c8bc", "#e2e3dd"] },
+      "ink-muted": { "role": "neutral", "displayName": "Muted Olive", "canonical": "#565a49", "tonalRamp": ["#151612", "#2b2d25", "#404337", "#565a49", "#6b705c", "#8b9178", "#a8ac9a", "#c5c8bc", "#e2e3dd"] },
+      "trim": { "role": "neutral", "displayName": "Ash Trim", "canonical": "#c6c6b6", "tonalRamp": ["#27271f", "#4e4e3d", "#75755c", "#99997d", "#b7b7a4", "#c6c6b6", "#d4d4c8", "#e2e2da", "#f1f1ed"] },
+      "trim-light": { "role": "neutral", "displayName": "Ash Light", "canonical": "#e2e2da", "tonalRamp": ["#27271f", "#4e4e3d", "#75755c", "#99997d", "#b7b7a4", "#c6c6b6", "#d4d4c8", "#e2e2da", "#f1f1ed"] },
+      "trim-dark": { "role": "neutral", "displayName": "Sage Trim", "canonical": "#89896c", "tonalRamp": ["#22221b", "#454536", "#676751", "#89896c", "#a5a58d", "#b7b7a4", "#c9c9ba", "#dbdbd1", "#edede8"] },
+      "rule": { "role": "neutral", "displayName": "Rule", "canonical": "#d4d4c8", "tonalRamp": ["#27271f", "#4e4e3d", "#75755c", "#99997d", "#b7b7a4", "#c6c6b6", "#d4d4c8", "#e2e2da", "#f1f1ed"] },
+      "danger": { "role": "neutral", "displayName": "Danger Brick", "canonical": "#9F2A1C", "tonalRamp": ["#3a0f0a", "#6a1d13", "#9f2a1c", "#c24a39", "#d9786a", "#e8a598", "#f6e1da", "#fbf1ed"] },
+      "danger-soft": { "role": "neutral", "displayName": "Danger Wash", "canonical": "#F6E1DA", "tonalRamp": ["#3a0f0a", "#6a1d13", "#9f2a1c", "#c24a39", "#d9786a", "#e8a598", "#f6e1da", "#fbf1ed"] },
+      "type-grass": { "role": "data", "displayName": "Grass Band", "canonical": "#4F8F33" },
+      "type-fire": { "role": "data", "displayName": "Fire Band", "canonical": "#D04A24" },
+      "type-water": { "role": "data", "displayName": "Water Band", "canonical": "#2D74B3" },
+      "type-lightning": { "role": "data", "displayName": "Lightning Band", "canonical": "#D9A80F" },
+      "type-psychic": { "role": "data", "displayName": "Psychic Band", "canonical": "#8E4FAE" },
+      "type-fighting": { "role": "data", "displayName": "Fighting Band", "canonical": "#A05A26" },
+      "type-darkness": { "role": "data", "displayName": "Darkness Band", "canonical": "#2C363C" },
+      "type-metal": { "role": "data", "displayName": "Metal Band", "canonical": "#7D8A90" },
+      "type-dragon": { "role": "data", "displayName": "Dragon Band", "canonical": "#8A7323" },
+      "type-colorless": { "role": "data", "displayName": "Colorless Band", "canonical": "#A7A196" },
+      "type-fairy": { "role": "data", "displayName": "Fairy Band", "canonical": "#C9578C" },
+      "type-item": { "role": "data", "displayName": "Item Band", "canonical": "#3A6A99" },
+      "type-supporter": { "role": "data", "displayName": "Supporter Band", "canonical": "#B8611F" },
+      "type-stadium": { "role": "data", "displayName": "Stadium Band", "canonical": "#467F54" },
+      "type-tool": { "role": "data", "displayName": "Tool Band", "canonical": "#6F5596" },
+      "type-energy": { "role": "data", "displayName": "Energy Band", "canonical": "#56636E" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The one page headline; condensed width 76." },
+      "headline": { "displayName": "Headline", "purpose": "Section heads on home, tool and deck pages." },
+      "title": { "displayName": "Title", "purpose": "Panel heads and guide h2." },
+      "title-sm": { "displayName": "Title Small", "purpose": "Deck names in lists, guide titles, sticky planner group heads." },
+      "body": { "displayName": "Body", "purpose": "Everything read; guides at 1.0625rem, 68ch max." },
+      "body-lg": { "displayName": "Body Large", "purpose": "Hero lede." },
+      "label": { "displayName": "Label", "purpose": "Buttons, field labels, tabs, nav; semi width 86." },
+      "price": { "displayName": "Price", "purpose": "Budget amount and sticker prices; condensed, tabular lining numerals." },
+      "tag": { "displayName": "Tag", "purpose": "Shelf-talker tags only; condensed uppercase." }
+    },
+    "shadows": [
+      { "name": "slip", "value": "0 1px 2px rgba(43,45,37,0.10), 0 8px 18px -10px rgba(43,45,37,0.35)", "purpose": "A toploader resting on the shelf." },
+      { "name": "lifted", "value": "0 2px 4px rgba(43,45,37,0.12), 0 16px 28px -14px rgba(43,45,37,0.45)", "purpose": "A slip the budget reaches, dropdowns, mobile menu, search results." },
+      { "name": "sticker", "value": "0 1px 1px rgba(43,45,37,0.18), 0 3px 6px -2px rgba(43,45,37,0.25)", "purpose": "Dot stickers, primary button, rail thumb, wordmark dot." },
+      { "name": "case", "value": "inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 0 rgba(43,45,37,0.06)", "purpose": "The lit case frame, paired with a white-to-clear 72px top wash." },
+      { "name": "shelf-lip", "value": "0 7px 12px -7px rgba(43,45,37,0.45)", "purpose": "Drop under the 7px brushed-aluminium shelf lip." }
+    ],
+    "motion": [
+      { "name": "ease-case", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The one easing curve for every transition and the rerank slide." },
+      { "name": "dur-fast", "value": "160ms", "purpose": "Button hover and press." },
+      { "name": "dur-base", "value": "280ms", "purpose": "Token default; slips and stickers run 300ms in the build." },
+      { "name": "dur-slow", "value": "480ms", "purpose": "Shelf fan-out in the live case (500ms), progress fill, lit-row fade." },
+      { "name": "rerank", "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "FLIP slide of planner rows to their new rank when the budget moves." },
+      { "name": "reduced-motion", "value": "1ms", "purpose": "All transitions and animations collapse under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Sticker-orange action with olive ink text; the main call to act.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Plan a deck <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; padding: 0 1.25rem; border: 0; border-radius: 10px; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-variation-settings: \"wdth\" 86; font-size: 1.0625rem; line-height: 1.1; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), transform 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--dk-ink, #2b2d25); outline-offset: 2px; } .ds-btn-primary { background: var(--dk-sticker, #ff7e1b); color: var(--dk-ink, #2b2d25); box-shadow: var(--dk-shadow-sticker, 0 1px 1px rgba(43,45,37,0.18), 0 3px 6px -2px rgba(43,45,37,0.25)); } .ds-btn-primary:hover { background: var(--dk-sticker-deep, #ffb378); }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action on toploader petal with a sage trim border.",
+      "html": "<button class=\"ds-btn-quiet\">Browse decks</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.25rem; border-radius: 10px; border: 1px solid var(--dk-trim-dark, #89896c); background: var(--dk-shelf, #fffaf7); color: var(--dk-ink, #2b2d25); font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-variation-settings: \"wdth\" 86; font-size: 1.0625rem; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), transform 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-quiet:hover { background: var(--dk-glass, #f8f2ed); } .ds-btn-quiet:active { transform: translateY(1px); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--dk-ink, #2b2d25); outline-offset: 2px; }"
+    },
+    {
+      "name": "Card Search Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "48px petal field with a stroked search icon; suggestions carry legality tags.",
+      "html": "<label class=\"ds-field-wrap\"><span class=\"ds-field-label\">Is my card still legal?</span><span class=\"ds-field-box\"><svg class=\"ds-field-icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-3.5-3.5\"/></svg><input class=\"ds-field\" type=\"search\" placeholder=\"Type a card name\"></span></label>",
+      "css": ".ds-field-wrap { display: block; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-field-label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 700; font-variation-settings: \"wdth\" 86; color: var(--dk-ink, #2b2d25); } .ds-field-box { position: relative; display: block; } .ds-field-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--dk-ink-muted, #565a49); pointer-events: none; } .ds-field { width: 100%; min-height: 48px; padding: 0 14px 0 44px; border-radius: 10px; border: 1px solid var(--dk-trim-dark, #89896c); background: var(--dk-shelf, #fffaf7); color: var(--dk-ink, #2b2d25); font: inherit; font-size: 17px; } .ds-field::placeholder { color: var(--dk-ink-muted, #565a49); opacity: 1; } .ds-field:focus { outline: 2px solid var(--dk-ink, #2b2d25); outline-offset: 1px; }"
+    },
+    {
+      "name": "Price Sticker",
+      "kind": "chip",
+      "refersTo": "sticker-buy",
+      "description": "Round dot price sticker: orange buy, sage owned, ash off.",
+      "html": "<span class=\"ds-sticker ds-sticker-buy\">$12</span> <span class=\"ds-sticker ds-sticker-owned\" style=\"width:40px;height:40px;font-size:12px\">&#10003;4</span> <span class=\"ds-sticker ds-sticker-off\">$38</span>",
+      "css": ".ds-sticker { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 999px; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-variation-settings: \"wdth\" 72; font-variant-numeric: tabular-nums lining-nums; font-size: 15px; line-height: 1; color: var(--dk-ink, #2b2d25); box-shadow: var(--dk-shadow-sticker, 0 1px 1px rgba(43,45,37,0.18), 0 3px 6px -2px rgba(43,45,37,0.25)); transform: rotate(-8deg); transition: background-color 300ms cubic-bezier(0.16,1,0.3,1), transform 300ms cubic-bezier(0.16,1,0.3,1); } .ds-sticker:hover { transform: rotate(-4deg); } .ds-sticker-buy { background: var(--dk-sticker, #ff7e1b); } .ds-sticker-owned { background: var(--dk-owned, #a8ac9a); transform: rotate(-6deg); } .ds-sticker-off { background: var(--dk-trim-light, #e2e2da); color: var(--dk-ink-muted, #565a49); transform: rotate(5deg); }"
+    },
+    {
+      "name": "Shelf-talker Tag",
+      "kind": "chip",
+      "refersTo": "tag-plain",
+      "description": "Square printed tag with a punched hole; carries status and verdicts.",
+      "html": "<span class=\"ds-tag ds-tag-plain\">Legal</span> <span class=\"ds-tag ds-tag-alert\">Rotating soon</span> <span class=\"ds-tag ds-tag-ink\">Not legal</span> <span class=\"ds-tag ds-tag-owned\">Now in budget</span>",
+      "css": ".ds-tag { position: relative; display: inline-flex; align-items: center; min-height: 28px; padding: 4px 10px 4px 20px; border: 1px solid var(--dk-ink, #2b2d25); border-radius: 2px; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 12px; font-weight: 700; font-variation-settings: \"wdth\" 72; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1; } .ds-tag::before { content: \"\"; position: absolute; left: 6px; top: 50%; width: 8px; height: 8px; transform: translateY(-50%); border-radius: 999px; border: 1px solid currentColor; opacity: 0.4; background: var(--dk-glass, #f8f2ed); } .ds-tag-plain { background: var(--dk-shelf, #fffaf7); color: var(--dk-ink, #2b2d25); } .ds-tag-alert { background: var(--dk-sticker-soft, #ffedde); color: var(--dk-ink, #2b2d25); border-color: var(--dk-sticker-deep, #ffb378); } .ds-tag-ink { background: var(--dk-ink, #2b2d25); color: var(--dk-shelf, #fffaf7); } .ds-tag-ink::before { background: var(--dk-ink-soft, #404337); } .ds-tag-owned { background: var(--dk-owned, #a8ac9a); color: var(--dk-ink, #2b2d25); }"
+    },
+    {
+      "name": "Lit Case",
+      "kind": "card",
+      "refersTo": "case",
+      "description": "Aluminium-framed glass case with a fluorescent top wash and a shelf lip.",
+      "html": "<div class=\"ds-case\"><h3 class=\"ds-case-head\"><span>In your budget</span><span class=\"ds-case-guide\">1&ndash;6 of 18</span></h3><p class=\"ds-case-body\">The first 5 buys for this deck if you own nothing yet.</p></div>",
+      "css": ".ds-case { overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,0.9) 0, rgba(255,255,255,0) 72px), var(--dk-glass-deep, #f1e4dc); border: 1px solid var(--dk-trim, #c6c6b6); border-radius: 14px; box-shadow: var(--dk-shadow-case, inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 0 rgba(43,45,37,0.06)); font-family: Archivo, ui-sans-serif, system-ui, sans-serif; color: var(--dk-ink, #2b2d25); } .ds-case-head { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0; padding: 12px 16px 18px; font-size: 20px; font-weight: 800; font-variation-settings: \"wdth\" 76; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; } .ds-case-head::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; border-radius: 0 0 3px 3px; background: linear-gradient(180deg, var(--dk-trim-light, #e2e2da), var(--dk-trim, #c6c6b6) 55%, var(--dk-trim-dark, #89896c)); box-shadow: 0 7px 12px -7px rgba(43,45,37,0.45); } .ds-case-guide { font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--dk-ink-muted, #565a49); } .ds-case-body { margin: 0; padding: 16px; font-size: 15px; color: var(--dk-ink-soft, #404337); }"
+    },
+    {
+      "name": "Card Slip (typographic fallback)",
+      "kind": "custom",
+      "refersTo": "slip-toploader",
+      "description": "A card in a clear toploader; real TCGdex scan when available, this printed slip otherwise.",
+      "html": "<div class=\"ds-slip\"><span class=\"ds-slip-notch\"></span><div class=\"ds-slip-face\"><div class=\"ds-slip-band\"></div><div class=\"ds-slip-meta\"><span>Stage 1</span><span>120 HP</span></div><div class=\"ds-slip-name\">Sample Card</div><div class=\"ds-slip-line\"><span>Attack</span><b>60</b></div><div class=\"ds-slip-foot\">SET 001</div></div></div>",
+      "css": ".ds-slip { position: relative; width: 116px; aspect-ratio: 63 / 88; padding: 5px; border: 1px solid var(--dk-trim, #c6c6b6); border-radius: 8px; background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.7), rgba(255,255,255,0.85)); box-shadow: var(--dk-shadow-slip, 0 1px 2px rgba(43,45,37,0.10), 0 8px 18px -10px rgba(43,45,37,0.35)); font-family: Archivo, ui-sans-serif, system-ui, sans-serif; transition: transform 300ms cubic-bezier(0.16,1,0.3,1), box-shadow 300ms cubic-bezier(0.16,1,0.3,1); } .ds-slip:hover { transform: translateY(-4px); box-shadow: var(--dk-shadow-lifted, 0 2px 4px rgba(43,45,37,0.12), 0 16px 28px -14px rgba(43,45,37,0.45)); } .ds-slip-notch { position: absolute; left: 50%; top: 0; width: 38%; height: 5px; transform: translateX(-50%); border-radius: 0 0 999px 999px; background: rgba(198,198,182,0.7); } .ds-slip-face { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--dk-rule, #d4d4c8); border-radius: 4px; background: var(--dk-shelf, #fffaf7); } .ds-slip-band { height: 7px; background: var(--dk-type-grass, #4F8F33); } .ds-slip-meta { display: flex; justify-content: space-between; padding: 4px 6px 0; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; font-variation-settings: \"wdth\" 72; color: var(--dk-ink-muted, #565a49); } .ds-slip-name { padding: 4px 6px 0; font-size: 14px; font-weight: 800; line-height: 1.05; font-variation-settings: \"wdth\" 72; color: var(--dk-ink, #2b2d25); } .ds-slip-line { display: flex; justify-content: space-between; margin: 6px 6px 0; font-size: 10px; color: var(--dk-ink-soft, #404337); } .ds-slip-line b { font-weight: 800; color: var(--dk-ink, #2b2d25); font-variant-numeric: tabular-nums; } .ds-slip-foot { margin-top: auto; padding: 0 6px 6px; font-size: 10px; font-variation-settings: \"wdth\" 72; color: var(--dk-ink-muted, #565a49); }"
+    },
+    {
+      "name": "Budget Rail",
+      "kind": "input",
+      "refersTo": "sticker-buy",
+      "description": "Range input as a brushed aluminium rail with orange fill and a sticker thumb.",
+      "html": "<div class=\"ds-rail-wrap\"><div class=\"ds-rail-top\"><label for=\"ds-rail\">Drag your budget</label><output>$40</output></div><input id=\"ds-rail\" class=\"ds-rail\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" style=\"--fill:40%\"></div>",
+      "css": ".ds-rail-wrap { display: flex; flex-direction: column; gap: 8px; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; color: var(--dk-ink, #2b2d25); } .ds-rail-top { display: flex; justify-content: space-between; align-items: baseline; } .ds-rail-top label { font-size: 15px; font-weight: 700; font-variation-settings: \"wdth\" 86; } .ds-rail-top output { font-size: 28px; font-weight: 800; line-height: 1; font-variation-settings: \"wdth\" 72; font-variant-numeric: tabular-nums lining-nums; } .ds-rail { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; } .ds-rail::-webkit-slider-runnable-track { height: 10px; border-radius: 999px; border: 1px solid var(--dk-trim-dark, #89896c); background: linear-gradient(90deg, var(--dk-sticker, #ff7e1b) 0 var(--fill), transparent var(--fill)), linear-gradient(180deg, var(--dk-trim-light, #e2e2da), var(--dk-trim, #c6c6b6)); } .ds-rail::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -11px; border-radius: 999px; background: var(--dk-sticker, #ff7e1b); border: 3px solid var(--dk-shelf, #fffaf7); box-shadow: 0 1px 1px rgba(43,45,37,0.18), 0 3px 6px -2px rgba(43,45,37,0.25), 0 0 0 1px var(--dk-trim-dark, #89896c); } .ds-rail::-moz-range-track { height: 10px; border-radius: 999px; border: 1px solid var(--dk-trim-dark, #89896c); background: linear-gradient(180deg, var(--dk-trim-light, #e2e2da), var(--dk-trim, #c6c6b6)); } .ds-rail::-moz-range-progress { height: 10px; border-radius: 999px; background: var(--dk-sticker, #ff7e1b); } .ds-rail::-moz-range-thumb { width: 26px; height: 26px; border-radius: 999px; background: var(--dk-sticker, #ff7e1b); border: 3px solid var(--dk-shelf, #fffaf7); } .ds-rail:focus-visible { outline: none; } .ds-rail:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--dk-ink, #2b2d25); outline-offset: 2px; }"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "Sticky sand header with the dot-sticker wordmark and semi-condensed links.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\"><span class=\"ds-nav-dot\"></span>Deck60</a><nav class=\"ds-nav-links\"><a href=\"#\" aria-current=\"page\">Planner</a><a href=\"#\">Decks</a><a href=\"#\">Card checker</a><a href=\"#\">Rotation</a><a href=\"#\">Guides</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 16px; background: rgba(248,242,237,0.9); backdrop-filter: blur(4px); border-bottom: 1px solid var(--dk-trim, #c6c6b6); font-family: Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-nav-mark { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--dk-ink, #2b2d25); text-decoration: none; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; font-variation-settings: \"wdth\" 72; } .ds-nav-dot { position: relative; width: 24px; height: 24px; border-radius: 999px; background: var(--dk-sticker, #ff7e1b); box-shadow: 0 1px 1px rgba(43,45,37,0.18), 0 3px 6px -2px rgba(43,45,37,0.25); transform: rotate(-8deg); } .ds-nav-dot::after { content: \"\"; position: absolute; inset: 7px; border-radius: 999px; border: 2px solid rgba(43,45,37,0.8); } .ds-nav-links { display: flex; gap: 4px; } .ds-nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: var(--dk-ink-soft, #404337); text-decoration: none; font-size: 15px; font-weight: 600; font-variation-settings: \"wdth\" 86; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-nav-links a:hover, .ds-nav-links a[aria-current] { background: var(--dk-glass-deep, #f1e4dc); color: var(--dk-ink, #2b2d25); } .ds-nav-links a:focus-visible { outline: 2px solid var(--dk-ink, #2b2d25); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Card Shop Case",
+    "overview": "Every surface is a lit singles case on a card-shop counter. The page is the warm desert-sand counter under shop light; content sits behind glass in aluminium-framed cases with a fluorescent wash across the top; each card is a real scan (or a printed slip) held in a clear toploader; prices are round orange dot stickers stuck on at a slight angle; status lives on square-cornered shelf-talker tags clipped to the shelf. The budget is the shopkeeper's hand: drag it and cards that fit lift off the shelf, the rest stay behind the glass.\n\nThe world is light only. It was chosen from the use scene: a player on a phone at home or at a lit card-shop counter, deciding what to buy next. Density is medium and list-driven; one condensed Archivo family carries everything from the headline to the sticker price, with width (not a second typeface) doing the work of hierarchy. Colour is spent sparingly: olive ink and sand ground carry the page, orange means a price or a decision to buy, sage means owned or just changed.\n\nThe world refuses the dark, neon gamer deckbuilder and the white spreadsheet table. It is a physical shop, not a dashboard.",
+    "keyCharacteristics": [
+      "Warm, user-pinned palette: light bronze, desert sand, powder petal, ash grey, dry sage, dusty olive.",
+      "One family (Archivo) with a variable width axis; condensed for headlines, prices and tags.",
+      "Real TCGdex card scans inside toploader slips, with a typographic slip as the fallback.",
+      "Orange dot stickers for prices and actions only; sage for owned and changed.",
+      "Soft, warm-olive ambient shadows; cases are lit, not lifted.",
+      "Light theme only."
+    ],
+    "rules": [
+      { "name": "The One Sticker Rule", "body": "Orange means a price or a decision to buy. It is never a background wash, never a heading colour, never a decorative accent.", "section": "colors" },
+      { "name": "The Sage Means Mine Rule", "body": "Sage marks what the player owns or what just changed. It never marks an action.", "section": "colors" },
+      { "name": "The Pinned Palette Rule", "body": "New colours come from the six pinned scales in `packages/tokens`. Add a role, not a new hex.", "section": "colors" },
+      { "name": "The Width Not Weight Rule", "body": "Reach for the width axis before adding a size step: condensed for things a shop prints (prices, tags, deck names), semi for controls, normal for reading.", "section": "typography" },
+      { "name": "The Tabular Price Rule", "body": "Every price, count and rank uses tabular lining numerals so columns of money line up.", "section": "typography" },
+      { "name": "The Lit Not Lifted Rule", "body": "Containers are lit from inside (inset highlight, top wash), not floated with big drop shadows. Only objects that move off the shelf, and overlays, get the lifted shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use sticker orange only for prices, the primary action, the budget rail and link underlines, always with olive ink text.",
+      "Do show real TCGdex card scans inside toploader slips, fall back to the typographic slip when no image exists, and keep the fan-made disclaimer (\"Fan-made tool. Not affiliated with The Pokémon Company or Nintendo.\") on every page.",
+      "Do print rotated or illegal cards in grayscale with an ink \"Rotated\" tag.",
+      "Do tint every shadow with olive ink (rgb 43 45 37) and keep cases lit with the inset highlight and top wash.",
+      "Do use tabular numerals for every price, count and rank.",
+      "Do keep touch targets at 44px or more and primary controls at 48px.",
+      "Do take new colours from the six pinned palette scales in `packages/tokens`, which also feed the React Native app."
+    ],
+    "donts": [
+      "Don't build a dark theme or a neon gamer deckbuilder look; the world is light only, chosen for the shop counter.",
+      "Don't present buy lists as a white spreadsheet table; use rows on shelves inside cases.",
+      "Don't put white text on sticker orange or sage.",
+      "Don't use orange for status; status goes on shelf-talker tags.",
+      "Don't use neutral black or grey shadows, or large drop shadows on containers.",
+      "Don't add a second typeface; vary Archivo's width and weight instead.",
+      "Don't use type band colours outside slips and tick rows."
+    ]
+  }
+}
