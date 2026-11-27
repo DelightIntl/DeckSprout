@@ -2,30 +2,66 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 
+/**
+ * The site is a path, not a pile. Six steps take a family from "a pile of
+ * cards arrived" to "we play at the card shop on Saturdays"; the shelf holds
+ * the questions that come up at any point (fakes, trades, money).
+ */
 export const CLUSTERS = {
+  start: {
+    step: 1,
+    label: "Start here",
+    title: "Get to know the cards",
+    blurb: "What's on a card, what it's worth, and how to turn a pile into a collection you both enjoy.",
+  },
+  "first-box": {
+    step: 2,
+    label: "The first box",
+    title: "Pick the right first box",
+    blurb: "The official beginner products, in order, and which one fits your child's age.",
+  },
+  "first-game": {
+    step: 3,
+    label: "First game",
+    title: "Play your first game",
+    blurb: "Six cards and ten minutes, then a real game. No rulebook first.",
+  },
+  "family-games": {
+    step: 4,
+    label: "Family games",
+    title: "Games for the whole table",
+    blurb: "Official easy modes and simple house games for little ones, grandparents and big groups.",
+  },
+  learn: {
+    step: 5,
+    label: "Learn together",
+    title: "Learn with the cards",
+    blurb: "Maths, reading and sorting, hiding inside a game they already love.",
+  },
+  "shop-day": {
+    step: 6,
+    label: "Shop day",
+    title: "Your first League night",
+    blurb: "What happens at a card shop, what to bring, and how to know they're ready.",
+  },
   safety: {
-    label: "Safety and fakes",
-    blurb: "Counterfeits, schoolyard trades, and what should never leave the house.",
+    step: 0,
+    label: "Safety",
+    title: "Fakes, trades and school",
+    blurb: "Keep the special cards safe and the swaps fair.",
   },
   money: {
+    step: 0,
     label: "Money",
-    blurb: "What packs really cost, what singles cost, and how to set a sane monthly limit.",
-  },
-  starting: {
-    label: "Starting out",
-    blurb: "What you're looking at, what the symbols mean, and what to buy first.",
-  },
-  playing: {
-    label: "Playing together",
-    blurb: "Learning the game as an adult who doesn't play it, in small pieces.",
-  },
-  tournaments: {
-    label: "Shops and tournaments",
-    blurb: "What a League actually is, and what to bring.",
+    title: "Spending without regret",
+    blurb: "Packs, singles and a monthly number that works.",
   },
 } as const;
 
 export type ClusterId = keyof typeof CLUSTERS;
+
+export const PATH: ClusterId[] = ["start", "first-box", "first-game", "family-games", "learn", "shop-day"];
+export const SHELF: ClusterId[] = ["safety", "money"];
 
 export interface GuideMeta {
   slug: string;
@@ -48,6 +84,10 @@ export interface GuideMeta {
   /** The app feature this guide naturally leads to. Drives the callout. */
   feature: string;
   featured?: boolean;
+  /** Position inside its step. Lower comes first. */
+  order: number;
+  /** Optional at-a-glance facts shown under the title, e.g. "Ages 4+", "10 min". */
+  glance: string[];
 }
 
 export interface Guide extends GuideMeta {
@@ -64,12 +104,14 @@ function parse(file: string): Guide {
     title: String(data.title ?? ""),
     question: String(data.question ?? data.title ?? ""),
     description: String(data.description ?? ""),
-    cluster: (data.cluster ?? "starting") as ClusterId,
+    cluster: (data.cluster in CLUSTERS ? data.cluster : "start") as ClusterId,
     readingMinutes: Number(data.readingMinutes ?? Math.max(2, Math.round(content.split(/\s+/).length / 220))),
     updated: String(data.updated ?? ""),
     publish: String(data.publish ?? data.updated ?? ""),
     feature: String(data.feature ?? ""),
     featured: Boolean(data.featured),
+    order: Number(data.order ?? 50),
+    glance: Array.isArray(data.glance) ? data.glance.map(String) : [],
     body: content,
   };
 }
@@ -101,9 +143,21 @@ export function getGuide(slug: string): Guide | undefined {
   return allGuides().find((g) => g.slug === slug);
 }
 
-export function guidesByCluster(): Array<{ id: ClusterId; guides: Guide[] }> {
-  const all = allGuides();
-  return (Object.keys(CLUSTERS) as ClusterId[])
-    .map((id) => ({ id, guides: all.filter((g) => g.cluster === id) }))
-    .filter((c) => c.guides.length > 0);
+export function guidesIn(id: ClusterId): Guide[] {
+  return allGuides()
+    .filter((g) => g.cluster === id)
+    .sort((a, b) => a.order - b.order);
+}
+
+/** The whole path in reading order: step 1's guides, then step 2's, and so on. */
+export function pathOrder(): Guide[] {
+  return PATH.flatMap((id) => guidesIn(id));
+}
+
+/** Previous and next guide along the path (shelf guides get none). */
+export function neighbours(slug: string): { prev?: Guide; next?: Guide } {
+  const list = pathOrder();
+  const i = list.findIndex((g) => g.slug === slug);
+  if (i < 0) return {};
+  return { prev: list[i - 1], next: list[i + 1] };
 }

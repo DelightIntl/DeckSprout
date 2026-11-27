@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const fixed = ["", "/guides", "/tools/binder-check", "/pricing", "/about"].map((p) => ({
+  const fixed = ["", "/guides", "/tools/binder-check", "/about"].map((p) => ({
     url: `${site.url}${p}`,
     lastModified: now,
     changeFrequency: "weekly" as const,

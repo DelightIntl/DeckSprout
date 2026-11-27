@@ -13,12 +13,11 @@ export type PromptTrigger =
   | "guide_read"
   | "quiz_complete"
   | "exit_intent"
-  | "pricing"
   | "manual";
 
 export interface EngagedDetail {
   trigger: PromptTrigger;
-  /** Optional context, e.g. the plan clicked on /pricing or the quiz risk band. */
+  /** Optional context, e.g. the guide slug or the quiz risk band. */
   context?: string;
   /** True when the parent asked for it (a button), which skips the frequency cap. */
   force?: boolean;

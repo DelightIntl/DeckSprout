@@ -1,54 +1,59 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { CLUSTERS, PATH } from "@/lib/guides";
+import { OpenPromptButton } from "./InterestPrompt";
 
-function Sprout() {
+export function Sprout({ size = 34 }: { size?: number }) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-vault"
+      className="sticker shrink-0 rounded-[11px]"
+      style={{ width: size, height: size }}
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#192220" strokeWidth="2">
-        <path d="M12 21V11M12 11c0-3 2-5 5-5 0 3-2 5-5 5ZM12 11c0-3-2-5-5-5 0 3 2 5 5 5Z" />
+      <svg width={size * 0.56} height={size * 0.56} viewBox="0 0 24 24" fill="none" stroke="#2b2d25" strokeWidth="2.4" strokeLinecap="round">
+        <path d="M12 21V11M12 11c0-3.2 2.2-5.5 5.5-5.5 0 3.2-2.2 5.5-5.5 5.5ZM12 11c0-3.2-2.2-5.5-5.5-5.5 0 3.2 2.2 5.5 5.5 5.5Z" />
       </svg>
     </span>
   );
 }
 
+const NAV = [
+  { href: "/guides", label: "The path" },
+  { href: "/guides#family-games", label: "Family games" },
+  { href: "/guides#learn", label: "Learn together" },
+  { href: "/tools/binder-check", label: "Binder check" },
+];
+
 export function Header() {
   return (
-    <header className="sticky top-0 z-20 border-b border-rule bg-ground/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 border-b border-rule/80 bg-ground/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           <Sprout />
-          <span className="font-display text-lg font-semibold">{site.name}</span>
+          <span className="text-xl font-extrabold tracking-tight wd-condensed">{site.name}</span>
         </Link>
 
-        <nav className="ml-auto flex items-center gap-1 sm:gap-4">
-          <Link
-            href="/guides"
-            className="rounded-lg px-2 py-1.5 text-sm font-semibold text-ink-soft hover:text-ink"
-          >
-            Guides
-          </Link>
-          <Link
-            href="/tools/binder-check"
-            className="hidden rounded-lg px-2 py-1.5 text-sm font-semibold text-ink-soft hover:text-ink sm:block"
-          >
-            Free check
-          </Link>
-          <Link
-            href="/pricing"
-            className="hidden rounded-lg px-2 py-1.5 text-sm font-semibold text-ink-soft hover:text-ink sm:block"
-          >
-            Pricing
-          </Link>
-          <Link
-            href="/#waitlist"
-            className="inline-flex h-10 items-center rounded-xl bg-honey px-3.5 text-sm font-bold text-ink transition-colors hover:bg-honey-deep"
-          >
-            Get the app
-          </Link>
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-1 md:flex">
+          {NAV.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              className="rounded-full px-3.5 py-2 text-[0.95rem] font-semibold text-ink-soft transition-colors hover:bg-ground-deep hover:text-ink"
+            >
+              {n.label}
+            </Link>
+          ))}
         </nav>
+
+        <Link
+          href="/guides"
+          className="ml-auto rounded-full px-3 py-2 text-[0.95rem] font-semibold text-ink-soft hover:text-ink md:hidden"
+        >
+          Guides
+        </Link>
+        <OpenPromptButton className="btn btn-primary min-h-10 px-4 text-sm md:ml-2">
+          Join free
+        </OpenPromptButton>
       </div>
     </header>
   );
@@ -56,38 +61,40 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-rule">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap gap-10">
-          <div className="min-w-0 max-w-sm flex-1">
+    <footer className="mt-24 bg-ink text-[#e9e4dc]">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
+          <div>
             <div className="flex items-center gap-2.5">
               <Sprout />
-              <span className="font-display text-lg font-semibold">{site.name}</span>
+              <span className="text-xl font-extrabold text-surface wd-condensed">{site.name}</span>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-              Every card app is built for the collector. This one is built for the person
-              paying.
+            <p className="mt-4 max-w-[34ch] text-[1.05rem] leading-relaxed">
+              Pokémon cards, played together. Free guides for the grown-up at the table.
             </p>
           </div>
 
-          <nav className="flex flex-col gap-2 text-sm">
-            <span className="text-xs font-bold tracking-wide text-ink-soft uppercase">Read</span>
-            <Link href="/guides" className="text-ink-soft hover:text-ink">All guides</Link>
-            <Link href="/tools/binder-check" className="text-ink-soft hover:text-ink">Binder check</Link>
-            <Link href="/pricing" className="text-ink-soft hover:text-ink">Pricing</Link>
+          <nav aria-label="The path" className="flex flex-col gap-2.5 text-[0.95rem]">
+            <span className="font-bold text-surface">The path</span>
+            {PATH.map((id) => (
+              <Link key={id} href={`/guides#${id}`} className="hover:text-surface">
+                {CLUSTERS[id].step}. {CLUSTERS[id].title}
+              </Link>
+            ))}
           </nav>
 
-          <nav className="flex flex-col gap-2 text-sm">
-            <span className="text-xs font-bold tracking-wide text-ink-soft uppercase">More</span>
-            <Link href="/about" className="text-ink-soft hover:text-ink">About</Link>
-            <Link href="/legal/privacy" className="text-ink-soft hover:text-ink">Privacy</Link>
-            <Link href="/legal/terms" className="text-ink-soft hover:text-ink">Terms</Link>
+          <nav aria-label="More" className="flex flex-col gap-2.5 text-[0.95rem]">
+            <span className="font-bold text-surface">More</span>
+            <Link href="/guides#shelf" className="hover:text-surface">Safety and money</Link>
+            <Link href="/tools/binder-check" className="hover:text-surface">Free binder check</Link>
+            <Link href="/about" className="hover:text-surface">About</Link>
+            <Link href="/legal/privacy" className="hover:text-surface">Privacy</Link>
+            <Link href="/legal/terms" className="hover:text-surface">Terms</Link>
           </nav>
         </div>
 
-        <p className="mt-10 border-t border-rule pt-6 text-xs leading-relaxed text-ink-muted">
-          {site.disclaimer} Card names, sets and numbers come from public card data; prices are
-          indicative and move daily.
+        <p className="mt-12 border-t border-white/15 pt-6 text-[0.8rem] leading-relaxed text-[#bdb6aa]">
+          {site.disclaimer} Card prices are TCGplayer market prices on the date shown and move daily.
         </p>
       </div>
     </footer>

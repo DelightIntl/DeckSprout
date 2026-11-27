@@ -28,3 +28,6 @@ android/app/build/
 coverage/
 .DS_Store
 *.log
+
+# design review captures
+.impeccable/review/

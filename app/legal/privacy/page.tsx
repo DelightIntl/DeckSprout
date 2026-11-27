@@ -17,18 +17,17 @@ export default function PrivacyPage() {
           is the whole list.
         </p>
 
-        <h2>If you join the waitlist</h2>
+        <h2>If you join the family list</h2>
         <p>
-          We store your email address, an age range for your child, which problem you picked, and
-          which page you were on. We use it to email you once when the app is installable, and to
-          decide what to build first. We do not sell it, share it, or send anything else to it.
-          Ask us and we will delete it.
+          We store your email address and the answers you tap on the way: whether you&rsquo;re a
+          parent, grandparent or teacher, an age range, where your family is with the game, what
+          you&rsquo;d like help with, and the page you were on. We use them to send you a short
+          guide each week that fits, and to decide which guides to write next. We do not sell
+          them, share them, or use them for anything else. Ask us and we will delete them.
         </p>
         <p>
-          If you answer the short questions in the box that sometimes appears after a guide, we
-          also store your answers: whether an app would be worth paying for, whether you&rsquo;d
-          like the guide emails, whether you&rsquo;d do a call, and what made the box appear.
-          Holding a founding place takes no card and commits you to nothing.
+          If you tick the boxes about a family app or a 15-minute chat, we note that too, and
+          only contact you about those if you ticked them.
         </p>
         <h2>On your device</h2>
         <p>
@@ -46,7 +45,7 @@ export default function PrivacyPage() {
           We measure which pages get read and which buttons get pressed, using privacy-preserving
           analytics that do not set advertising cookies or build a profile of you across other
           websites. We record events like &ldquo;a guide was read to the end&rdquo; and
-          &ldquo;someone opened the pricing page&rdquo;. We cannot tie those to you personally.
+          &ldquo;someone finished the binder check&rdquo;. We cannot tie those to you personally.
         </p>
 
         <h2>What this site does not do</h2>

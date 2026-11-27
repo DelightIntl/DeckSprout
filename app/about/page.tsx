@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
-import { Waitlist } from "@/components/site/Waitlist";
+import { JoinFlow } from "@/components/site/JoinFlow";
 
 export const metadata: Metadata = {
   title: "About",
@@ -17,18 +17,15 @@ export default function AboutPage() {
 
       <div className="prose-sprout mt-10">
         <p>
-          There are dozens of apps that scan trading cards. Every one of them is built for the
-          adult collector: portfolio totals, price charts, population reports, dark mode. Not
-          one of them is built for the person who actually pays for the cards, drives to the
-          shop, and referees the argument about whose Charizard it is.
+          Most Pokémon card advice online is written for adult collectors: prices, grading, investing. Almost none of it is written for the parent sitting at the kitchen table with a seven-year-old and a shoebox of cards, wondering where to start.
         </p>
 
         <h2>What this is</h2>
         <p>
-          Free guides for parents, and an app being built alongside them. The guides answer the
-          questions parents type into Google at the kitchen table. The app automates the three
-          things the guides can only explain: sorting what should stay home, judging whether a
-          swap is fair, and showing where the money went.
+          Free, step-by-step guides for the grown-up at the table: how to read a card, which
+          beginner box to buy, how to play your first game, easy family games, and how to turn
+          a collection into maths and reading practice. Every guide ends in something you do
+          together.
         </p>
 
         <h2>Where the card data comes from</h2>
@@ -48,17 +45,16 @@ export default function AboutPage() {
           <li>Tell you a card is definitely fake. No single test is reliable, so we show you what to look at and you decide.</li>
         </ul>
 
-        <h2>Honestly, where it stands</h2>
+        <h2>Where the official links go</h2>
         <p>
-          There is no app yet, no users, and nothing to install. The guides are being written
-          first because they are how we find out which problems are real. If you join the
-          waitlist, the three questions on the form decide what gets built first — that is not
-          a nicety, it is the roadmap.
+          Wherever The Pokémon Company already explains something well, such as its beginner
+          products, its How to Play videos and its printables, we link straight to it rather
+          than rewriting it.
         </p>
       </div>
 
       <div className="mt-14">
-        <Waitlist source="about" />
+        <div className="rounded-[28px] bg-step-1-soft p-5 sm:p-8"><JoinFlow source="about" /></div>
       </div>
 
       <p className="mt-10 text-xs leading-relaxed text-ink-muted">{site.disclaimer}</p>

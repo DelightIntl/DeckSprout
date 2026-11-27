@@ -2,7 +2,7 @@
  * Real prints, real numbers, TCGplayer market prices as of that date.
  * Prices move daily: anything stating a price on the site says "about". */
 
-import type { SlipType } from "@/components/app-ui/CardSlip";
+export type SlipType = "grass" | "fire" | "water" | "lightning" | "psychic" | "colorless";
 
 export interface RealCard {
   id: string;
@@ -46,6 +46,12 @@ export const CARDS = {
   "sv03.5-005": { id: "sv03.5-005", name: "Charmeleon", set: "151", number: "005/165", hp: 100, type: "fire", category: "Pokemon", stage: "Stage1", rarity: "Uncommon", mark: "G", image: "https://assets.tcgdex.net/en/sv/sv03.5/005", price: 0.29 },
   "sv03.5-006": { id: "sv03.5-006", name: "Charizard ex", set: "151", number: "006/165", hp: 330, type: "fire", category: "Pokemon", stage: "Stage2", rarity: "Double rare", mark: "G", image: "https://assets.tcgdex.net/en/sv/sv03.5/006", price: 7.76 },
   "sv03.5-199": { id: "sv03.5-199", name: "Charizard ex", set: "151", number: "199/165", hp: 330, type: "fire", category: "Pokemon", stage: "Stage2", rarity: "Special illustration rare", mark: "G", image: "https://assets.tcgdex.net/en/sv/sv03.5/199", price: 279.59 },
+  "sv03.5-025": { id: "sv03.5-025", name: "Pikachu", set: "151", number: "025/165", hp: 60, type: "lightning", category: "Pokemon", stage: "Basic", rarity: "Common", mark: "G", image: "https://assets.tcgdex.net/en/sv/sv03.5/025", price: 0.27 },
+  "sv03.5-001": { id: "sv03.5-001", name: "Bulbasaur", set: "151", number: "001/165", hp: 70, type: "grass", category: "Pokemon", stage: "Basic", rarity: "Common", mark: "G", image: "https://assets.tcgdex.net/en/sv/sv03.5/001", price: 0.29 },
+  "sv03.5-133": { id: "sv03.5-133", name: "Eevee", set: "151", number: "133/165", hp: 70, type: "colorless", category: "Pokemon", stage: "Basic", rarity: "Common", mark: "G", image: "https://assets.tcgdex.net/en/sv/sv03.5/133", price: 0.24 },
+  "sv08-057": { id: "sv08-057", name: "Pikachu ex", set: "Surging Sparks", number: "057/191", hp: 200, type: "lightning", category: "Pokemon", stage: "Basic", rarity: "Double rare", mark: "H", image: "https://assets.tcgdex.net/en/sv/sv08/057", price: 4.39 },
+  "sv08-238": { id: "sv08-238", name: "Pikachu ex", set: "Surging Sparks", number: "238/191", hp: 200, type: "lightning", category: "Pokemon", stage: "Basic", rarity: "Special illustration rare", mark: "H", image: "https://assets.tcgdex.net/en/sv/sv08/238", price: 210.19 },
+  "sv03.5-151": { id: "sv03.5-151", name: "Mew ex", set: "151", number: "151/165", hp: 180, type: "psychic", category: "Pokemon", stage: "Basic", rarity: "Double rare", mark: "G", image: "https://assets.tcgdex.net/en/sv/sv03.5/151", price: 6.17 },
 } as const satisfies Record<string, RealCard>;
 
 export type CardId = keyof typeof CARDS;

@@ -47,19 +47,19 @@ Defined once in `lib/analytics.ts`. Every event exists to answer a question we n
 
 | Event | Fires when | The question it answers |
 | --- | --- | --- |
-| `guide_read` | 75% scrolled **and** 30s dwell | Which guides hold a parent, rather than which get clicked. A pageview means nothing here. |
-| `feature_interest` | An in-article callout is clicked | **Which of the three wedges is the real one** — Vault, fakes, or budget. This decides what ships in v1. |
-| `waitlist_open` | The form is focused | Form friction. A big gap between open and join means the three questions are too much. |
-| `waitlist_join` | Submitted | The strongest signal we have, carrying age band, problem and platform. |
-| `platform_intent` | Submitted with iOS or Android | **iOS or Android first.** |
-| `pricing_view` | The pricing page renders | Who is evaluating rather than browsing. |
-| `price_interest` | A plan + interval is clicked | **The price test.** Whether $13.99 survives contact with a parent, and whether lifetime pulls. |
-| `quiz_start` / `quiz_complete` | The free tool | Whether a zero-signup tool converts better than a guide. Carries the risk band. |
-| `prompt_shown` / `prompt_dismiss` | The interest prompt opens / is closed early | Which moments earn an ask, and which step asks too much. |
-| `prompt_answer` | Each answer in the prompt | The problem distribution from people who never reach a form. |
-| `pay_intent` | Step 2 of the prompt, before any email | **Will they pay.** reserve / trial_first / free_only / guides_only. See `docs/11-validation.md`. |
-| `newsletter_join` | Guides-only email | Content audience versus product audience. |
-| `call_optin` | Ticked "I'd do a 15-minute call" | The interview list. |
+| `guide_read` | 75% scrolled **and** 30s dwell | Which guides hold a parent, rather than which get clicked. |
+| `official_click` | An official pokemon.com link is followed | Which official products and resources parents actually want. |
+| `join_start` / `join_answer` | First tap / each tap in the family-list flow | The role, age, stage and help-wanted distribution, including people who never give an email. |
+| `join_complete` | Email given at the end of the flow | The strongest signal we have. Carries role, age band, stage, help wanted, app interest. |
+| `platform_intent` | Ticked "tell me if a family app comes along" + phone | **iOS or Android first**, from parents who opted in. |
+| `call_optin` | Ticked the 15-minute chat | The interview list. |
+| `prompt_shown` / `prompt_dismiss` | The popup opens / is closed early | Which moments earn an ask. |
+| `quiz_start` / `quiz_complete` | The free binder check | Whether a zero-signup tool converts better than a guide. |
+
+**Changed 2026-11-27:** the site is now a pure guide. The pricing page, price tests and the
+founding-price reservation are gone; app interest is a single opt-in checkbox at the end of the
+family-list flow, never a price. `docs/11-validation.md` is kept for the reasoning, but its
+pay-intent ladder no longer runs on the site.
 
 Vercel Analytics is already wired in `app/layout.tsx` (`<Analytics />` + `<SpeedInsights />`).
 Custom events appear under Analytics → Events once the project is deployed; they do not record
@@ -116,17 +116,19 @@ create index waitlist_source_idx  on public.waitlist (source);
 create index waitlist_problem_idx on public.waitlist (problem);
 ```
 
-The interest prompt (added 2026-11-27) records more. Run this too, on a new or existing table:
+The family-list flow (2026-11-27) records more. Run this too, on a new or existing table:
 
 ```sql
 alter table public.waitlist
-  add column if not exists list       text not null default 'app',  -- app | newsletter
-  add column if not exists pay_intent text,                          -- reserve | trial_first | free_only | guides_only
-  add column if not exists call_ok    boolean not null default false,
-  add column if not exists newsletter boolean not null default false,
-  add column if not exists trigger    text;                          -- guide_read | quiz_complete | exit_intent | pricing | manual
+  add column if not exists role         text,     -- parent | grandparent | teacher | player
+  add column if not exists stage        text,     -- collecting | starting | playing | shop
+  add column if not exists help         text,     -- comma-separated topics
+  add column if not exists app_interest boolean not null default false,
+  add column if not exists call_ok      boolean not null default false,
+  add column if not exists trigger      text;     -- inline | guide_read | quiz_complete | exit_intent | manual
 
-create index if not exists waitlist_pay_intent_idx on public.waitlist (pay_intent);
+-- problem is no longer written; platform is only set when app_interest is true.
+create index if not exists waitlist_stage_idx on public.waitlist (stage);
 ```
 
 RLS on with **no policies** means the anon key cannot read or write it at all; only the service

@@ -1,5 +1,11 @@
 # Validating that parents will pay — before building the iOS app
 
+> **Superseded on the site, 2026-11-27.** The owner removed pricing from the website and made it
+> a pure guide. The interest prompt now runs the family-list flow (are you a parent → age →
+> stage → help wanted → email), with app interest as one opt-in checkbox. The research below
+> still holds and is the plan for *later*, once there is something to price: run the price step
+> in email to opted-in families, not on the public site.
+
 Written 2026-11-27. This is the reasoning behind the interest prompt
 (`components/site/InterestPrompt.tsx`) and the numbers we have agreed to judge it by. Read
 `docs/10-website.md` §2 first; this extends its decision rules.
