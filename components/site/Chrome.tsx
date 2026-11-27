@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { CLUSTERS, PATH } from "@/lib/guides";
+import { HUBS } from "@/lib/hubs";
 import { OpenPromptButton } from "./InterestPrompt";
 
 export function Sprout({ size = 34 }: { size?: number }) {
@@ -18,10 +19,12 @@ export function Sprout({ size = 34 }: { size?: number }) {
 }
 
 const NAV = [
-  { href: "/guides", label: "The path" },
-  { href: "/guides#family-games", label: "Family games" },
-  { href: "/guides#learn", label: "Learn together" },
-  { href: "/tools/binder-check", label: "Binder check" },
+  { href: "/guides", label: "The path", wide: false },
+  { href: "/pokemon-game-night", label: "Game night", wide: true },
+  { href: "/pokemon-family-games", label: "Family games", wide: false },
+  { href: "/pokemon-maths", label: "Maths", wide: false },
+  { href: "/pokemon-story-time", label: "Stories", wide: false },
+  { href: "/pokemon-league-night", label: "League", wide: true },
 ];
 
 export function Header() {
@@ -38,23 +41,32 @@ export function Header() {
             <Link
               key={n.href}
               href={n.href}
-              className="rounded-full px-3.5 py-2 text-[0.95rem] font-semibold text-ink-soft transition-colors hover:bg-ground-deep hover:text-ink"
+              className={`${n.wide ? "hidden lg:inline-flex" : ""} rounded-full px-3 py-2 text-[0.95rem] font-semibold text-ink-soft transition-colors hover:bg-ground-deep hover:text-ink`}
             >
               {n.label}
             </Link>
           ))}
         </nav>
 
-        <Link
-          href="/guides"
-          className="ml-auto rounded-full px-3 py-2 text-[0.95rem] font-semibold text-ink-soft hover:text-ink md:hidden"
-        >
-          Guides
-        </Link>
-        <OpenPromptButton className="btn btn-primary min-h-10 px-4 text-sm md:ml-2">
+        <OpenPromptButton className="btn btn-primary ml-auto min-h-10 px-4 text-sm sm:min-h-10 md:ml-2">
           Join free
         </OpenPromptButton>
       </div>
+      {/* Phones and small tablets: the same links as a swipeable row */}
+      <nav aria-label="Main" className="-mt-1 overflow-x-auto px-4 pb-2.5 md:hidden no-scrollbar">
+        <ul className="flex min-w-max gap-2">
+          {NAV.map((n) => (
+            <li key={n.href}>
+              <Link
+                href={n.href}
+                className="inline-flex min-h-9 items-center rounded-full bg-surface px-3.5 text-[0.9rem] font-semibold text-ink-soft ring-1 ring-rule hover:text-ink"
+              >
+                {n.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }
@@ -63,7 +75,7 @@ export function Footer() {
   return (
     <footer className="mt-24 bg-ink text-[#e9e4dc]">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
               <Sprout />
@@ -79,6 +91,15 @@ export function Footer() {
             {PATH.map((id) => (
               <Link key={id} href={`/guides#${id}`} className="hover:text-surface">
                 {CLUSTERS[id].step}. {CLUSTERS[id].title}
+              </Link>
+            ))}
+          </nav>
+
+          <nav aria-label="Together" className="flex flex-col gap-2.5 text-[0.95rem]">
+            <span className="font-bold text-surface">Together</span>
+            {HUBS.map((h) => (
+              <Link key={h.slug} href={`/${h.slug}`} className="hover:text-surface">
+                {h.word}
               </Link>
             ))}
           </nav>

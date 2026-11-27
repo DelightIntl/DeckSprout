@@ -136,6 +136,11 @@
   }
 }
 
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
 @utility tnum { font-variant-numeric: tabular-nums lining-nums; }
 @utility wd-condensed { font-family: var(--font-display); font-variation-settings: "wdth" 96; }
 @utility wd-semi { font-variation-settings: "wdth" 86; }
@@ -187,20 +192,29 @@
 }
 
 @layer components {
+  /* Buttons: 44px tall on phones (Apple's minimum touch target), 48px from
+     tablets up. .btn-lg is for the one or two main actions on a page. */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0 1.25rem;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0 1.05rem;
     border-radius: 999px;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+    line-height: 1.15;
+    white-space: nowrap;
     transition: background-color 160ms var(--ease-case), transform 160ms var(--ease-case),
       box-shadow 160ms var(--ease-case);
   }
   .btn:active { transform: translateY(1px); }
+  .btn-lg { min-height: 3rem; padding: 0 1.4rem; font-size: 1rem; }
+  @media (min-width: 640px) {
+    .btn { min-height: 3rem; padding: 0 1.3rem; font-size: 0.95rem; }
+    .btn-lg { min-height: 3.25rem; padding: 0 1.6rem; font-size: 1.02rem; }
+  }
   .btn-primary {
     background: var(--color-sticker);
     color: var(--color-ink);

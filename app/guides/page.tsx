@@ -24,7 +24,7 @@ export default function GuidesIndex() {
       </p>
 
       {/* Jump bar */}
-      <nav aria-label="Steps" className="-mx-4 mt-8 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+      <nav aria-label="Steps" className="-mx-4 mt-8 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 no-scrollbar">
         <ol className="flex min-w-max gap-2">
           {PATH.map((id) => (
             <li key={id}>

@@ -53,7 +53,7 @@ const SCENES: Scene[] = [
         answer: "Yes, just. It has 20 HP left.",
       },
     ],
-    more: { href: "/guides/how-to-play-pokemon-cards-with-your-kid", label: "Play your first game" },
+    more: { href: "/pokemon-game-night", label: "Plan a game night" },
   },
   {
     word: "maths time",
@@ -96,7 +96,7 @@ const SCENES: Scene[] = [
         answer: "3 counters = 30 damage. 70 − 30 = 40 left, so 4 more counters.",
       },
     ],
-    more: { href: "/guides/teach-maths-with-pokemon-cards", label: "More maths games" },
+    more: { href: "/pokemon-maths", label: "More maths questions" },
   },
   {
     word: "story time",
@@ -121,7 +121,7 @@ const SCENES: Scene[] = [
         body: <>Eevee is nervous about the big tournament. Pikachu ex has a plan to help. What is it?</>,
       },
     ],
-    more: { href: "/guides/reading-and-sorting-with-pokemon-cards", label: "Reading and story games" },
+    more: { href: "/pokemon-story-time", label: "More story starters" },
   },
   {
     word: "family time",
@@ -135,7 +135,7 @@ const SCENES: Scene[] = [
         body: <>Catch one Pokémon of each colour to win. Grass, Fire, Water: the four-year-old can play too.</>,
       },
     ],
-    more: { href: "/guides/family-games-with-pokemon-cards", label: "Five family games" },
+    more: { href: "/pokemon-family-games", label: "Find a family game" },
   },
   {
     word: "Saturday fun",
@@ -149,7 +149,7 @@ const SCENES: Scene[] = [
         body: <>Deck in sleeves, a dice, a coin, a snack. Off to the card shop to play other kids.</>,
       },
     ],
-    more: { href: "/guides/what-happens-at-a-pokemon-league", label: "What happens at League" },
+    more: { href: "/pokemon-league-night", label: "League night checklist" },
   },
 ];
 
@@ -208,7 +208,7 @@ export function HeroScene({ children }: { children?: ReactNode }) {
 
       {/* The scene for the current word */}
       <div
-        className="mx-auto mt-10 max-w-4xl px-4 sm:px-6"
+        className="mx-auto mt-8 max-w-4xl px-4 sm:px-6 md:mt-10"
         onMouseEnter={() => (paused.current = true)}
         onMouseLeave={() => (paused.current = false)}
         onFocus={() => (paused.current = true)}
@@ -216,12 +216,12 @@ export function HeroScene({ children }: { children?: ReactNode }) {
         onTouchStart={() => (paused.current = true)}
       >
         <div
-          className="relative overflow-hidden rounded-[30px] px-5 py-7 transition-colors duration-500 sm:px-8 sm:py-9"
+          className="relative overflow-hidden rounded-[30px] px-4 pt-6 pb-4 transition-colors duration-500 sm:px-8 sm:pt-8 sm:pb-5"
           style={{ background: s.soft }}
         >
           <div key={`${i}-${q}`} className="step-in grid items-center gap-6 md:grid-cols-[1fr_1fr] md:gap-10">
             {/* Cards */}
-            <div className="relative flex min-h-[190px] items-center justify-center sm:min-h-[240px]">
+            <div className="relative flex min-h-[170px] items-center justify-center sm:min-h-[220px]">
               {p.cards.length === 2 ? (
                 <span className="sticker absolute top-1/2 left-1/2 z-10 h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full text-base">VS</span>
               ) : null}
@@ -267,13 +267,13 @@ export function HeroScene({ children }: { children?: ReactNode }) {
                       paused.current = true;
                       setReveal(true);
                     }}
-                    className="btn btn-primary min-h-11 px-4 text-[0.92rem]"
+                    className="btn btn-primary"
                   >
                     Show the answer
                   </button>
                 ) : null}
                 {s.prompts.length > 1 ? (
-                  <button type="button" onClick={next} className="btn btn-ghost min-h-11 px-4 text-[0.92rem]">
+                  <button type="button" onClick={next} className="btn btn-ghost">
                     {s.another}
                   </button>
                 ) : null}
@@ -291,7 +291,7 @@ export function HeroScene({ children }: { children?: ReactNode }) {
           </div>
 
           {/* Scene picker */}
-          <div className="mt-6 flex justify-center gap-2" role="tablist" aria-label="Choose a moment">
+          <div className="mt-4 flex justify-center gap-1" role="tablist" aria-label="Choose a moment">
             {SCENES.map((sc, n) => (
               <button
                 key={sc.word}
@@ -300,9 +300,13 @@ export function HeroScene({ children }: { children?: ReactNode }) {
                 aria-selected={n === i}
                 aria-label={sc.word}
                 onClick={() => pick(n)}
-                className="h-2.5 rounded-full transition-all duration-300"
-                style={{ width: n === i ? 28 : 10, background: n === i ? sc.bg : "var(--color-rule-strong)" }}
-              />
+                className="flex h-8 items-center px-1"
+              >
+                <span
+                  className="block h-2.5 rounded-full transition-all duration-300"
+                  style={{ width: n === i ? 28 : 10, background: n === i ? sc.bg : "var(--color-rule-strong)" }}
+                />
+              </button>
             ))}
           </div>
         </div>

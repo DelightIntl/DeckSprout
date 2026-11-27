@@ -13,28 +13,28 @@ const MOMENTS: Array<{ title: string; body: string; href: string; card: CardId; 
   {
     title: "The first time they beat you",
     body: "Six cards, ten minutes, no rulebook. By the third game they're explaining the rules to you.",
-    href: "/guides/how-to-play-pokemon-cards-with-your-kid",
+    href: "/pokemon-game-night",
     card: "sv03.5-007",
     tone: "var(--color-step-3)",
   },
   {
     title: "Maths that doesn't feel like homework",
     body: "Every attack is a subtraction in tens. Weakness is times two. They'll ask for more.",
-    href: "/guides/teach-maths-with-pokemon-cards",
+    href: "/pokemon-maths",
     card: "sv03.5-151",
     tone: "var(--color-step-5)",
   },
   {
     title: "The four-year-old who wins",
     body: "Poké Catch is the official game for kids who can't read yet. Grandparents can play it too.",
-    href: "/guides/poke-catch-easy-pokemon-game-for-young-kids",
+    href: "/pokemon-family-games",
     card: "sv03.5-001",
     tone: "var(--color-step-4)",
   },
   {
     title: "Packing the deck box for League night",
     body: "What really happens at a card shop, and the small bag of things that makes it easy.",
-    href: "/guides/what-happens-at-a-pokemon-league",
+    href: "/pokemon-league-night",
     card: "sv08-057",
     tone: "var(--color-step-6)",
   },
@@ -57,20 +57,20 @@ export default function Home() {
             Simple, step-by-step guides for the grown-up at the table. Learn the cards, play your
             first game, and turn a shoebox into afternoons you&rsquo;ll both remember.
           </p>
-          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/guides" className="btn btn-primary w-full sm:w-auto">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/guides" className="btn btn-primary btn-lg">
               Start the path
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </Link>
-            <OpenPromptButton className="btn btn-ghost w-full sm:w-auto">Get a guide a week</OpenPromptButton>
+            <OpenPromptButton className="btn btn-ghost btn-lg">Get a guide a week</OpenPromptButton>
           </div>
         </HeroScene>
       </section>
 
       {/* ── Try it: read a card ─────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 md:pt-20 lg:px-8">
+      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 md:pt-16 lg:px-8">
         <h2 className="max-w-[20ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">
           Read your first card together, in two minutes
         </h2>
@@ -165,7 +165,7 @@ export default function Home() {
                     </span>
                     <span className="mt-2 block leading-relaxed text-[#d9d3c8]">{m.body}</span>
                     <span className="mt-3 inline-block text-sm font-bold text-sticker-mid group-hover:underline">
-                      Read the guide →
+                      Explore →
                     </span>
                   </span>
                 </Link>

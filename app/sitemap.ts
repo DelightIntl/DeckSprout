@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { allGuides } from "@/lib/guides";
 import { site } from "@/lib/site";
+import { HUBS } from "@/lib/hubs";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const fixed = ["", "/guides", "/tools/binder-check", "/about"].map((p) => ({
+  const fixed = ["", "/guides", ...HUBS.map((h) => `/${h.slug}`), "/tools/binder-check", "/about"].map((p) => ({
     url: `${site.url}${p}`,
     lastModified: now,
     changeFrequency: "weekly" as const,
