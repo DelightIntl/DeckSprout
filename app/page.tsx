@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { RealCard } from "@/components/site/RealCard";
-import { RotatingWord } from "@/components/site/RotatingWord";
+import { HeroScene } from "@/components/site/HeroScene";
+import { MomentTiles } from "@/components/site/MomentTiles";
 import { JoinFlow } from "@/components/site/JoinFlow";
 import { CardTour } from "@/components/site/CardTour";
 import { OpenPromptButton } from "@/components/site/InterestPrompt";
@@ -52,12 +53,7 @@ export default function Home() {
     <>
       {/* ── Hero ───────────────────────────────────────────── */}
       <section className="relative overflow-hidden">
-        <div className="mx-auto max-w-5xl px-4 pt-10 text-center sm:px-6 md:pt-14 lg:px-8">
-          <h1 className="text-[clamp(2.5rem,8.2vw,5.2rem)] leading-[1.02] font-semibold">
-            Pokémon cards are
-            <br />
-            <RotatingWord />
-          </h1>
+        <HeroScene>
           <p className="mx-auto mt-6 max-w-[44ch] text-[1.15rem] leading-relaxed text-ink-soft sm:text-[1.2rem]">
             Simple, step-by-step guides for the grown-up at the table. Learn the cards, play your
             first game, and turn a shoebox into afternoons you&rsquo;ll both remember.
@@ -71,42 +67,8 @@ export default function Home() {
             </Link>
             <OpenPromptButton className="btn btn-ghost w-full sm:w-auto">Get a guide a week</OpenPromptButton>
           </div>
-        </div>
-
-        {/* A fan of real cards on a shelf, with the moments they lead to */}
-        <div className="mx-auto mt-10 max-w-4xl px-4 sm:px-6">
-          <div className="shelf-lip mx-auto flex max-w-[640px] items-end justify-center">
-            {(
-              [
-                ["sv03.5-001", "-10deg", "w-[21%]", 0],
-                ["sv03.5-004", "-5deg", "w-[23%]", 80],
-                ["sv03.5-199", "0deg", "w-[28%] z-10", 160],
-                ["sv03.5-007", "5deg", "w-[23%]", 240],
-                ["sv03.5-025", "10deg", "w-[21%]", 320],
-              ] as const
-            ).map(([id, r, w, d]) => (
-              <RealCard
-                key={id}
-                id={id}
-                priority={id === "sv03.5-199"}
-                className={`deal -mx-[2.2%] ${w}`}
-                style={{ "--r": r, "--d": `${d}ms` } as React.CSSProperties}
-              />
-            ))}
-          </div>
-          <ul className="mx-auto mt-7 flex max-w-[640px] flex-wrap justify-center gap-2.5">
-            {[
-              ["Your first game", "var(--color-step-3-soft)"],
-              ["First evolution", "var(--color-step-4-soft)"],
-              ["Maths without worksheets", "var(--color-step-5-soft)"],
-              ["League night", "var(--color-step-6-soft)"],
-            ].map(([t, bg]) => (
-              <li key={t} className="rounded-full px-4 py-2 text-[0.95rem] font-semibold text-ink" style={{ background: bg }}>
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
+        </HeroScene>
+        <MomentTiles />
       </section>
 
       {/* ── Try it: read a card ─────────────────────────────── */}
