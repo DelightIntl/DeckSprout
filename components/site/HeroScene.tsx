@@ -208,17 +208,19 @@ export function HeroScene({ children }: { children?: ReactNode }) {
 
       {/* Right on large screens, below on phones: the scene */}
       <div
-        className="min-w-0 mt-4 border-t border-rule pt-8 lg:mt-0 lg:border-t-0 lg:pt-0"
+        className="min-w-0 mt-4 lg:mt-0"
         onMouseEnter={() => (paused.current = true)}
         onMouseLeave={() => (paused.current = false)}
         onFocus={() => (paused.current = true)}
         onBlur={() => (paused.current = false)}
         onTouchStart={() => (paused.current = true)}
       >
-        {/* A line for the parent, in the friendly display face */}
-        <p className="mx-auto mb-2 max-w-[18ch] text-center font-display text-[clamp(1.6rem,6vw,2.1rem)] leading-[1.1] font-semibold text-ink lg:text-[1.9rem]">
-          Try this one with your child tonight
-        </p>
+        {/* A line for the parent, set in a trading-card band that doubles as the divider */}
+        <div className="poke-band -mx-4 mb-4 sm:-mx-6 lg:mx-0 lg:rounded-2xl">
+          <span aria-hidden="true" className="poke-ball" />
+          <p className="poke-band-text text-[clamp(1.2rem,4.8vw,1.5rem)]">Try this one with your child tonight</p>
+          <span aria-hidden="true" className="poke-ball" />
+        </div>
 
         <PeekStage
           cards={p.cards}
