@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { RealCard } from "@/components/site/RealCard";
 import { HeroScene } from "@/components/site/HeroScene";
-import { MomentTiles } from "@/components/site/MomentTiles";
 import { JoinFlow } from "@/components/site/JoinFlow";
 import { CardTour } from "@/components/site/CardTour";
 import { OpenPromptButton } from "@/components/site/InterestPrompt";
@@ -68,7 +67,6 @@ export default function Home() {
             <OpenPromptButton className="btn btn-ghost w-full sm:w-auto">Get a guide a week</OpenPromptButton>
           </div>
         </HeroScene>
-        <MomentTiles />
       </section>
 
       {/* ── Try it: read a card ─────────────────────────────── */}
