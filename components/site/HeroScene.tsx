@@ -192,9 +192,10 @@ export function HeroScene({ children }: { children?: ReactNode }) {
     <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-8 sm:px-6 md:pt-12 lg:grid-cols-[1.3fr_minmax(0,420px)] lg:gap-14 lg:px-8 lg:pt-16">
       {/* Left on large screens, top on phones: the headline */}
       <div className="text-center lg:text-left">
-        <h1 className="text-[clamp(2.4rem,8vw,4.6rem)] leading-[1.02] font-semibold lg:text-[clamp(2.9rem,3.9vw,4.1rem)]">
-          Pokémon cards are
-          <br />
+        <h1 className="text-[clamp(2.15rem,7.6vw,4.3rem)] leading-[1.04] font-semibold lg:text-[clamp(2.7rem,3.6vw,3.8rem)]">
+          Your kid&rsquo;s Pokémon cards
+          <br className="hidden sm:block" /> can be{" "}
+          <br className="sm:hidden" />
           <span className="sr-only">game night, maths time, story time, family time and Saturday fun</span>
           <span
             aria-hidden="true"
@@ -211,22 +212,34 @@ export function HeroScene({ children }: { children?: ReactNode }) {
         {children}
       </div>
 
-      {/* Phones and tablets: a clear break between the intro and the scene */}
-      <div className="-mb-2 flex items-center gap-3 text-[0.9rem] font-semibold text-ink-muted lg:hidden" aria-hidden="true">
-        <span className="h-px flex-1 bg-rule-strong" />
-        Try one now
-        <span className="h-px flex-1 bg-rule-strong" />
-      </div>
-
       {/* Right on large screens, below on phones: the scene */}
       <div
-        className="min-w-0"
+        className="min-w-0 mt-4 border-t border-rule pt-8 lg:mt-0 lg:border-t-0 lg:pt-0"
         onMouseEnter={() => (paused.current = true)}
         onMouseLeave={() => (paused.current = false)}
         onFocus={() => (paused.current = true)}
         onBlur={() => (paused.current = false)}
         onTouchStart={() => (paused.current = true)}
       >
+        {/* Pick a moment: the tabs double as the break between intro and scene */}
+        <div className="mx-auto mb-3 flex max-w-[440px] flex-wrap justify-center gap-1.5" role="tablist" aria-label="Choose a moment">
+          {SCENES.map((sc, n) => (
+            <button
+              key={sc.word}
+              type="button"
+              role="tab"
+              aria-selected={n === i}
+              onClick={() => pick(n)}
+              className={`inline-flex min-h-9 items-center rounded-full border-2 px-3 font-display text-[0.88rem] font-semibold whitespace-nowrap transition-colors duration-300 ${
+                n === i ? "" : "border-rule bg-surface text-ink-soft hover:border-sticker hover:bg-sticker hover:text-ink"
+              }`}
+              style={n === i ? { background: sc.bg, borderColor: sc.bg, color: sc.fg } : undefined}
+            >
+              {sc.word.charAt(0).toUpperCase() + sc.word.slice(1)}
+            </button>
+          ))}
+        </div>
+
         <PeekStage
           cards={p.cards}
           stageKey={`${i}-${q}`}
@@ -234,7 +247,7 @@ export function HeroScene({ children }: { children?: ReactNode }) {
           footerBg={s.soft}
           accent={s.bg}
           maxWidth={440}
-          minBody={248}
+          minBody={196}
           footer={
             <>
               {s.prompts.length > 1 ? (
@@ -253,13 +266,7 @@ export function HeroScene({ children }: { children?: ReactNode }) {
           }
         >
           <div key={`${i}-${q}`} className="step-in">
-            <span
-              className="inline-block rounded-full px-2.5 py-0.5 text-[0.8rem] font-semibold wd-condensed"
-              style={{ background: s.soft, color: "var(--color-ink)" }}
-            >
-              {s.word.charAt(0).toUpperCase() + s.word.slice(1)}
-            </span>
-            <p className="mt-1.5 text-[1.3rem] leading-tight font-semibold text-ink wd-condensed">{p.title}</p>
+            <p className="text-[1.3rem] leading-tight font-semibold text-ink wd-condensed">{p.title}</p>
             <p className="mx-auto mt-1.5 max-w-[34ch] text-[1rem] leading-relaxed text-ink-soft [&_b]:font-bold [&_b]:text-ink">
               {p.body}
             </p>
@@ -282,25 +289,6 @@ export function HeroScene({ children }: { children?: ReactNode }) {
           </div>
         </PeekStage>
 
-        {/* Scene picker */}
-        <div className="mt-2 flex justify-center gap-1" role="tablist" aria-label="Choose a moment">
-          {SCENES.map((sc, n) => (
-            <button
-              key={sc.word}
-              type="button"
-              role="tab"
-              aria-selected={n === i}
-              aria-label={sc.word}
-              onClick={() => pick(n)}
-              className="flex h-9 items-center px-1"
-            >
-              <span
-                className="block h-2.5 rounded-full transition-all duration-300"
-                style={{ width: n === i ? 28 : 10, background: n === i ? sc.bg : "var(--color-rule-strong)" }}
-              />
-            </button>
-          ))}
-        </div>
       </div>
     </div>
   );

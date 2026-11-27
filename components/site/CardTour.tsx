@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CARDS, cardImage } from "@/lib/cards";
 import { TOURS } from "@/lib/tours";
 
@@ -162,9 +162,12 @@ function ZoomView({
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
 
-  useEffect(() => {
+  // Measure before the first paint so the card is never missing or dark.
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const r = el.getBoundingClientRect();
+    setSize({ w: r.width, h: r.height });
     const ro = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }));
     ro.observe(el);
     return () => ro.disconnect();
@@ -191,7 +194,7 @@ function ZoomView({
           style={{ width: cw, height: ch, transform: `translate(${tx}px, ${ty}px) scale(${scale})` }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- local card scan */}
-          <img src={cardSrc} alt={alt} width={600} height={825} className="absolute inset-0 h-full w-full rounded-[3%] object-cover" />
+          <img src={cardSrc} alt={alt} width={600} height={825} decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full rounded-[3%] object-cover" />
           <span
             aria-hidden="true"
             className="absolute rounded-[4px] transition-all duration-700 ease-[var(--ease-case)]"

@@ -44,26 +44,26 @@ export const TOURS: Record<string, Tour> = {
     steps: [
       {
         title: "The name",
-        box: { x: 18, y: 2.5, w: 40, h: 6 },
+        box: { x: 18.5, y: 3, w: 38.5, h: 5.5 },
         body: "Which Pokémon this is. There are hundreds of different Charmander cards, so the name alone never identifies a card.",
         say: "Can you read its name? Let's sound it out together.",
       },
       {
         title: "Basic, Stage 1 or Stage 2",
-        box: { x: 2, y: 2.5, w: 17, h: 4.5 },
+        box: { x: 2.2, y: 2.6, w: 16.5, h: 4 },
         body: "A Basic can be played straight away. Stage 1 and Stage 2 cards must be placed on top of the Pokémon they evolve from.",
         say: "Basic means this one can start the game.",
       },
       {
         title: "HP: how tough it is",
-        box: { x: 72, y: 2.5, w: 15, h: 6.5 },
+        box: { x: 75, y: 3.6, w: 12, h: 5 },
         body: "Hit Points. When the damage on a Pokémon reaches this number, it's Knocked Out. Most Basics have 40 to 100; big ex cards go past 300.",
         say: "70 HP. How many hits of 10 would knock it out?",
         tag: "Maths",
       },
       {
         title: "The type",
-        box: { x: 88.5, y: 2.5, w: 8, h: 6.5 },
+        box: { x: 87.6, y: 3.3, w: 7.8, h: 5.6 },
         body: "The coloured symbol shows its type, here Fire. Type decides which Energy powers its attacks and what it's strong or weak against. It's also the easiest way to sort a pile.",
         say: "What colour is the symbol? Find another Fire card!",
       },
@@ -88,18 +88,18 @@ export const TOURS: Record<string, Tour> = {
       },
       {
         title: "The regulation mark",
-        box: { x: 2.6, y: 93, w: 4.4, h: 3.8 },
+        box: { x: 5.9, y: 93.6, w: 2.9, h: 3.1 },
         body: "This single letter decides whether a card is allowed at official events. Older letters rotate out each year. At the kitchen table, every card is fine.",
       },
       {
         title: "Set and collector number",
-        box: { x: 6.8, y: 93, w: 20.5, h: 4 },
+        box: { x: 9.2, y: 93.6, w: 18, h: 3.4 },
         body: "The set code and number, 004 of 165, identify this exact card. This is what you search for to find its price.",
         tag: "Price check",
       },
       {
         title: "The rarity symbol",
-        box: { x: 27.5, y: 93, w: 3.6, h: 4 },
+        box: { x: 27.6, y: 94.2, w: 2.8, h: 2.8 },
         body: "A circle means common, a diamond uncommon, a star rare. Stars in gold, or a number higher than the set size, mean a special card worth checking.",
         tag: "Value clue",
       },
@@ -114,14 +114,14 @@ export const TOURS: Record<string, Tour> = {
     steps: [
       {
         title: "Clue 1: the number is past the set size",
-        box: { x: 6.5, y: 93, w: 22, h: 4 },
+        box: { x: 9.4, y: 93.6, w: 18, h: 3.4 },
         body: "199 out of 165. Cards numbered beyond the set are 'secret rares', printed on top of the normal set. Always the first thing to check.",
         say: "Is the first number bigger than the second? That's a secret!",
         tag: "Value clue",
       },
       {
         title: "Clue 2: gold stars",
-        box: { x: 28, y: 93, w: 5.6, h: 4 },
+        box: { x: 27.6, y: 94, w: 5.6, h: 3.2 },
         body: "Two gold stars mark a Special Illustration Rare, one of the rarest prints in a set.",
         tag: "Value clue",
       },
@@ -134,12 +134,12 @@ export const TOURS: Record<string, Tour> = {
       },
       {
         title: "ex: a powerful Pokémon",
-        box: { x: 18, y: 2.5, w: 40, h: 6.5 },
+        box: { x: 18.6, y: 3.4, w: 40, h: 5.4 },
         body: "'ex' after a name means a stronger Pokémon with high HP. The catch: when it's Knocked Out, your opponent takes two Prize cards, not one.",
       },
       {
         title: "Evolves from…",
-        box: { x: 2, y: 6, w: 48, h: 10 },
+        box: { x: 2.2, y: 6, w: 45, h: 10.6 },
         body: "Stage 2: it can only be played on top of a Charmeleon, which goes on a Charmander. The commonest reason a favourite card 'doesn't work'.",
         say: "Which Pokémon does it grow from? Let's find it in the pile.",
       },
@@ -150,7 +150,7 @@ export const TOURS: Record<string, Tour> = {
       },
       {
         title: "Check the price the right way",
-        box: { x: 6.5, y: 93, w: 22, h: 4 },
+        box: { x: 9.4, y: 93.6, w: 18, h: 3.4 },
         body: "Search the name plus the number (\"Charizard ex 199/165\") and look at what it has sold for, not asking prices. This one is about $280. The regular Charizard ex from the same set, number 006, is about $8.",
         tag: "Price check",
       },

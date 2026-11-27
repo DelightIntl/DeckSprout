@@ -54,8 +54,8 @@ export default function Home() {
       <section className="relative overflow-hidden">
         <HeroScene>
           <p className="mx-auto mt-5 max-w-[42ch] text-[1.12rem] leading-relaxed text-ink-soft sm:text-[1.18rem] lg:mx-0">
-            Simple, step-by-step guides for the grown-up at the table. Learn the cards, play your
-            first game, and turn a shoebox into afternoons you&rsquo;ll both remember.
+            Free guides for parents who don&rsquo;t play (yet). Understand the cards, play your first
+            game together, and turn that shoebox into afternoons you&rsquo;ll both remember.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 lg:justify-start">
             <Link href="/guides" className="btn btn-primary btn-lg">
@@ -74,11 +74,11 @@ export default function Home() {
       {/* ── Try it: read a card ─────────────────────────────── */}
       <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 md:pt-16 lg:px-8">
         <h2 className="max-w-[20ch] text-[clamp(1.75rem,4.6vw,3.2rem)] leading-[1.02] font-semibold">
-          Read your first card together
+          Read their first card with them
         </h2>
         <p className="mt-3 hidden max-w-[52ch] text-[1.08rem] leading-relaxed text-ink-soft sm:block">
-          Tap through a real card. Each step tells you what it means, and gives you one line to say
-          to your child.
+          Tap through a real card. Each step explains it to you, then gives you one line to say to
+          your child.
         </p>
         <CardTour id="read-a-card" />
       </section>
@@ -87,11 +87,11 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-4 pt-14 pb-4 sm:px-6 md:pt-16 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="max-w-[18ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">
-            Six steps from a pile of cards to League night
+            Your path, from a pile of cards to League night
           </h2>
           <p className="max-w-[38ch] text-[1.05rem] leading-relaxed text-ink-soft">
-            Start wherever your family is. Each step is a few short guides you can read on the sofa
-            and try at the table.
+            Six steps written for parents. Start wherever your family is: read a short guide on the
+            sofa, try it at the table tonight.
           </p>
         </div>
 
@@ -104,30 +104,33 @@ export default function Home() {
               <li key={id}>
                 <Link
                   href={`/guides#${id}`}
-                  className="group grid h-full grid-cols-[1fr_38%] items-center gap-4 overflow-hidden rounded-[24px] p-5 shadow-[var(--shadow-card)] ring-1 ring-ink/5 transition-transform duration-300 ease-[var(--ease-case)] hover:-translate-y-1 sm:p-6"
+                  className="group relative flex h-full min-h-[210px] flex-col overflow-hidden rounded-[24px] p-5 pr-[38%] shadow-[var(--shadow-card)] ring-1 ring-ink/5 transition-transform duration-300 ease-[var(--ease-case)] hover:-translate-y-1 sm:p-6 sm:pr-[38%]"
                   style={{ background: look.soft }}
                 >
-                  <span className="flex h-full min-w-0 flex-col">
-                    <span className="flex items-center gap-2.5">
-                      <span
-                        className="flex h-9 w-9 items-center justify-center rounded-full text-base font-bold wd-condensed"
-                        style={{ background: look.bg, color: look.fg }}
-                      >
-                        {c.step}
-                      </span>
-                      <span className="text-sm font-bold text-ink-soft">{c.label}</span>
+                  <span className="flex items-center gap-2.5">
+                    <span
+                      className="flex h-9 w-9 items-center justify-center rounded-full text-base font-bold wd-condensed"
+                      style={{ background: look.bg, color: look.fg }}
+                    >
+                      {c.step}
                     </span>
-                    <span className="mt-4 text-[1.6rem] leading-[1.05] font-semibold wd-condensed">{c.title}</span>
-                    <span className="mt-2 text-[0.95rem] leading-snug text-ink-soft">{c.blurb}</span>
-                    <span className="mt-auto pt-4 text-sm font-bold text-ink">
-                      {n} {n === 1 ? "guide" : "guides"}
-                      <span aria-hidden="true" className="ml-1 inline-block transition-transform group-hover:translate-x-1">→</span>
+                    <span className="text-sm font-bold text-ink-soft">{c.label}</span>
+                  </span>
+                  <span className="mt-4 text-[1.6rem] leading-[1.05] font-semibold wd-condensed">{c.title}</span>
+                  <span className="mt-2 text-[0.95rem] leading-snug text-ink-soft">{c.blurb}</span>
+                  <span className="mt-auto pt-4 text-sm font-bold text-ink">
+                    {n} {n === 1 ? "guide" : "guides"}
+                    <span aria-hidden="true" className="ml-1 inline-block transition-transform group-hover:translate-x-1">→</span>
+                  </span>
+                  {/* The step's card rises out of the tile's corner and floats */}
+                  <span
+                    className="pointer-events-none absolute right-[-3%] bottom-[-22%] w-[36%] max-w-[170px] rotate-[9deg] transition-transform duration-500 ease-[var(--ease-case)] group-hover:-translate-y-4 group-hover:rotate-[3deg]"
+                    aria-hidden="true"
+                  >
+                    <span className="peek-card block" style={{ "--d": `${PATH.indexOf(id) * 90}ms` } as React.CSSProperties}>
+                      <RealCard id={look.card} />
                     </span>
                   </span>
-                  <RealCard
-                    id={look.card}
-                    className="w-full rotate-[4deg] transition-transform duration-500 ease-[var(--ease-case)] group-hover:rotate-0 group-hover:scale-[1.03]"
-                  />
                 </Link>
               </li>
             );
@@ -139,10 +142,10 @@ export default function Home() {
       <section className="bg-ink text-surface">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-16 lg:px-8">
           <h2 className="max-w-[20ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">
-            The bit they&rsquo;ll remember isn&rsquo;t the cards
+            What your child will remember isn&rsquo;t the cards
           </h2>
           <p className="mt-4 max-w-[52ch] text-[1.1rem] leading-relaxed text-[#d9d3c8]">
-            It&rsquo;s the afternoons. Every guide here ends in something you do together, at the
+            It&rsquo;s the afternoons with you. Every guide ends in something you do together, at the
             table, this week.
           </p>
 
@@ -182,11 +185,11 @@ export default function Home() {
         <div className="grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:items-center">
           <div>
             <h2 className="max-w-[16ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">
-              Skip the packs. Start with a box made for learning.
+              Buying for your child? Skip the packs.
             </h2>
             <p className="mt-5 max-w-[46ch] text-[1.08rem] leading-relaxed text-ink-soft">
-              The Pokémon Company makes a whole ladder of beginner products. Most parents never
-              hear about them and buy booster packs instead. Here&rsquo;s the ladder, in order.
+              The Pokémon Company makes beginner boxes designed for learning together. Most parents
+              never hear about them and buy booster packs instead. Here they are, in order.
             </p>
             <Link href="/guides/which-pokemon-box-to-buy-first" className="btn btn-primary mt-7">
               Which box is right for us?
@@ -214,7 +217,7 @@ export default function Home() {
 
       {/* ── Join ───────────────────────────────────────────── */}
       <section id="join" className="scroll-mt-20 px-4 pt-4 sm:px-6 lg:px-8">
-        <JoinBlock source="home" title="One good idea for your table, every week" />
+        <JoinBlock source="home" title="One idea a week for you and your child" />
       </section>
 
       {/* ── Binder check ───────────────────────────────────── */}
@@ -225,9 +228,9 @@ export default function Home() {
         >
           <span>
             <span className="block text-[1.6rem] leading-tight font-semibold wd-condensed">
-              Is their binder safe for school?
+              Is your child&rsquo;s binder safe for school?
             </span>
-            <span className="mt-1 block text-ink-soft">Four questions, one minute, no sign-up.</span>
+            <span className="mt-1 block text-ink-soft">Four questions for parents. One minute, no sign-up.</span>
           </span>
           <span className="btn btn-ghost">Run the free check</span>
         </Link>

@@ -90,11 +90,11 @@ export function PeekStage({
         className="relative z-20 overflow-hidden rounded-[28px] bg-surface text-center shadow-[0_-6px_18px_-10px_rgb(43_45_37_/_0.18),0_18px_40px_-18px_rgb(43_45_37_/_0.35)] transition-colors duration-500"
         style={{ border: `2.5px solid ${accent ?? "var(--color-rule)"}` }}
       >
-        <div className="flex flex-col items-center justify-center px-5 py-4 sm:px-7 sm:py-5" style={{ minHeight: minBody }}>
+        <div className="flex flex-col items-center justify-center px-5 py-3.5 sm:px-6 sm:py-4" style={{ minHeight: minBody }}>
           {children}
         </div>
         {footer ? (
-          <div className="flex min-h-[52px] items-center justify-center gap-x-4 px-3 py-1 sm:gap-x-6 transition-colors duration-500" style={{ background: footerBg }}>
+          <div className="flex min-h-[46px] items-center justify-center gap-x-4 px-3 py-1 sm:gap-x-6 transition-colors duration-500" style={{ background: footerBg }}>
             {footer}
           </div>
         ) : null}
