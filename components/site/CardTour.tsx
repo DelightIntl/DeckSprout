@@ -128,7 +128,7 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
                 {step.tag}
               </span>
             ) : null}
-            <h3 className="text-[1.75rem] leading-[1.05] font-extrabold wd-condensed">{step.title}</h3>
+            <h3 className="text-[1.75rem] leading-[1.05] font-semibold wd-condensed">{step.title}</h3>
             <p className="mt-3 text-[1.02rem] leading-relaxed text-[#e9e4dc]">{step.body}</p>
             {step.say ? (
               <p className="mt-4 flex gap-2.5 rounded-2xl bg-[#3e4237] p-3.5 text-[0.98rem] leading-snug">

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Nunito } from "next/font/google";
+import { Fredoka, Nunito } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Header, Footer } from "@/components/site/Chrome";
@@ -7,10 +7,12 @@ import { InterestPrompt } from "@/components/site/InterestPrompt";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const archivo = Archivo({
+/* Fredoka for headings: round, warm and very legible at large sizes.
+   Nunito for reading: rounded too, open and calm in long text. */
+const fredoka = Fredoka({
   subsets: ["latin"],
   axes: ["wdth"],
-  variable: "--font-archivo",
+  variable: "--font-fredoka",
   display: "swap",
 });
 
@@ -44,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${nunito.variable}`}
+      className={`${fredoka.variable} ${nunito.variable}`}
     >
       <body className="min-h-dvh">
         <a

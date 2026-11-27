@@ -94,6 +94,16 @@ before looking at the data again.
 
 ## 3. The waitlist store
 
+**Live as of 2026-11-27** in the DeckSprout Supabase project (`nwmrdemviiscasicafvd`), applied
+as migrations `family_list` and `family_list_no_enumeration`. The table has RLS on and no
+policies; the site writes only through `public.join_family_list(...)`, a validated
+SECURITY DEFINER function callable with the publishable key that upserts by email and returns
+nothing (so it can't be used to test whether an email is listed). `lib/waitlist.ts` carries the
+project URL and publishable key as defaults, so no env vars are needed on Vercel. Read the list
+in the Supabase table editor or SQL editor. The SQL below is the original sketch, kept for
+reference.
+
+
 `lib/waitlist.ts` writes to Supabase when the env vars are present, and no-ops with a console
 line when they are not — so local development needs no account. Run this once in the Supabase
 SQL editor:

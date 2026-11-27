@@ -30,7 +30,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           <Sprout />
-          <span className="text-xl font-extrabold tracking-tight wd-condensed">{site.name}</span>
+          <span className="text-xl font-semibold tracking-tight wd-condensed">{site.name}</span>
         </Link>
 
         <nav aria-label="Main" className="ml-auto hidden items-center gap-1 md:flex">
@@ -67,7 +67,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2.5">
               <Sprout />
-              <span className="text-xl font-extrabold text-surface wd-condensed">{site.name}</span>
+              <span className="text-xl font-semibold text-surface wd-condensed">{site.name}</span>
             </div>
             <p className="mt-4 max-w-[34ch] text-[1.05rem] leading-relaxed">
               Pokémon cards, played together. Free guides for the grown-up at the table.

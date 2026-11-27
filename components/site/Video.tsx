@@ -60,7 +60,7 @@ export function Videos({ keys, title = "Watch it first: official videos" }: { ke
   return (
     <section className="not-prose my-10 rounded-[24px] bg-step-3-soft p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-[1.3rem] font-extrabold text-ink wd-condensed">{title}</p>
+        <p className="text-[1.3rem] font-semibold text-ink wd-condensed">{title}</p>
         <a
           href={VIDEO_SERIES_URL}
           target="_blank"

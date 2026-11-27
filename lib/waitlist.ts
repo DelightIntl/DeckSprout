@@ -39,38 +39,33 @@ export function validate(input: Partial<WaitlistEntry>): string | null {
   return null;
 }
 
+/*
+ * The DeckSprout Supabase project. Both values are public by design (the
+ * publishable key can only call join_family_list; the table itself has RLS on
+ * and no policies), so they ship as defaults and env vars can override them.
+ */
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://nwmrdemviiscasicafvd.supabase.co";
+const SUPABASE_KEY =
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_3KYVkXsW8oaUz765gQ4fYA_SWKLAupz";
+
 export async function addToWaitlist(entry: WaitlistEntry): Promise<WaitlistResult> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-  if (!url || !key) {
-    console.info("[family-list] no store configured, entry not persisted:", entry.email);
-    return { ok: true, stored: false, message: "You're in." };
-  }
-
-  const supabase = createClient(url, key, { auth: { persistSession: false } });
-  const row = {
-    email: entry.email.toLowerCase().trim(),
-    role: entry.role || null,
-    child_age: entry.childAge || null,
-    stage: entry.stage || null,
-    help: entry.help || null,
-    app_interest: entry.appInterest,
-    platform: entry.platform || null,
-    call_ok: entry.callOk,
-    source: entry.source,
-    trigger: entry.trigger || null,
-  };
-  const { error } = await supabase.from("waitlist").insert(row);
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
+  const { error } = await supabase.rpc("join_family_list", {
+    p_email: entry.email,
+    p_role: entry.role || null,
+    p_child_age: entry.childAge || null,
+    p_stage: entry.stage || null,
+    p_help: entry.help || null,
+    p_app_interest: entry.appInterest,
+    p_platform: entry.platform || null,
+    p_call_ok: entry.callOk,
+    p_source: entry.source,
+    p_trigger: entry.trigger || null,
+  });
 
   if (error) {
-    if (error.code === "23505") {
-      // Already on the list: keep their newest answers.
-      const { email, ...rest } = row;
-      await supabase.from("waitlist").update(rest).eq("email", email);
-      return { ok: true, stored: true, message: "You're already in — we've updated your answers." };
-    }
-    console.error("[family-list] insert failed:", error.message);
+    console.error("[family-list] join failed:", error.message);
+    if (error.code === "22023") return { ok: false, stored: false, message: "That email doesn't look right." };
     return { ok: false, stored: false, message: "Couldn't save that. Try again in a moment?" };
   }
   return { ok: true, stored: true, message: "You're in." };

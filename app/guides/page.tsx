@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function GuidesIndex() {
   return (
     <div className="mx-auto max-w-6xl px-4 pt-10 pb-6 sm:px-6 md:pt-16 lg:px-8">
-      <h1 className="max-w-[16ch] text-[clamp(2.4rem,6.4vw,4.2rem)] leading-[0.98] font-extrabold">
+      <h1 className="max-w-[16ch] text-[clamp(2.4rem,6.4vw,4.2rem)] leading-[0.98] font-semibold">
         The path, one step at a time
       </h1>
       <p className="mt-5 max-w-[52ch] text-[1.12rem] leading-relaxed text-ink-soft">
@@ -33,7 +33,7 @@ export default function GuidesIndex() {
                 className="flex items-center gap-2 rounded-full border-[1.5px] border-rule-strong bg-surface py-1.5 pr-4 pl-1.5 text-[0.95rem] font-semibold whitespace-nowrap hover:border-ink"
               >
                 <span
-                  className="flex h-7 w-7 items-center justify-center rounded-full text-sm font-extrabold"
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-sm font-semibold"
                   style={{ background: STEP_LOOK[id].bg, color: STEP_LOOK[id].fg }}
                 >
                   {CLUSTERS[id].step}
@@ -60,7 +60,7 @@ export default function GuidesIndex() {
       </div>
 
       <section id="shelf" className="mt-20 scroll-mt-24">
-        <h2 className="text-[clamp(1.9rem,4vw,2.6rem)] leading-[1] font-extrabold">
+        <h2 className="text-[clamp(1.9rem,4vw,2.6rem)] leading-[1] font-semibold">
           For any step: safety and money
         </h2>
         <p className="mt-3 max-w-[52ch] text-[1.05rem] text-ink-soft">
@@ -69,7 +69,7 @@ export default function GuidesIndex() {
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {SHELF.map((id) => (
             <div key={id} className="panel p-6">
-              <h3 className="text-[1.5rem] font-extrabold wd-condensed">{CLUSTERS[id].title}</h3>
+              <h3 className="text-[1.5rem] font-semibold wd-condensed">{CLUSTERS[id].title}</h3>
               <p className="mt-1 text-ink-soft">{CLUSTERS[id].blurb}</p>
               <GuideList id={id} />
             </div>
@@ -92,12 +92,12 @@ function StepSection({ id }: { id: ClusterId }) {
       <div className="grid md:grid-cols-[minmax(240px,0.8fr)_1.2fr]">
         <header className="relative overflow-hidden p-6 sm:p-8">
           <span
-            className="flex h-11 w-11 items-center justify-center rounded-full text-xl font-extrabold wd-condensed"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-xl font-semibold wd-condensed"
             style={{ background: look.bg, color: look.fg }}
           >
             {c.step}
           </span>
-          <h2 className="mt-5 max-w-[12ch] pr-20 text-[clamp(1.9rem,4vw,2.5rem)] leading-[0.98] font-extrabold md:pr-0">
+          <h2 className="mt-5 max-w-[12ch] pr-20 text-[clamp(1.9rem,4vw,2.5rem)] leading-[0.98] font-semibold md:pr-0">
             {c.title}
           </h2>
           <p className="mt-3 max-w-[32ch] pr-20 leading-snug text-ink-soft md:pr-0">{c.blurb}</p>

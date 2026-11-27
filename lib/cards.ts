@@ -60,6 +60,10 @@ export function card(id: CardId): RealCard {
   return CARDS[id];
 }
 
+/**
+ * Card scans are served from /public/cards (copied from TCGdex's CDN with
+ * scripts/gen-cards.py), so pages never depend on a third-party image host.
+ */
 export function cardImage(c: RealCard, size: "low" | "high" = "low"): string {
-  return `${c.image}/${size}.webp`;
+  return `/cards/${c.id}-${size}.webp`;
 }

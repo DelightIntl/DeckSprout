@@ -23,7 +23,7 @@ export function Callout({ title, body }: { title: string; body: string; source?:
         <Spark />
         Try this together
       </p>
-      <p className="mt-2 text-xl leading-tight font-extrabold wd-condensed sm:text-2xl">{title}</p>
+      <p className="mt-2 text-xl leading-tight font-semibold wd-condensed sm:text-2xl">{title}</p>
       <p className="mt-2 leading-relaxed text-[#e9e4dc]">{body}</p>
     </aside>
   );
@@ -42,11 +42,21 @@ export function Step({ n, title, children }: { n: string | number; title: string
   );
 }
 
-/** An official product or resource, linked to The Pokémon Company's own page. */
+const LEVEL_TONE: Record<string, { bg: string; fg: string; soft: string }> = {
+  first: { bg: "var(--color-step-1)", fg: "var(--color-ink)", soft: "var(--color-step-1-soft)" },
+  "1": { bg: "var(--color-step-4)", fg: "var(--color-ink)", soft: "var(--color-step-4-soft)" },
+  "2": { bg: "var(--color-step-3)", fg: "#fff", soft: "var(--color-step-3-soft)" },
+  "3": { bg: "var(--color-step-6)", fg: "var(--color-ink)", soft: "var(--color-step-6-soft)" },
+  any: { bg: "var(--color-step-5)", fg: "#fff", soft: "var(--color-step-5-soft)" },
+};
+
+/** An official product, with its box, who it suits, what's inside, and a link to pokemon.com. */
 export function Official({
   name,
   href,
   level,
+  tone = "1",
+  image,
   who,
   inside,
   children,
@@ -54,42 +64,56 @@ export function Official({
   name: string;
   href: string;
   level?: string;
+  /** first | 1 | 2 | 3 | any — picks the colour. */
+  tone?: string;
+  /** Path under /public, e.g. /products/battle-academy.png */
+  image?: string;
   who?: string;
   inside?: string;
   children?: ReactNode;
 }) {
+  const t = LEVEL_TONE[tone] ?? LEVEL_TONE["1"];
   return (
-    <div className="not-prose panel my-5 p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <p className="text-xl leading-tight font-extrabold text-ink wd-condensed">{name}</p>
-        {level ? (
-          <span className="rounded-full bg-sticker-soft px-3 py-1 text-xs font-bold text-sticker-deep">{level}</span>
+    <div className="not-prose my-6 overflow-hidden rounded-[24px] bg-surface shadow-[var(--shadow-card)] ring-1 ring-ink/5">
+      <div className="grid sm:grid-cols-[200px_1fr]">
+        {image ? (
+          <div className="flex items-center justify-center p-5 sm:p-4" style={{ background: t.soft }}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- official packshot */}
+            <img src={image} alt={`${name} box`} width={330} height={330} loading="lazy" className="h-44 w-auto object-contain drop-shadow-[0_10px_14px_rgb(43_45_37_/_0.22)] sm:h-48" />
+          </div>
         ) : null}
+        <div className="p-5 sm:p-6">
+          {level ? (
+            <span className="inline-block rounded-full px-3 py-1 text-xs font-bold" style={{ background: t.bg, color: t.fg }}>
+              {level}
+            </span>
+          ) : null}
+          <p className="mt-2.5 text-[1.55rem] leading-[1.1] font-semibold text-ink wd-condensed">{name}</p>
+          <dl className="mt-3 flex flex-col gap-2.5 text-[0.98rem] leading-snug">
+            {who ? (
+              <div className="flex gap-2.5">
+                <dt className="sr-only">Best for</dt>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-sage)" strokeWidth="2.2" className="mt-0.5 shrink-0" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
+                <dd className="text-ink"><strong className="font-bold">Best for:</strong> {who}</dd>
+              </div>
+            ) : null}
+            {inside ? (
+              <div className="flex gap-2.5">
+                <dt className="sr-only">In the box</dt>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-sage)" strokeWidth="2.2" className="mt-0.5 shrink-0" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4Z" /><path d="M3 7v10l9 4 9-4V7" /></svg>
+                <dd className="text-ink"><strong className="font-bold">In the box:</strong> {inside}</dd>
+              </div>
+            ) : null}
+          </dl>
+          {children ? <div className="mt-3 leading-relaxed text-ink-soft [&_strong]:text-ink">{children}</div> : null}
+          <OfficialLink href={href} className="btn btn-ghost mt-4 min-h-11 px-4 text-[0.92rem]">
+            See it on pokemon.com
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </OfficialLink>
+        </div>
       </div>
-      <dl className="mt-3 grid gap-2 text-[0.95rem] sm:grid-cols-[7rem_1fr]">
-        {who ? (
-          <>
-            <dt className="font-semibold text-ink-muted">Best for</dt>
-            <dd className="text-ink">{who}</dd>
-          </>
-        ) : null}
-        {inside ? (
-          <>
-            <dt className="font-semibold text-ink-muted">In the box</dt>
-            <dd className="text-ink">{inside}</dd>
-          </>
-        ) : null}
-      </dl>
-      {children ? <div className="mt-3 leading-relaxed text-ink-soft">{children}</div> : null}
-      <OfficialLink
-        href={href}
-        className="mt-4 inline-flex items-center gap-1.5 text-[0.95rem] font-bold text-ink underline decoration-sticker decoration-2 underline-offset-4 hover:decoration-sticker-deep"
-      >
-        See it on pokemon.com
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
-          <path d="M7 17 17 7M9 7h8v8" />
-        </svg>
-      </OfficialLink>
     </div>
   );
 }
@@ -115,7 +139,7 @@ export function Game({
   return (
     <section className="not-prose panel my-6 overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule bg-surface-warm px-5 py-4">
-        <h3 className="text-2xl leading-none font-extrabold text-ink wd-condensed">{name}</h3>
+        <h3 className="text-2xl leading-none font-semibold text-ink wd-condensed">{name}</h3>
         <span
           className={`rounded-full px-3 py-1 text-xs font-bold ${
             official ? "bg-ink text-surface" : "bg-sage-soft text-ink-soft"

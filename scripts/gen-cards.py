@@ -36,6 +36,13 @@ for c in out:
     ts.append(f'  "{c["id"]}": {{ ' + ", ".join(fields) + " },")
 ts += ["} as const satisfies Record<string, RealCard>;", "", "export type CardId = keyof typeof CARDS;", "",
 "export function card(id: CardId): RealCard {", "  return CARDS[id];", "}", "",
-"export function cardImage(c: RealCard, size: \"low\" | \"high\" = \"low\"): string {", "  return `${c.image}/${size}.webp`;", "}", ""]
+"/** Card scans are served from /public/cards so pages never depend on a third-party image host. */", "export function cardImage(c: RealCard, size: \"low\" | \"high\" = \"low\"): string {", "  return `/cards/${c.id}-${size}.webp`;", "}", ""]
 open(sys.argv[1], "w").write("\n".join(ts))
 print("\n".join(ts[30:]))
+
+# Copy each scan locally so the site never hotlinks the CDN.
+import os
+os.makedirs("public/cards", exist_ok=True)
+for c in out:
+    for size in ("low", "high"):
+        urllib.request.urlretrieve(f"{c['image']}/{size}.webp", f"public/cards/{c['id']}-{size}.webp")

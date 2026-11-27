@@ -6,6 +6,7 @@ import { CardRow } from "@/components/site/CardRow";
 import { Callout, Step, Official, Game, Note } from "@/components/site/GuideBlocks";
 import { Videos } from "@/components/site/Video";
 import { CardTour } from "@/components/site/CardTour";
+import { BoxPicker } from "@/components/site/BoxPicker";
 import { ReadTracker } from "@/components/site/ReadTracker";
 import { JoinFlow } from "@/components/site/JoinFlow";
 import { RealCard } from "@/components/site/RealCard";
@@ -66,7 +67,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <Link href={`/guides#${guide.cluster}`} className="flex items-center gap-1.5 hover:text-ink">
                 {onPath ? (
                   <span
-                    className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-extrabold"
+                    className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold"
                     style={{ background: look.bg, color: look.fg }}
                   >
                     {c.step}
@@ -75,7 +76,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 {c.title}
               </Link>
             </nav>
-            <h1 className="mt-5 max-w-[22ch] text-[clamp(2.1rem,5.6vw,3.6rem)] leading-[1.02] font-extrabold">
+            <h1 className="mt-5 max-w-[22ch] text-[clamp(2.1rem,5.6vw,3.6rem)] leading-[1.02] font-semibold">
               {guide.question}
             </h1>
             <p className="mt-4 max-w-[58ch] text-[1.1rem] leading-relaxed text-ink-soft">{guide.description}</p>
@@ -95,7 +96,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <div className="mx-auto grid max-w-6xl gap-12 px-4 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:px-8">
         <div className="min-w-0">
           <div className="prose-sprout">
-            <MDXRemote source={guide.body} components={{ CardRow, Callout, Step, Official, Game, Note, Videos, CardTour }} />
+            <MDXRemote source={guide.body} components={{ CardRow, Callout, Step, Official, Game, Note, Videos, CardTour, BoxPicker }} />
           </div>
 
           {/* Next along the path */}

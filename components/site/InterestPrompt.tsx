@@ -14,6 +14,7 @@ import {
   type PromptTrigger,
 } from "@/lib/engagement";
 import { JoinFlow } from "./JoinFlow";
+import { CARDS, cardImage, type CardId } from "@/lib/cards";
 
 /**
  * The family-list popup. It carries the same step-by-step JoinFlow as the
@@ -21,8 +22,9 @@ import { JoinFlow } from "./JoinFlow";
  *
  *  - Earned, never on arrival: a guide read to the end, the binder check
  *    finished, desktop exit intent after 25s, or a button the parent pressed.
- *  - Non-modal: a corner card on desktop, a bottom sheet on phones capped at
- *    about 60% of the screen. No backdrop, no scroll lock.
+ *  - Centred dialog (owner's call, 2026-11-27): it only ever opens after the
+ *    parent got value, so it is not a page-load interstitial. Escape, the
+ *    close button, "Not now" and a tap outside all close it.
  *  - Once a session; quiet for 14 days after "Not now"; never after joining.
  */
 export function InterestPrompt() {
@@ -82,27 +84,75 @@ export function InterestPrompt() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, close]);
 
+  // Lock the page behind the dialog while it's open.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
   if (!open) return null;
 
   return (
     <div
-      role="dialog"
-      aria-modal="false"
-      aria-label="Join the family list"
-      className="ip-enter fixed inset-x-0 bottom-0 z-40 max-h-[62dvh] overflow-y-auto rounded-t-[28px] border border-rule-strong bg-surface px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-12px_40px_-8px_rgb(43_45_37_/_0.3)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-h-[min(680px,calc(100dvh-3rem))] sm:w-[440px] sm:rounded-[28px] sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgb(31_32_26_/_0.55)] p-4 backdrop-blur-[3px] sm:p-6"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
     >
-      <div className="mx-auto mb-2 h-1.5 w-10 rounded-full bg-rule sm:hidden" aria-hidden="true" />
-      <div className="mb-1 flex justify-end">
-        <button
-          type="button"
-          onClick={close}
-          className="-mr-2 inline-flex h-10 items-center rounded-full px-3 text-sm font-semibold text-ink-muted transition-colors hover:bg-ground-deep hover:text-ink"
-        >
-          {done ? "Close" : "Not now"}
-        </button>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Join the family list"
+        className="ip-enter relative max-h-[92dvh] w-full max-w-[540px] overflow-y-auto rounded-[30px] bg-surface shadow-[0_30px_80px_-20px_rgb(0_0_0_/_0.5)]"
+      >
+        {/* A cheerful band of real cards across the top */}
+        <div className="relative h-28 overflow-hidden rounded-t-[30px] bg-step-1 sm:h-32">
+          <div className="absolute inset-x-0 -bottom-10 flex justify-center gap-0">
+            {(["sv03.5-001", "sv03.5-004", "sv03.5-025", "sv03.5-007"] as const).map((id, n) => (
+              <span key={id} className="w-20 sm:w-24" style={{ transform: `rotate(${(n - 1.5) * 7}deg) translateY(${Math.abs(n - 1.5) * 8}px)` }}>
+                <MiniCard id={id} />
+              </span>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={close}
+            aria-label={done ? "Close" : "Not now, close"}
+            className="absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-surface/90 text-ink shadow-[var(--shadow-card)] hover:bg-surface"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <div className="p-5 pb-6 sm:p-8">
+          <JoinFlow source={`popup:${pathname}`} trigger={trigger} onDone={() => setDone(true)} autoFocus />
+          {!done && (
+            <button
+              type="button"
+              onClick={close}
+              className="mt-4 w-full rounded-full py-2 text-sm font-semibold text-ink-muted hover:text-ink"
+            >
+              Not now
+            </button>
+          )}
+        </div>
       </div>
-      <JoinFlow source={`popup:${pathname}`} trigger={trigger} onDone={() => setDone(true)} autoFocus />
     </div>
+  );
+}
+
+function MiniCard({ id }: { id: CardId }) {
+  const c = CARDS[id];
+  return (
+    <span className="card-slip relative block overflow-hidden shadow-[var(--shadow-lift)] ring-2 ring-surface">
+      {/* eslint-disable-next-line @next/next/no-img-element -- remote card scan */}
+      <img src={cardImage(c)} alt="" width={245} height={342} className="absolute inset-0 h-full w-full object-cover" />
+    </span>
   );
 }
 

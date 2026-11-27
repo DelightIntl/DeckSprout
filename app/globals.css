@@ -74,8 +74,8 @@
   --color-type-colorless: #9a9486;
 
   --font-sans: var(--font-nunito), ui-rounded, ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-kid: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fredoka), ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-kid: var(--font-fredoka), ui-rounded, ui-sans-serif, system-ui, sans-serif;
 
   --shadow-card: 0 1px 2px rgb(43 45 37 / 0.08), 0 6px 16px -6px rgb(43 45 37 / 0.18);
   --shadow-lift: 0 2px 4px rgb(43 45 37 / 0.06), 0 14px 32px -12px rgb(43 45 37 / 0.22);
@@ -120,8 +120,9 @@
   h1, h2, h3, h4 {
     text-wrap: balance;
     font-family: var(--font-display);
-    font-variation-settings: "wdth" 84;
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    font-variation-settings: "wdth" 100;
+    letter-spacing: -0.01em;
   }
   p { text-wrap: pretty; }
   a { text-underline-offset: 0.2em; }
@@ -136,7 +137,7 @@
 }
 
 @utility tnum { font-variant-numeric: tabular-nums lining-nums; }
-@utility wd-condensed { font-family: var(--font-display); font-variation-settings: "wdth" 82; }
+@utility wd-condensed { font-family: var(--font-display); font-variation-settings: "wdth" 96; }
 @utility wd-semi { font-variation-settings: "wdth" 86; }
 
 /* A real card's proportions, 63 × 88 mm */
@@ -180,8 +181,8 @@
   background: var(--color-sticker);
   color: var(--color-ink);
   font-family: var(--font-display);
-  font-weight: 800;
-  font-variation-settings: "wdth" 80;
+  font-weight: 700;
+  font-variation-settings: "wdth" 100;
   box-shadow: var(--shadow-sticker);
 }
 
@@ -278,7 +279,7 @@
 }
 .prose-sprout > * + * { margin-top: 1.1em; }
 .prose-sprout h2:not(.not-prose *) {
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(1.5rem, 3.4vw, 1.9rem);
   line-height: 1.1;
   color: var(--color-ink);
@@ -286,7 +287,7 @@
   scroll-margin-top: 6rem;
 }
 .prose-sprout h3:not(.not-prose *) {
-  font-weight: 750;
+  font-weight: 600;
   font-size: 1.2rem;
   line-height: 1.25;
   color: var(--color-ink);

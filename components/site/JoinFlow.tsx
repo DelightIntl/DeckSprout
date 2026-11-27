@@ -165,7 +165,7 @@ export function JoinFlow({
     <h3
       ref={headingRef}
       tabIndex={-1}
-      className="text-[1.6rem] leading-[1.05] font-extrabold text-ink outline-none wd-condensed sm:text-[1.85rem]"
+      className="text-[1.6rem] leading-[1.05] font-semibold text-ink outline-none wd-condensed sm:text-[1.85rem]"
     >
       {text}
     </h3>
@@ -369,7 +369,7 @@ export function JoinFlow({
           <h3
             ref={headingRef}
             tabIndex={-1}
-            className="mt-4 text-[1.85rem] leading-[1.05] font-extrabold text-ink outline-none wd-condensed"
+            className="mt-4 text-[1.85rem] leading-[1.05] font-semibold text-ink outline-none wd-condensed"
           >
             You&rsquo;re in. First guide is on its way.
           </h3>
