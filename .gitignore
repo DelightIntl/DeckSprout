@@ -1,0 +1,30 @@
+# env
+.env
+.env.local
+.env*.local
+!.env.example
+
+# deps
+node_modules/
+.pnpm-store/
+
+# build
+.next/
+out/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+
+# native
+.expo/
+ios/build/
+android/build/
+android/app/build/
+
+# tooling
+.vercel/
+.trigger/
+coverage/
+.DS_Store
+*.log

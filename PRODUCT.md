@@ -1,0 +1,132 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+Derived from the user's own briefs in this project's planning conversation (2026-11-27), not
+from an inferred interview. Full detail in `docs/02-product.md`.
+
+## Platform
+
+adaptive
+
+Phase 1–4 is a responsive web app (Next.js) used on iPhone, iPad and desktop. Phase 5 adds
+native iOS and Android via Expo, reusing `packages/engine`, `packages/tokens` and
+`packages/feedback` unchanged. Design every surface for three widths from the start.
+
+## Stack
+
+Turborepo + pnpm. `apps/web` is Next.js (App Router, TypeScript) on Vercel; `apps/mobile` is
+Expo later. Supabase (Postgres + Auth + Storage) with Drizzle ORM and RLS as a backstop.
+trigger.dev for jobs, Resend for email, Vercel AI SDK for the assistant, Stripe for web billing
+and StoreKit/Play Billing later. Card recognition is built in-house as a free cascade (OCR of
+the printed collector number, then a pgvector art match), with a paid vendor behind a swappable
+adapter as an unused last resort.
+Framework-free packages: `engine` (rules), `catalog` (card data), `tokens` (design), `feedback`
+(motion + sound + haptics), `scan`, `ai`, `db`, `ui`.
+
+## Users
+
+**Buyer and primary user: the parent** of a 6–12-year-old who has become the finance and
+logistics department of a hobby they do not understand and do not play. They want fewer
+arguments, less wasted money, no scams, and a way to be part of it. They do not want market
+data, portfolio value, or grading.
+
+**Secondary user: the child, 7–11** (Guided mode works at 6; a plain Teen view handles 12+).
+Served through Kid Mode, which is a PIN-gated view inside the parent's session — never an
+account. Capability scales in three tiers that default from the child's Sprout Path stage.
+
+**Not for:** adult solo collectors, pack-opening investors, grading submitters, competitive
+grinders. Each is well served elsewhere, and serving them pulls the design toward the
+stock-ticker products this one is differentiated against.
+
+## Product Purpose
+
+Walk a family from a shoebox of random cards to a legal deck at a Saturday League, one small
+step at a time: scan and sort what they own, teach the game in the four phases The Pokémon
+Company itself publishes, answer the questions parents actually ask, and keep the money and the
+trades on the parent's side of the app. Success is behavioural: **weekly active parent–child
+pairs** — the child did something and the parent saw it, in the same week.
+
+## Positioning
+
+Every card app is built for the collector; this one is built for the person paying. The three
+bands are the public organising idea — **A Just Cards · B Kitchen Table · C Shop Day** — and the
+Sprout Path is the ladder inside them (Stage 0 Sort & Keep, then TPC's own Basic Battle, Stage 1
+Battle, Stage 2 Battle, Beyond Stage 2). The defensible move is official curriculum × the
+child's actual collection × an engine that knows the rules: a printed guide tells a club leader
+to build a 12-card proto-deck, and we can build it from the cards this child already owns.
+
+## Operating Context
+
+Four distinct use scenes, and they decide the breakpoints:
+
+- **iPhone, in the moment** — standing in a shop with a child asking for something, or at a
+  school gate. One hand, thirty seconds, bright ambient light. Scan, trade check, fake check,
+  budget glance.
+- **iPad, at the table** — propped up between a parent and child, both looking at it. Lessons,
+  family games, deck building, Kid Mode as a play station. Longer sessions, shared sightlines.
+- **Desktop, at a desk** — the admin and reading session. Collection management, the month's
+  budget, the library, settings, wishlist export.
+- **Sofa, after bedtime** — phone or laptop, relaxed, longer attention. The digest and the
+  reading library.
+
+Also: card data decays on a known schedule (4–6 sets a year, one annual rotation), so anything
+stating a fact about the format rebuilds itself from data. Offline matters — shop and car Wi-Fi
+is unreliable, and a scan taken with no signal must still be a real local row.
+
+## Capabilities and Constraints
+
+- **Card catalogue:** TCGdex (free, keyless, MIT-licensed data) carrying TCGplayer market
+  prices; `PokemonTCG/pokemon-tcg-data` on GitHub as the independent backup. Commercial terms
+  for the price data are still unverified.
+- **Card art is The Pokémon Company's copyright.** The MIT licence covers data, never artwork.
+  Hot-link catalogue images, never mirror them; prefer the child's own scan photo in-product;
+  no Pokémon art, logos or trade dress in any paid ad, App Store screenshot or marketing hero.
+- **A child is never a user.** Driven by the amended COPPA Rule (in force 2026-04-22): no child
+  email, login, password, public profile or chat; neutral age screening; separate consent for
+  any third-party disclosure; no child data for advertising or model training.
+- **Not the App Store Kids Category** — it forbids purchase prompts, outbound links and
+  third-party analytics. Ship under Parenting, with a real parental gate anyway.
+- **No single counterfeit test is reliable**, so the fake-card feature is a seven-check
+  checklist producing a confidence band with reasons, never a verdict.
+- **Recognition costs nothing per scan**, because it is ours: a hash cache, on-device OCR of the
+  collector number, and a pgvector match indexed from the catalogue's free images. So "unlimited
+  scans" is a fact rather than a bet on a vendor's price. The open question is OCR accuracy on
+  foil cards in domestic lighting, which is a testing problem, not a commercial one.
+
+## Brand Commitments
+
+- Name **DeckSprout** — no `Poké`, no `-mon`, no character names; reads as multi-game for the
+  Lorcana path.
+- Palette pinned by the user (2026-11-27): honey bronze `#f6bd60`, linen `#f7ede2`, cotton rose
+  `#f5cac3`, muted teal `#84a59d`, light coral `#f28482`. One palette, two energies: parent
+  surfaces restrained, Kid Mode saturated.
+- Must carry "Fan-made tool. Not affiliated with The Pokémon Company or Nintendo."
+- Prices in the ladder: Starter $13.99/mo · $134/yr · $269 lifetime; Pod $19.99 · $189 · $399.
+  Held in one server-side config value because $13.99 is a price test, not a decision.
+- Voice to the parent: plain, calm, specific, never alarmist. To the child: warm, short,
+  celebratory, never condescending. No streaks, no guilt, no urgency, ever.
+
+## Evidence on Hand
+
+No users, revenue, testimonials or partnerships. Do not fabricate any. Card names, sets,
+collector numbers, HP and prices used in mockups come from live TCGdex data and are real.
+
+## Product Principles
+
+1. The engine decides; the model and the UI explain. Every claim traces to data.
+2. A child is never a user, and Kid Mode is enforced on the server, not in React.
+3. Never show a child a price. A Vault card is "a keeper", not "$28".
+4. Colour encodes data; it never decorates a container.
+5. One step at a time. A list of twelve things a parent should do is a list they ignore.
+6. Quiet is a valid state. Inventing a task to fill the space is how guidance dies.
+7. Build for decay: anything that changes per set rebuilds itself.
+
+## Accessibility & Inclusion
+
+WCAG AA minimum, AAA for body text in Kid Mode. Never colour alone — every state carries an
+icon and a word, because the core users are overwhelmingly boys aged 7–11 and roughly 1 in 12
+has a colour-vision deficiency. Touch targets 44px parent, 56–72px in Kid Mode by tier. No
+typing anywhere in Kid Mode. Card rules text offered at the child's reading stage, with the
+original one tap away. Jargon explained inline on first use, because the parent persona does not
+know what "regulation mark" or "rotation" means.
