@@ -8,7 +8,7 @@ import { Videos } from "@/components/site/Video";
 import { CardTour } from "@/components/site/CardTour";
 import { BoxPicker } from "@/components/site/BoxPicker";
 import { ReadTracker } from "@/components/site/ReadTracker";
-import { JoinFlow } from "@/components/site/JoinFlow";
+import { JoinBlock } from "@/components/site/JoinBlock";
 import { RealCard } from "@/components/site/RealCard";
 import { allGuides, getGuide, guidesIn, neighbours, CLUSTERS } from "@/lib/guides";
 import { STEP_LOOK } from "@/lib/steps";
@@ -123,9 +123,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </nav>
           ) : null}
 
-          <section className="mt-12 rounded-[28px] bg-step-1-soft p-5 sm:p-8">
-            <JoinFlow source={`guide:${guide.slug}`} />
-          </section>
+          <div className="mt-12">
+            <JoinBlock source={`guide:${guide.slug}`} title="Want the next guide?" />
+          </div>
 
           <p className="mt-10 max-w-[68ch] text-[0.8rem] leading-relaxed text-ink-muted">{site.disclaimer}</p>
         </div>

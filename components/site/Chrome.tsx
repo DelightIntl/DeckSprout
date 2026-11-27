@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 import { CLUSTERS, PATH } from "@/lib/guides";
 import { HUBS } from "@/lib/hubs";
 import { OpenPromptButton } from "./InterestPrompt";
+import { MobileMenu } from "./MobileMenu";
 
 export function Sprout({ size = 34 }: { size?: number }) {
   return (
@@ -19,18 +20,24 @@ export function Sprout({ size = 34 }: { size?: number }) {
 }
 
 const NAV = [
-  { href: "/guides", label: "The path", wide: false },
-  { href: "/pokemon-game-night", label: "Game night", wide: true },
-  { href: "/pokemon-family-games", label: "Family games", wide: false },
-  { href: "/pokemon-maths", label: "Maths", wide: false },
-  { href: "/pokemon-story-time", label: "Stories", wide: false },
-  { href: "/pokemon-league-night", label: "League", wide: true },
+  { href: "/guides", label: "The path", wide: false, dot: "var(--color-ink)" },
+  { href: "/pokemon-game-night", label: "Game night", wide: true, dot: "var(--color-step-2)" },
+  { href: "/pokemon-family-games", label: "Family games", wide: false, dot: "var(--color-step-4)" },
+  { href: "/pokemon-maths", label: "Maths", wide: false, dot: "var(--color-step-5)" },
+  { href: "/pokemon-story-time", label: "Stories", wide: false, dot: "var(--color-step-3)" },
+  { href: "/pokemon-league-night", label: "League", wide: true, dot: "var(--color-step-1)" },
+];
+
+const MOBILE_NAV = [
+  ...NAV.map(({ href, label, dot }) => ({ href, label: label === "League" ? "League night" : label === "Stories" ? "Story time" : label, dot })),
+  { href: "/tools/binder-check", label: "Binder check", dot: "var(--color-sage)" },
 ];
 
 export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-rule/80 bg-ground/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="relative">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           <Sprout />
           <span className="text-xl font-semibold tracking-tight wd-condensed">{site.name}</span>
@@ -41,7 +48,7 @@ export function Header() {
             <Link
               key={n.href}
               href={n.href}
-              className={`${n.wide ? "hidden lg:inline-flex" : ""} rounded-full px-3 py-2 text-[0.95rem] font-semibold text-ink-soft transition-colors hover:bg-ground-deep hover:text-ink`}
+              className={`${n.wide ? "hidden lg:inline-flex" : ""} rounded-full px-3 py-2 text-[0.95rem] font-semibold text-ink-soft transition-colors hover:bg-sticker hover:text-ink`}
             >
               {n.label}
             </Link>
@@ -51,22 +58,9 @@ export function Header() {
         <OpenPromptButton className="btn btn-primary ml-auto min-h-10 px-4 text-sm sm:min-h-10 md:ml-2">
           Join free
         </OpenPromptButton>
+        <MobileMenu items={MOBILE_NAV} />
       </div>
-      {/* Phones and small tablets: the same links as a swipeable row */}
-      <nav aria-label="Main" className="-mt-1 overflow-x-auto px-4 pb-2.5 md:hidden no-scrollbar">
-        <ul className="flex min-w-max gap-2">
-          {NAV.map((n) => (
-            <li key={n.href}>
-              <Link
-                href={n.href}
-                className="inline-flex min-h-9 items-center rounded-full bg-surface px-3.5 text-[0.9rem] font-semibold text-ink-soft ring-1 ring-rule hover:text-ink"
-              >
-                {n.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      </div>
     </header>
   );
 }

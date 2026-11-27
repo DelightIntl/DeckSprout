@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { CARDS, cardImage, type CardId } from "@/lib/cards";
+import type { CardId } from "@/lib/cards";
+import { PeekStage } from "./PeekStage";
 
 /**
  * The hero: the changing word and the picture below it move together.
@@ -206,109 +207,74 @@ export function HeroScene({ children }: { children?: ReactNode }) {
         {children}
       </div>
 
-      {/* The scene for the current word */}
+      {/* The scene for the current word: cards peeking from behind the prompt */}
       <div
-        className="mx-auto mt-8 max-w-4xl px-4 sm:px-6 md:mt-10"
+        className="mx-auto mt-6 max-w-4xl px-4 sm:mt-8 sm:px-6"
         onMouseEnter={() => (paused.current = true)}
         onMouseLeave={() => (paused.current = false)}
         onFocus={() => (paused.current = true)}
         onBlur={() => (paused.current = false)}
         onTouchStart={() => (paused.current = true)}
       >
-        <div
-          className="relative overflow-hidden rounded-[30px] px-4 pt-6 pb-4 transition-colors duration-500 sm:px-8 sm:pt-8 sm:pb-5"
-          style={{ background: s.soft }}
-        >
-          <div key={`${i}-${q}`} className="step-in grid items-center gap-6 md:grid-cols-[1fr_1fr] md:gap-10">
-            {/* Cards */}
-            <div className="relative flex min-h-[170px] items-center justify-center sm:min-h-[220px]">
-              {p.cards.length === 2 ? (
-                <span className="sticker absolute top-1/2 left-1/2 z-10 h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full text-base">VS</span>
-              ) : null}
-              {p.cards.map((id, n) => {
-                const mid = (p.cards.length - 1) / 2;
-                const r = (n - mid) * 8;
-                return (
-                  <span
-                    key={id}
-                    className={`relative block ${p.cards.length === 1 ? "w-[46%] max-w-[200px]" : p.cards.length === 2 ? "w-[42%] max-w-[180px]" : "w-[36%] max-w-[160px]"} -mx-[3%]`}
-                    style={{ transform: `rotate(${r}deg) translateY(${Math.abs(n - mid) * 10}px)`, zIndex: n === Math.round(mid) ? 2 : 1 }}
-                  >
-                    <span className="card-slip relative block overflow-hidden shadow-[var(--shadow-lift)] ring-1 ring-ink/10">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- local card scan */}
-                      <img
-                        src={cardImage(CARDS[id])}
-                        alt={`${CARDS[id].name}, ${CARDS[id].set} ${CARDS[id].number}`}
-                        width={245}
-                        height={342}
-                        className="absolute inset-0 h-full w-full object-cover"
-                      />
-                    </span>
-                  </span>
-                );
-              })}
-            </div>
-
-            {/* The question or prompt */}
-            <div className="rounded-[22px] bg-surface p-5 text-left shadow-[var(--shadow-card)] sm:p-6">
-              <p className="text-sm font-bold" style={{ color: s.bg === "var(--color-step-1)" ? "var(--color-sticker-deep)" : s.bg }}>
-                {s.word.charAt(0).toUpperCase() + s.word.slice(1)}
-              </p>
-              <p className="mt-1 text-[1.45rem] leading-tight font-semibold text-ink wd-condensed">{p.title}</p>
-              <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft [&_b]:font-bold [&_b]:text-ink">{p.body}</p>
-              {p.answer && reveal ? (
-                <p className="step-in mt-3 rounded-2xl bg-sticker-soft px-4 py-3 font-semibold text-ink">{p.answer}</p>
-              ) : null}
-              <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                {p.answer && !reveal ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      paused.current = true;
-                      setReveal(true);
-                    }}
-                    className="btn btn-primary"
-                  >
-                    Show the answer
-                  </button>
-                ) : null}
-                {s.prompts.length > 1 ? (
-                  <button type="button" onClick={next} className="btn btn-ghost">
-                    {s.another}
-                  </button>
-                ) : null}
-                <Link
-                  href={s.more.href}
-                  className="group inline-flex min-h-11 items-center gap-1.5 px-1 text-[0.95rem] font-bold text-ink"
+        <PeekStage cards={p.cards} stageKey={`${i}-${q}`} vs={p.cards.length === 2}>
+          <div key={`${i}-${q}`} className="step-in">
+            <span
+              className="inline-block rounded-full px-3 py-1 text-[0.85rem] font-semibold wd-condensed"
+              style={{ background: s.soft, color: "var(--color-ink)" }}
+            >
+              {s.word.charAt(0).toUpperCase() + s.word.slice(1)}
+            </span>
+            <p className="mt-2.5 text-[1.5rem] leading-tight font-semibold text-ink wd-condensed sm:text-[1.7rem]">{p.title}</p>
+            <p className="mx-auto mt-2 max-w-[40ch] text-[1.05rem] leading-relaxed text-ink-soft sm:text-[1.1rem] [&_b]:font-bold [&_b]:text-ink">
+              {p.body}
+            </p>
+            {p.answer && reveal ? (
+              <p className="step-in mx-auto mt-3 max-w-[40ch] rounded-2xl bg-sticker-soft px-4 py-3 font-semibold text-ink">{p.answer}</p>
+            ) : null}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+              {p.answer && !reveal ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    paused.current = true;
+                    setReveal(true);
+                  }}
+                  className="btn btn-primary"
                 >
-                  <span className="underline decoration-2 underline-offset-4" style={{ textDecorationColor: s.bg }}>
-                    {s.more.label}
-                  </span>
-                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-                </Link>
-              </div>
+                  Show the answer
+                </button>
+              ) : null}
+              {s.prompts.length > 1 ? (
+                <button type="button" onClick={next} className="btn btn-ghost">
+                  {s.another}
+                </button>
+              ) : null}
+              <Link href={s.more.href} className="btn btn-ghost">
+                {s.more.label}
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
+        </PeekStage>
 
-          {/* Scene picker */}
-          <div className="mt-4 flex justify-center gap-1" role="tablist" aria-label="Choose a moment">
-            {SCENES.map((sc, n) => (
-              <button
-                key={sc.word}
-                type="button"
-                role="tab"
-                aria-selected={n === i}
-                aria-label={sc.word}
-                onClick={() => pick(n)}
-                className="flex h-8 items-center px-1"
-              >
-                <span
-                  className="block h-2.5 rounded-full transition-all duration-300"
-                  style={{ width: n === i ? 28 : 10, background: n === i ? sc.bg : "var(--color-rule-strong)" }}
-                />
-              </button>
-            ))}
-          </div>
+        {/* Scene picker */}
+        <div className="mt-3 flex justify-center gap-1" role="tablist" aria-label="Choose a moment">
+          {SCENES.map((sc, n) => (
+            <button
+              key={sc.word}
+              type="button"
+              role="tab"
+              aria-selected={n === i}
+              aria-label={sc.word}
+              onClick={() => pick(n)}
+              className="flex h-9 items-center px-1"
+            >
+              <span
+                className="block h-2.5 rounded-full transition-all duration-300"
+                style={{ width: n === i ? 28 : 10, background: n === i ? sc.bg : "var(--color-rule-strong)" }}
+              />
+            </button>
+          ))}
         </div>
       </div>
     </>

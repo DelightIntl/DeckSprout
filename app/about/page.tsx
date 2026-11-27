@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
-import { JoinFlow } from "@/components/site/JoinFlow";
+import { JoinBlock } from "@/components/site/JoinBlock";
 
 export const metadata: Metadata = {
   title: "About",
@@ -54,7 +54,7 @@ export default function AboutPage() {
       </div>
 
       <div className="mt-14">
-        <div className="rounded-[28px] bg-step-1-soft p-5 sm:p-8"><JoinFlow source="about" /></div>
+        <JoinBlock source={"about"} />
       </div>
 
       <p className="mt-10 text-xs leading-relaxed text-ink-muted">{site.disclaimer}</p>

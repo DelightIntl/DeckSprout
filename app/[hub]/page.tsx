@@ -9,7 +9,7 @@ import { PromptDeck } from "@/components/site/PromptDeck";
 import { Checklist } from "@/components/site/Checklist";
 import { GamePicker } from "@/components/site/GamePicker";
 import { Videos } from "@/components/site/Video";
-import { JoinFlow } from "@/components/site/JoinFlow";
+import { JoinBlock } from "@/components/site/JoinBlock";
 import { OfficialLink } from "@/components/site/OfficialLink";
 
 export const dynamicParams = false;
@@ -43,9 +43,9 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
   return (
     <>
       {/* Header */}
-      <header style={{ background: h.soft }}>
-        <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 pt-8 pb-8 sm:px-6 md:grid-cols-[1.1fr_0.9fr] md:pt-12 md:pb-12 lg:px-8">
-          <div className="min-w-0">
+      <header className="overflow-hidden" style={{ background: h.soft }}>
+        <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 pt-8 pb-0 sm:px-6 md:grid-cols-[1.1fr_0.9fr] md:pt-12 lg:px-8">
+          <div className="min-w-0 md:pb-12">
             <span
               className="inline-block -rotate-1 rounded-[10px] px-3 py-1 text-[1rem] font-semibold wd-condensed shadow-[var(--shadow-sticker)]"
               style={{ background: h.bg, color: h.fg }}
@@ -62,7 +62,8 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
               ))}
             </ul>
           </div>
-          <div className="mx-auto w-full max-w-[380px]">
+          {/* Cards rise out of the bottom edge: only their best half shows */}
+          <div className="peek-card mx-auto -mb-[30%] w-full max-w-[340px] self-end md:-mb-[26%]">
             <CardFan cards={h.hero} size="lg" />
           </div>
         </div>
@@ -136,9 +137,7 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
         ) : null}
 
         {/* Join */}
-        <section className="rounded-[28px] bg-step-1-soft p-5 sm:p-8">
-          <JoinFlow source={`hub:${h.slug}`} />
-        </section>
+        <JoinBlock source={`hub:${h.slug}`} title="Get one new idea like this every week" />
 
         {/* Other hubs */}
         <nav aria-label="More moments">

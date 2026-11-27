@@ -48,14 +48,14 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
     <div
       ref={rootRef}
       tabIndex={-1}
-      className={`not-prose my-10 overflow-hidden rounded-[28px] bg-ink text-surface shadow-[var(--shadow-lift)] outline-none ${compact ? "" : ""}`}
+      className={`not-prose overflow-hidden rounded-[28px] bg-ink text-surface shadow-[var(--shadow-lift)] outline-none ${compact ? "my-6" : "my-6 md:my-10"}`}
       aria-roledescription="card tour"
       aria-label={tour.title}
     >
-      <div className="grid gap-0 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-0 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         {/* The card with its spotlight */}
-        <div className="relative flex items-center justify-center bg-[#36392f] px-6 pt-7 pb-5 md:p-8">
-          <div className="relative w-full max-w-[300px]">
+        <div className="relative flex items-center justify-center bg-[#36392f] px-6 pt-5 pb-4 md:p-8">
+          <div className="relative w-[min(300px,calc(25svh*0.716),70vw)] md:w-full md:max-w-[300px]">
             <div className="card-slip relative overflow-hidden shadow-[0_18px_40px_-12px_rgb(0_0_0_/_0.6)]">
               {/* eslint-disable-next-line @next/next/no-img-element -- remote card scan */}
               <img
@@ -114,7 +114,7 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
         </div>
 
         {/* The explanation */}
-        <div className="flex flex-col p-5 sm:p-7">
+        <div className="flex min-w-0 flex-col p-4 sm:p-7">
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm font-bold text-sticker-mid">{tour.title}</p>
             <p className="tnum text-sm font-semibold text-[#bdb6aa]">
@@ -122,16 +122,16 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
             </p>
           </div>
 
-          <div key={i} className="step-in mt-4 min-h-[190px]" aria-live="polite">
+          <div key={i} className="step-in mt-2.5 md:mt-4 md:min-h-[190px]" aria-live="polite">
             {step.tag ? (
               <span className="mb-2 inline-block rounded-full bg-sticker px-2.5 py-0.5 text-xs font-bold text-ink">
                 {step.tag}
               </span>
             ) : null}
-            <h3 className="text-[1.75rem] leading-[1.05] font-semibold wd-condensed">{step.title}</h3>
-            <p className="mt-3 text-[1.02rem] leading-relaxed text-[#e9e4dc]">{step.body}</p>
+            <h3 className="text-[1.4rem] leading-[1.08] font-semibold wd-condensed md:text-[1.75rem]">{step.title}</h3>
+            <p className="mt-1.5 text-[0.97rem] leading-relaxed text-[#e9e4dc] md:mt-3 md:text-[1.02rem]">{step.body}</p>
             {step.say ? (
-              <p className="mt-4 flex gap-2.5 rounded-2xl bg-[#3e4237] p-3.5 text-[0.98rem] leading-snug">
+              <p className="mt-2.5 flex gap-2.5 rounded-2xl bg-[#3e4237] p-3 text-[0.93rem] leading-snug md:mt-4 md:p-3.5 md:text-[0.98rem]">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-sticker-mid)" strokeWidth="2.2" className="mt-0.5 shrink-0" aria-hidden="true">
                   <path d="M4 5h16v11H9l-5 4V5Z" />
                 </svg>
@@ -144,7 +144,7 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
           </div>
 
           {/* Jump dots */}
-          <div className="mt-5 flex flex-wrap gap-1.5" role="tablist" aria-label="Tour steps">
+          <div className="no-scrollbar -mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 md:mt-5 md:flex-wrap" role="tablist" aria-label="Tour steps">
             {tour.steps.map((s, n) => (
               <button
                 key={s.title}
@@ -153,7 +153,7 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
                 aria-selected={n === i}
                 aria-label={`Step ${n + 1}: ${s.title}`}
                 onClick={() => go(n)}
-                className={`flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-xs font-bold transition-colors ${
+                className={`flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full px-2 text-xs font-bold transition-colors ${
                   n === i ? "bg-sticker text-ink" : n < i ? "bg-[#565a49] text-surface" : "bg-[#3e4237] text-[#bdb6aa] hover:bg-[#4a4e42]"
                 }`}
               >
@@ -162,19 +162,19 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
             ))}
           </div>
 
-          <div className="mt-5 flex gap-3">
+          <div className="mt-3 flex gap-2.5 md:mt-5 md:gap-3">
             <button
               type="button"
               onClick={() => go(i - 1)}
               disabled={i === 0}
-              className="btn min-h-12 flex-1 bg-[#3e4237] text-surface hover:bg-[#4a4e42] disabled:opacity-40 sm:flex-none"
+              className="btn flex-1 bg-[#3e4237] text-surface hover:bg-sticker hover:text-ink disabled:opacity-40 disabled:hover:bg-[#3e4237] disabled:hover:text-surface sm:flex-none"
             >
               Back
             </button>
             <button
               type="button"
               onClick={() => (last ? go(0) : go(i + 1))}
-              className="btn btn-primary min-h-12 flex-[2] sm:flex-none sm:px-8"
+              className="btn btn-primary flex-[2] sm:flex-none sm:px-8"
             >
               {last ? "Start again" : started || i > 0 ? "Next" : "Start the tour"}
             </button>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { RealCard } from "@/components/site/RealCard";
 import { HeroScene } from "@/components/site/HeroScene";
-import { JoinFlow } from "@/components/site/JoinFlow";
+import { JoinBlock } from "@/components/site/JoinBlock";
 import { CardTour } from "@/components/site/CardTour";
 import { OpenPromptButton } from "@/components/site/InterestPrompt";
 import { CLUSTERS, PATH, guidesIn, type ClusterId } from "@/lib/guides";
@@ -71,10 +71,10 @@ export default function Home() {
 
       {/* ── Try it: read a card ─────────────────────────────── */}
       <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 md:pt-16 lg:px-8">
-        <h2 className="max-w-[20ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">
-          Read your first card together, in two minutes
+        <h2 className="max-w-[20ch] text-[clamp(1.75rem,4.6vw,3.2rem)] leading-[1.02] font-semibold">
+          Read your first card together
         </h2>
-        <p className="mt-4 max-w-[52ch] text-[1.08rem] leading-relaxed text-ink-soft">
+        <p className="mt-3 hidden max-w-[52ch] text-[1.08rem] leading-relaxed text-ink-soft sm:block">
           Tap through a real card. Each step tells you what it means, and gives you one line to say
           to your child.
         </p>
@@ -211,31 +211,8 @@ export default function Home() {
       </section>
 
       {/* ── Join ───────────────────────────────────────────── */}
-      <section id="join" className="scroll-mt-20 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-6xl gap-10 overflow-hidden rounded-[32px] bg-step-1 p-6 sm:p-10 md:grid-cols-[0.9fr_1.1fr] md:p-14">
-          <div>
-            <h2 className="max-w-[15ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">
-              One good idea for your table, every week
-            </h2>
-            <ul className="mt-6 flex flex-col gap-3 text-[1.05rem] leading-snug">
-              {[
-                "A short guide matched to where your family is",
-                "A new house game or learning game to try",
-                "What's worth buying this month, and what isn't",
-              ].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" className="mt-0.5 shrink-0" aria-hidden="true">
-                    <path d="M4 13l5 5L20 6" />
-                  </svg>
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-[24px] bg-surface p-5 shadow-[var(--shadow-lift)] sm:p-7">
-            <JoinFlow source="home" />
-          </div>
-        </div>
+      <section id="join" className="scroll-mt-20 px-4 pt-4 sm:px-6 lg:px-8">
+        <JoinBlock source="home" title="One good idea for your table, every week" />
       </section>
 
       {/* ── Binder check ───────────────────────────────────── */}

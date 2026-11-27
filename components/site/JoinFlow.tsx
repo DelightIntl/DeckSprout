@@ -50,6 +50,28 @@ const NEXT: Record<string, { href: string; label: string }> = {
   shop: { href: "/guides/what-happens-at-a-pokemon-league", label: "What happens at League night" },
 };
 
+/** Small drawn icons for the one-tap choices. One stroke weight throughout. */
+const ICON: Record<string, React.ReactNode> = {
+  parent: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />,
+  grandparent: <><circle cx="12" cy="7.5" r="3.5" /><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7" /><path d="M19 13v7" /></>,
+  teacher: <><path d="M3 7l9-4 9 4-9 4-9-4Z" /><path d="M7 9.5V15c0 1.7 2.2 3 5 3s5-1.3 5-3V9.5" /></>,
+  player: <><rect x="4" y="5" width="10" height="14" rx="2" /><path d="M10 3.5h7a2 2 0 0 1 2 2V17" /></>,
+  collecting: <><rect x="4" y="8" width="16" height="12" rx="2" /><path d="M7 8V5h10v3" /></>,
+  starting: <><circle cx="12" cy="12" r="8" /><path d="M10 9l5 3-5 3V9Z" /></>,
+  playing: <><rect x="3" y="7" width="8" height="12" rx="1.5" /><rect x="13" y="5" width="8" height="12" rx="1.5" /></>,
+  shop: <><path d="M4 9h16l-1 11H5L4 9Z" /><path d="M8 9V7a4 4 0 0 1 8 0v2" /></>,
+};
+
+function Icon({ name }: { name: string }) {
+  return (
+    <span className="choice-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {ICON[name]}
+      </svg>
+    </span>
+  );
+}
+
 type Step = "role" | "age" | "stage" | "help" | "email" | "done";
 const ORDER: Step[] = ["role", "age", "stage", "help", "email"];
 
@@ -165,7 +187,7 @@ export function JoinFlow({
     <h3
       ref={headingRef}
       tabIndex={-1}
-      className="text-[1.6rem] leading-[1.05] font-semibold text-ink outline-none wd-condensed sm:text-[1.85rem]"
+      className="mx-auto max-w-[22ch] text-center text-[1.6rem] leading-[1.08] font-semibold text-ink outline-none wd-condensed sm:text-[1.95rem]"
     >
       {text}
     </h3>
@@ -174,7 +196,7 @@ export function JoinFlow({
   return (
     <div data-waitlist-form>
       {step !== "done" && (
-        <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="mx-auto mb-5 flex max-w-[560px] items-center justify-between gap-3">
           {back}
           <div className="flex items-center gap-1.5" aria-label={`Question ${index + 1} of ${ORDER.length}`}>
             {ORDER.map((s, i) => (
@@ -192,18 +214,19 @@ export function JoinFlow({
       {step === "role" && (
         <div key="role" className="step-in">
           {heading("Are you a parent of a young Pokémon fan?")}
-          <p className="mt-2 text-ink-soft">One tap. We&rsquo;ll match the guides to where you are.</p>
-          <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+          <p className="mt-2 text-center text-ink-soft">One tap. We&rsquo;ll match the guides to where you are.</p>
+          <div className="mx-auto mt-5 grid max-w-[520px] gap-2.5 sm:grid-cols-2">
             {ROLES.map((r) => (
               <button
                 key={r.v}
                 type="button"
-                className="chip min-h-14 justify-start rounded-2xl px-4 text-base"
+                className="choice"
                 onClick={() => {
                   setRole(r.v);
                   answer("role", r.v, r.v === "player" ? "email" : "age");
                 }}
               >
+                <Icon name={r.v} />
                 {r.l}
               </button>
             ))}
@@ -214,8 +237,8 @@ export function JoinFlow({
       {step === "age" && (
         <div key="age" className="step-in">
           {heading(role === "teacher" ? "How old are the children?" : "How old is your collector?")}
-          <p className="mt-2 text-ink-soft">The youngest, if there&rsquo;s more than one.</p>
-          <div className="mt-5 flex flex-wrap gap-2.5">
+          <p className="mt-2 text-center text-ink-soft">The youngest, if there&rsquo;s more than one.</p>
+          <div className="mt-5 flex flex-wrap justify-center gap-2.5">
             {AGES.map((a) => (
               <button
                 key={a}
@@ -236,19 +259,22 @@ export function JoinFlow({
       {step === "stage" && (
         <div key="stage" className="step-in">
           {heading(`Where are ${role === "teacher" ? "they" : "you two"} right now?`)}
-          <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+          <div className="mx-auto mt-5 grid max-w-[560px] gap-2.5 sm:grid-cols-2">
             {STAGES.map((s) => (
               <button
                 key={s.v}
                 type="button"
-                className="chip min-h-16 flex-col items-start justify-center gap-0 rounded-2xl px-4 py-3"
+                className="choice"
                 onClick={() => {
                   setStage(s.v);
                   answer("stage", s.v, "help");
                 }}
               >
-                <span className="text-base font-bold">{s.l}</span>
-                <span className="text-[0.85rem] font-medium text-ink-muted">{s.sub}</span>
+                <Icon name={s.v} />
+                <span className="min-w-0">
+                  <span className="block leading-tight">{s.l}</span>
+                  <span className="mt-0.5 block font-sans text-[0.85rem] font-medium text-ink-soft">{s.sub}</span>
+                </span>
               </button>
             ))}
           </div>
@@ -258,8 +284,8 @@ export function JoinFlow({
       {step === "help" && (
         <div key="help" className="step-in">
           {heading("What would you love help with?")}
-          <p className="mt-2 text-ink-soft">Pick as many as you like.</p>
-          <div className="mt-5 flex flex-wrap gap-2.5">
+          <p className="mt-2 text-center text-ink-soft">Pick as many as you like.</p>
+          <div className="mx-auto mt-5 flex max-w-[560px] flex-wrap justify-center gap-2.5">
             {HELP.map((h) => {
               const on = help.includes(h.v);
               return (
@@ -282,7 +308,7 @@ export function JoinFlow({
           </div>
           <button
             type="button"
-            className="btn btn-primary mt-6 w-full sm:w-auto"
+            className="btn btn-primary btn-lg mx-auto mt-6 flex"
             onClick={() => answer("help", help.join(",") || "none", "email")}
           >
             {help.length ? "Next" : "Skip"}
@@ -291,9 +317,9 @@ export function JoinFlow({
       )}
 
       {step === "email" && (
-        <form key="email" onSubmit={submit} className="step-in">
+        <form key="email" onSubmit={submit} className="step-in mx-auto max-w-[480px]">
           {heading(isPlayer ? "Get the new guides by email" : `Last thing: where should we send ${who}'s guides?`)}
-          <p className="mt-2 text-ink-soft">
+          <p className="mt-2 text-center text-ink-soft">
             {isPlayer
               ? "A new guide every week or two. Unsubscribe in one click."
               : `One short guide a week, picked for where ${kid} are now — first games, family games, what to buy. Unsubscribe in one click.`}
@@ -309,7 +335,7 @@ export function JoinFlow({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="h-13 rounded-2xl border-[1.5px] border-rule-strong bg-surface px-4 text-[1.05rem] text-ink focus:border-ink focus:outline-none"
+              className="h-13 rounded-2xl border-2 border-rule bg-surface px-4 text-[1.05rem] text-ink transition-colors hover:border-rule-strong focus:border-sticker focus:outline-none"
             />
           </label>
 
@@ -342,7 +368,7 @@ export function JoinFlow({
             </div>
           )}
 
-          <button type="submit" disabled={sending} className="btn btn-primary mt-5 w-full">
+          <button type="submit" disabled={sending} className="btn btn-primary btn-lg mt-5 w-full">
             {sending ? "Saving…" : "Send me the guides"}
           </button>
           {error && (
@@ -350,7 +376,7 @@ export function JoinFlow({
               {error}
             </p>
           )}
-          <p className="mt-3 text-[0.8rem] leading-relaxed text-ink-muted">
+          <p className="mt-3 text-center text-[0.8rem] leading-relaxed text-ink-muted">
             For grown-ups only. We never ask for a child&rsquo;s name, and never share your address.{" "}
             <Link href="/legal/privacy" className="underline">
               Privacy
@@ -360,8 +386,8 @@ export function JoinFlow({
       )}
 
       {step === "done" && (
-        <div key="done" className="step-in" aria-live="polite">
-          <span className="sticker h-12 w-12 rounded-full">
+        <div key="done" className="step-in mx-auto max-w-[480px] text-center" aria-live="polite">
+          <span className="sticker mx-auto h-12 w-12 rounded-full">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
               <path d="M4 13l5 5L20 6" />
             </svg>
@@ -376,7 +402,7 @@ export function JoinFlow({
           {NEXT[stage] && (
             <Link
               href={NEXT[stage].href}
-              className="mt-5 flex items-center justify-between gap-3 rounded-2xl border-[1.5px] border-ink p-4 font-bold text-ink transition-colors hover:bg-ground-deep"
+              className="choice mt-5 justify-between text-left"
             >
               <span>
                 <span className="block text-sm font-semibold text-ink-muted">Start here tonight</span>

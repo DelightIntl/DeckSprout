@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { track } from "@/lib/analytics";
 import { announceEngaged } from "@/lib/engagement";
-import { JoinFlow } from "@/components/site/JoinFlow";
+import { JoinBlock } from "@/components/site/JoinBlock";
 
 interface Option {
   label: string;
@@ -184,7 +184,7 @@ export function Quiz() {
           </div>
 
           <div className="mt-8">
-            <div className="rounded-[28px] bg-step-1-soft p-5 sm:p-8"><JoinFlow source={`quiz:${risk}`} /></div>
+            <JoinBlock source={`quiz:${risk}`} />
           </div>
         </section>
       )}
