@@ -53,18 +53,20 @@ export default function Home() {
       {/* ── Hero ───────────────────────────────────────────── */}
       <section className="relative overflow-hidden">
         <HeroScene>
-          <p className="mx-auto mt-6 max-w-[44ch] text-[1.15rem] leading-relaxed text-ink-soft sm:text-[1.2rem]">
+          <p className="mx-auto mt-5 max-w-[42ch] text-[1.12rem] leading-relaxed text-ink-soft sm:text-[1.18rem] lg:mx-0">
             Simple, step-by-step guides for the grown-up at the table. Learn the cards, play your
             first game, and turn a shoebox into afternoons you&rsquo;ll both remember.
           </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 lg:justify-start">
             <Link href="/guides" className="btn btn-primary btn-lg">
               Start the path
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </Link>
-            <OpenPromptButton className="btn btn-ghost btn-lg">Get a guide a week</OpenPromptButton>
+            <OpenPromptButton className="inline-flex min-h-11 items-center px-2 font-display text-[1rem] font-semibold text-ink underline decoration-sticker decoration-2 underline-offset-4 transition-colors hover:text-sticker-deep">
+              Get a guide a week
+            </OpenPromptButton>
           </div>
         </HeroScene>
       </section>

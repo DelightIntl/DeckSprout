@@ -54,7 +54,25 @@ export function PromptDeck({ title, levels, soft }: { title: string; levels: Pro
       ) : null}
 
       <div className="mt-6">
-        <PeekStage cards={p.cards} stageKey={`${lv}-${q}`} vs={p.cards.length === 2}>
+        <PeekStage
+          cards={p.cards}
+          stageKey={`${lv}-${q}`}
+          vs={p.cards.length === 2}
+          footerBg={soft}
+          minBody={240}
+          footer={
+            multi ? (
+              <button
+                type="button"
+                onClick={next}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 font-display text-[0.98rem] font-semibold text-ink transition-colors hover:text-sticker-deep"
+              >
+                Next one
+                <span aria-hidden="true">→</span>
+              </button>
+            ) : undefined
+          }
+        >
           <div key={`${lv}-${q}`} className="step-in">
             <span className="inline-block rounded-full px-3 py-1 text-[0.85rem] font-semibold text-ink wd-condensed" style={{ background: soft }}>
               {level.label} · {(q % level.prompts.length) + 1} of {level.prompts.length}
@@ -68,18 +86,11 @@ export function PromptDeck({ title, levels, soft }: { title: string; levels: Pro
                 <Rich text={p.answer} />
               </p>
             ) : null}
-            <div className="mt-4 flex flex-wrap justify-center gap-2.5">
-              {p.answer && !reveal ? (
-                <button type="button" onClick={() => setReveal(true)} className="btn btn-primary">
-                  Show the answer
-                </button>
-              ) : null}
-              {multi ? (
-                <button type="button" onClick={next} className="btn btn-ghost">
-                  Next one
-                </button>
-              ) : null}
-            </div>
+            {p.answer && !reveal ? (
+              <button type="button" onClick={() => setReveal(true)} className="btn btn-primary mt-4">
+                Show the answer
+              </button>
+            ) : null}
           </div>
         </PeekStage>
       </div>

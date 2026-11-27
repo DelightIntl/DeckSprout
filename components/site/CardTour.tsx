@@ -53,65 +53,18 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
       aria-label={tour.title}
     >
       <div className="grid grid-cols-[minmax(0,1fr)] gap-0 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        {/* The card with its spotlight */}
-        <div className="relative flex items-center justify-center bg-[#36392f] px-6 pt-5 pb-4 md:p-8">
-          <div className="relative w-[min(300px,calc(25svh*0.716),70vw)] md:w-full md:max-w-[300px]">
-            <div className="card-slip relative overflow-hidden shadow-[0_18px_40px_-12px_rgb(0_0_0_/_0.6)]">
-              {/* eslint-disable-next-line @next/next/no-img-element -- remote card scan */}
-              <img
-                src={cardImage(card, "high")}
-                alt={`${card.name}, ${card.set} ${card.number}`}
-                width={600}
-                height={825}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-              {/* Spotlight: everything outside the box dims */}
-              <span
-                aria-hidden="true"
-                className="absolute rounded-[6px] ring-[3px] ring-sticker transition-all duration-500 ease-[var(--ease-case)]"
-                style={{
-                  left: `${b.x}%`,
-                  top: `${b.y}%`,
-                  width: `${b.w}%`,
-                  height: `${b.h}%`,
-                  boxShadow: "0 0 0 2000px rgb(20 21 17 / 0.62)",
-                }}
-              />
-              <span
-                aria-hidden="true"
-                className="absolute animate-ping rounded-[6px] ring-2 ring-sticker-mid"
-                key={i}
-                style={{
-                  left: `${b.x}%`,
-                  top: `${b.y}%`,
-                  width: `${b.w}%`,
-                  height: `${b.h}%`,
-                  animationIterationCount: 2,
-                }}
-              />
-            </div>
-            {compare ? (
-              <div className="absolute -right-3 -bottom-3 w-[38%] rotate-[8deg] md:-right-8">
-                <div className="card-slip relative overflow-hidden ring-2 ring-surface shadow-[var(--shadow-lift)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- remote card scan */}
-                  <img
-                    src={cardImage(compare)}
-                    alt={`For comparison: ${compare.name}, ${compare.set} ${compare.number}`}
-                    width={245}
-                    height={342}
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                </div>
-                <p className="mt-1.5 text-center text-xs font-bold text-sticker-mid">
-                  Regular: about ${Math.round(compare.price ?? 0)}
-                </p>
+        {/* The card, zoomed to the part being explained */}
+        <ZoomView cardSrc={cardImage(card, "high")} thumbSrc={cardImage(card)} alt={`${card.name}, ${card.set} ${card.number}`} box={b} stepKey={i}>
+          {compare ? (
+            <div className="absolute bottom-3 left-3 z-20 w-[22%] max-w-[96px] -rotate-6">
+              <div className="card-slip relative overflow-hidden ring-2 ring-surface shadow-[var(--shadow-lift)]">
+                {/* eslint-disable-next-line @next/next/no-img-element -- local card scan */}
+                <img src={cardImage(compare)} alt={`For comparison: ${compare.name}, ${compare.set} ${compare.number}`} width={245} height={342} className="absolute inset-0 h-full w-full object-cover" />
               </div>
-            ) : null}
-          </div>
-        </div>
+              <p className="mt-1 rotate-6 text-center text-[0.7rem] font-bold text-sticker-mid">Regular: ~${Math.round(compare.price ?? 0)}</p>
+            </div>
+          ) : null}
+        </ZoomView>
 
         {/* The explanation */}
         <div className="flex min-w-0 flex-col p-4 sm:p-7">
@@ -144,7 +97,7 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
           </div>
 
           {/* Jump dots */}
-          <div className="no-scrollbar -mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 md:mt-5 md:flex-wrap" role="tablist" aria-label="Tour steps">
+          <div className="mt-3 grid gap-1 md:mt-5 md:flex md:flex-wrap md:gap-1.5" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }} role="tablist" aria-label="Tour steps">
             {tour.steps.map((s, n) => (
               <button
                 key={s.title}
@@ -153,7 +106,7 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
                 aria-selected={n === i}
                 aria-label={`Step ${n + 1}: ${s.title}`}
                 onClick={() => go(n)}
-                className={`flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full px-2 text-xs font-bold transition-colors ${
+                className={`flex h-8 min-w-0 items-center justify-center rounded-full text-xs font-bold transition-colors md:min-w-8 md:px-2 ${
                   n === i ? "bg-sticker text-ink" : n < i ? "bg-[#565a49] text-surface" : "bg-[#3e4237] text-[#bdb6aa] hover:bg-[#4a4e42]"
                 }`}
               >
@@ -181,6 +134,91 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+
+/**
+ * A window onto the card that pans and zooms so the highlighted box fills it,
+ * readable on any screen. A small whole-card map in the corner shows where
+ * on the card you are.
+ */
+function ZoomView({
+  cardSrc,
+  thumbSrc,
+  alt,
+  box,
+  stepKey,
+  children,
+}: {
+  cardSrc: string;
+  thumbSrc: string;
+  alt: string;
+  box: { x: number; y: number; w: number; h: number };
+  stepKey: number;
+  children?: React.ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // The card is laid out at the window's width; then scaled and moved so the box is centred and fills ~85%.
+  const cw = size.w || 1;
+  const ch = cw * (825 / 600);
+  const bw = (box.w / 100) * cw;
+  const bh = (box.h / 100) * ch;
+  const bx = (box.x / 100) * cw;
+  const by = (box.y / 100) * ch;
+  const scale = size.w ? Math.max(0.9, Math.min((size.w * 0.86) / bw, (size.h * 0.62) / bh, 4)) : 1;
+  // Centre the box, but never pan past the card's edges (no empty bands).
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+  const tx = clamp(size.w / 2 - (bx + bw / 2) * scale, Math.min(0, size.w - cw * scale), 0);
+  const ty = clamp(size.h / 2 - (by + bh / 2) * scale, Math.min(0, size.h - ch * scale), 0);
+
+  return (
+    <div ref={ref} className="relative h-[clamp(230px,36svh,320px)] overflow-hidden bg-[#36392f] md:h-full md:min-h-[460px]">
+      {size.w ? (
+        <div
+          className="absolute top-0 left-0 origin-top-left transition-transform duration-700 ease-[var(--ease-case)]"
+          style={{ width: cw, height: ch, transform: `translate(${tx}px, ${ty}px) scale(${scale})` }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- local card scan */}
+          <img src={cardSrc} alt={alt} width={600} height={825} className="absolute inset-0 h-full w-full rounded-[3%] object-cover" />
+          <span
+            aria-hidden="true"
+            className="absolute rounded-[4px] transition-all duration-700 ease-[var(--ease-case)]"
+            style={{
+              left: `${box.x}%`,
+              top: `${box.y}%`,
+              width: `${box.w}%`,
+              height: `${box.h}%`,
+              boxShadow: `0 0 0 ${3 / scale}px var(--color-sticker), 0 0 0 4000px rgb(20 21 17 / 0.55)`,
+            }}
+          />
+        </div>
+      ) : null}
+
+      {/* Where on the card: a small whole-card map */}
+      <div className="absolute right-3 bottom-3 z-10 w-[58px] rounded-[6px] bg-ink/60 p-1 shadow-[var(--shadow-lift)] ring-1 ring-white/20 sm:w-[72px]" aria-hidden="true">
+        <div className="card-slip relative overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element -- local card scan */}
+          <img src={thumbSrc} alt="" width={245} height={342} className="absolute inset-0 h-full w-full object-cover" />
+          <span
+            key={stepKey}
+            className="absolute rounded-[2px] ring-2 ring-sticker transition-all duration-500"
+            style={{ left: `${box.x}%`, top: `${box.y}%`, width: `${box.w}%`, height: `${box.h}%`, background: "rgb(255 126 27 / 0.25)" }}
+          />
+        </div>
+      </div>
+      {children}
     </div>
   );
 }

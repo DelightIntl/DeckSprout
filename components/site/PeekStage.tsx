@@ -30,16 +30,29 @@ export function PeekStage({
   children,
   stageKey,
   vs = false,
+  footer,
+  footerBg = "var(--color-ground-deep)",
+  accent,
+  maxWidth = 560,
+  minBody,
 }: {
   cards: CardId[];
   children: ReactNode;
   /** Change it to deal the cards in again. */
   stageKey?: string;
   vs?: boolean;
+  /** Quiet secondary actions, shown in a tinted strip under the content. */
+  footer?: ReactNode;
+  footerBg?: string;
+  /** Border colour for the block, e.g. the scene's colour. */
+  accent?: string;
+  maxWidth?: number;
+  /** Fixed body height (px) so blocks that change content never jump. */
+  minBody?: number;
 }) {
   const layout = LAYOUT[Math.min(cards.length, 3)] ?? LAYOUT[1];
   return (
-    <div className="relative mx-auto w-full max-w-[560px] pt-[clamp(118px,30vw,168px)]">
+    <div className="relative mx-auto w-full pt-[clamp(110px,28vw,150px)]" style={{ maxWidth }}>
       {/* Cards, behind the block */}
       <div key={stageKey} className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(200px,52vw,290px)]" aria-hidden="true">
         {cards.slice(0, 3).map((id, n) => {
@@ -47,7 +60,7 @@ export function PeekStage({
           return (
             <span
               key={id}
-              className="absolute top-0 left-1/2 w-[clamp(118px,30vw,168px)]"
+              className="absolute top-0 left-1/2 w-[clamp(110px,28vw,150px)]"
               style={{ transform: `translateX(${l.x}) translateY(${l.y}px) rotate(${l.r}deg)`, zIndex: n === 1 ? 2 : 1 }}
             >
               <span className="peek-card block" style={{ "--d": `${n * 110}ms` } as React.CSSProperties}>
@@ -73,8 +86,18 @@ export function PeekStage({
       </div>
 
       {/* The block the cards hide behind */}
-      <div className="relative z-20 rounded-[28px] bg-surface px-5 pt-6 pb-5 text-center shadow-[0_-6px_18px_-10px_rgb(43_45_37_/_0.18),0_18px_40px_-18px_rgb(43_45_37_/_0.35)] ring-1 ring-ink/5 sm:px-8 sm:pt-7 sm:pb-6">
-        {children}
+      <div
+        className="relative z-20 overflow-hidden rounded-[28px] bg-surface text-center shadow-[0_-6px_18px_-10px_rgb(43_45_37_/_0.18),0_18px_40px_-18px_rgb(43_45_37_/_0.35)] transition-colors duration-500"
+        style={{ border: `2.5px solid ${accent ?? "var(--color-rule)"}` }}
+      >
+        <div className="flex flex-col items-center justify-center px-5 py-4 sm:px-7 sm:py-5" style={{ minHeight: minBody }}>
+          {children}
+        </div>
+        {footer ? (
+          <div className="flex min-h-[52px] items-center justify-center gap-x-4 px-3 py-1 sm:gap-x-6 transition-colors duration-500" style={{ background: footerBg }}>
+            {footer}
+          </div>
+        ) : null}
       </div>
     </div>
   );

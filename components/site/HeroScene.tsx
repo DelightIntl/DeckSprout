@@ -61,14 +61,14 @@ const SCENES: Scene[] = [
     bg: "var(--color-step-5)",
     fg: "#fff",
     soft: "var(--color-step-5-soft)",
-    another: "Another question",
+    another: "New question",
     prompts: [
       {
         cards: ["sv03.5-007", "sv03.5-004"],
         title: "Squirtle attacks Charmander",
         body: (
           <>
-            Skull Bash does <b>20</b>. Charmander is weak to Water, so the damage is <b>×2</b>. It has{" "}
+            Skull Bash does <b>20</b>, doubled (<b>×2</b>) because Charmander is weak to Water. It has{" "}
             <b>70 HP</b>. How much is left?
           </>
         ),
@@ -79,8 +79,8 @@ const SCENES: Scene[] = [
         title: "Pikachu attacks Squirtle",
         body: (
           <>
-            Pika Punch does <b>50</b>. Squirtle is weak to Lightning, so it's <b>×2</b>. Squirtle has{" "}
-            <b>60 HP</b>. Is it knocked out?
+            Pika Punch does <b>50</b>, doubled (<b>×2</b>) because Squirtle is weak to Lightning. It has{" "}
+            <b>60 HP</b>. Knocked out?
           </>
         ),
         answer: "50 × 2 = 100 damage. 100 is more than 60, so yes: knocked out!",
@@ -90,21 +90,21 @@ const SCENES: Scene[] = [
         title: "Counting damage counters",
         body: (
           <>
-            Bulbasaur has <b>70 HP</b> and <b>3 damage counters</b> on it. Each counter is 10. How many
-            more counters until it&rsquo;s knocked out?
+            Bulbasaur has <b>70 HP</b> and <b>3 damage counters</b> (10 each). How many more until it&rsquo;s
+            knocked out?
           </>
         ),
         answer: "3 counters = 30 damage. 70 − 30 = 40 left, so 4 more counters.",
       },
     ],
-    more: { href: "/pokemon-maths", label: "More maths questions" },
+    more: { href: "/pokemon-maths", label: "More maths" },
   },
   {
     word: "story time",
     bg: "var(--color-step-3)",
     fg: "#fff",
     soft: "var(--color-step-3-soft)",
-    another: "Another story",
+    another: "New story",
     prompts: [
       {
         cards: ["sv03.5-001", "sv03.5-025", "sv03.5-007"],
@@ -122,7 +122,7 @@ const SCENES: Scene[] = [
         body: <>Eevee is nervous about the big tournament. Pikachu ex has a plan to help. What is it?</>,
       },
     ],
-    more: { href: "/pokemon-story-time", label: "More story starters" },
+    more: { href: "/pokemon-story-time", label: "More stories" },
   },
   {
     word: "family time",
@@ -185,10 +185,14 @@ export function HeroScene({ children }: { children?: ReactNode }) {
     setQ((n) => (n + 1) % s.prompts.length);
   };
 
+  const linkCls =
+    "inline-flex min-h-11 items-center gap-1.5 rounded-full px-1.5 font-display text-[0.95rem] font-semibold whitespace-nowrap text-ink transition-colors hover:text-sticker-deep";
+
   return (
-    <>
-      <div className="mx-auto max-w-5xl px-4 pt-10 text-center sm:px-6 md:pt-14 lg:px-8">
-        <h1 className="text-[clamp(2.5rem,8.2vw,5.2rem)] leading-[1.02] font-semibold">
+    <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-8 sm:px-6 md:pt-12 lg:grid-cols-[1.3fr_minmax(0,420px)] lg:gap-14 lg:px-8 lg:pt-16">
+      {/* Left on large screens, top on phones: the headline */}
+      <div className="text-center lg:text-left">
+        <h1 className="text-[clamp(2.4rem,8vw,4.6rem)] leading-[1.02] font-semibold lg:text-[clamp(2.9rem,3.9vw,4.1rem)]">
           Pokémon cards are
           <br />
           <span className="sr-only">game night, maths time, story time, family time and Saturday fun</span>
@@ -207,58 +211,79 @@ export function HeroScene({ children }: { children?: ReactNode }) {
         {children}
       </div>
 
-      {/* The scene for the current word: cards peeking from behind the prompt */}
+      {/* Phones and tablets: a clear break between the intro and the scene */}
+      <div className="-mb-2 flex items-center gap-3 text-[0.9rem] font-semibold text-ink-muted lg:hidden" aria-hidden="true">
+        <span className="h-px flex-1 bg-rule-strong" />
+        Try one now
+        <span className="h-px flex-1 bg-rule-strong" />
+      </div>
+
+      {/* Right on large screens, below on phones: the scene */}
       <div
-        className="mx-auto mt-6 max-w-4xl px-4 sm:mt-8 sm:px-6"
+        className="min-w-0"
         onMouseEnter={() => (paused.current = true)}
         onMouseLeave={() => (paused.current = false)}
         onFocus={() => (paused.current = true)}
         onBlur={() => (paused.current = false)}
         onTouchStart={() => (paused.current = true)}
       >
-        <PeekStage cards={p.cards} stageKey={`${i}-${q}`} vs={p.cards.length === 2}>
+        <PeekStage
+          cards={p.cards}
+          stageKey={`${i}-${q}`}
+          vs={p.cards.length === 2}
+          footerBg={s.soft}
+          accent={s.bg}
+          maxWidth={440}
+          minBody={248}
+          footer={
+            <>
+              {s.prompts.length > 1 ? (
+                <button type="button" onClick={next} className={linkCls}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                    <path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" />
+                  </svg>
+                  {s.another}
+                </button>
+              ) : null}
+              <Link href={s.more.href} className={linkCls}>
+                {s.more.label}
+                <span aria-hidden="true">→</span>
+              </Link>
+            </>
+          }
+        >
           <div key={`${i}-${q}`} className="step-in">
             <span
-              className="inline-block rounded-full px-3 py-1 text-[0.85rem] font-semibold wd-condensed"
+              className="inline-block rounded-full px-2.5 py-0.5 text-[0.8rem] font-semibold wd-condensed"
               style={{ background: s.soft, color: "var(--color-ink)" }}
             >
               {s.word.charAt(0).toUpperCase() + s.word.slice(1)}
             </span>
-            <p className="mt-2.5 text-[1.5rem] leading-tight font-semibold text-ink wd-condensed sm:text-[1.7rem]">{p.title}</p>
-            <p className="mx-auto mt-2 max-w-[40ch] text-[1.05rem] leading-relaxed text-ink-soft sm:text-[1.1rem] [&_b]:font-bold [&_b]:text-ink">
+            <p className="mt-1.5 text-[1.3rem] leading-tight font-semibold text-ink wd-condensed">{p.title}</p>
+            <p className="mx-auto mt-1.5 max-w-[34ch] text-[1rem] leading-relaxed text-ink-soft [&_b]:font-bold [&_b]:text-ink">
               {p.body}
             </p>
-            {p.answer && reveal ? (
-              <p className="step-in mx-auto mt-3 max-w-[40ch] rounded-2xl bg-sticker-soft px-4 py-3 font-semibold text-ink">{p.answer}</p>
-            ) : null}
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-              {p.answer && !reveal ? (
+            {p.answer ? (
+              reveal ? (
+                <p className="step-in mx-auto mt-3 max-w-[34ch] rounded-2xl bg-sticker-soft px-4 py-2.5 text-[0.98rem] font-semibold text-ink">{p.answer}</p>
+              ) : (
                 <button
                   type="button"
                   onClick={() => {
                     paused.current = true;
                     setReveal(true);
                   }}
-                  className="btn btn-primary"
+                  className="btn btn-primary mt-3"
                 >
                   Show the answer
                 </button>
-              ) : null}
-              {s.prompts.length > 1 ? (
-                <button type="button" onClick={next} className="btn btn-ghost">
-                  {s.another}
-                </button>
-              ) : null}
-              <Link href={s.more.href} className="btn btn-ghost">
-                {s.more.label}
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
+              )
+            ) : null}
           </div>
         </PeekStage>
 
         {/* Scene picker */}
-        <div className="mt-3 flex justify-center gap-1" role="tablist" aria-label="Choose a moment">
+        <div className="mt-2 flex justify-center gap-1" role="tablist" aria-label="Choose a moment">
           {SCENES.map((sc, n) => (
             <button
               key={sc.word}
@@ -277,6 +302,6 @@ export function HeroScene({ children }: { children?: ReactNode }) {
           ))}
         </div>
       </div>
-    </>
+    </div>
   );
 }
