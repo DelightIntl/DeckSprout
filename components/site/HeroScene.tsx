@@ -215,12 +215,15 @@ export function HeroScene({ children }: { children?: ReactNode }) {
         onBlur={() => (paused.current = false)}
         onTouchStart={() => (paused.current = true)}
       >
-        {/* A line for the parent, set in a trading-card band that doubles as the divider */}
-        <div className="poke-band -mx-4 mb-4 sm:-mx-6 lg:mx-0 lg:rounded-2xl">
-          <span aria-hidden="true" className="poke-ball" />
+        {/* A line for the parent: a band that doubles as the divider on phones, plain text beside the headline on large screens */}
+        <div className="poke-band -mx-4 mb-7 sm:-mx-6 lg:hidden">
+          <span aria-hidden="true" className="poke-spark" />
           <p className="poke-band-text text-[clamp(1.2rem,4.8vw,1.5rem)]">Try this one with your child tonight</p>
-          <span aria-hidden="true" className="poke-ball" />
+          <span aria-hidden="true" className="poke-spark" />
         </div>
+        <p className="mx-auto mb-2 hidden max-w-[18ch] text-center font-display text-[1.9rem] leading-[1.1] font-semibold text-ink lg:block">
+          Try this one with your child tonight
+        </p>
 
         <PeekStage
           cards={p.cards}
@@ -230,6 +233,7 @@ export function HeroScene({ children }: { children?: ReactNode }) {
           accent={s.bg}
           maxWidth={440}
           minBody={196}
+          minBodyPhone={150}
           footer={
             <>
               {s.prompts.length > 1 ? (
@@ -248,13 +252,13 @@ export function HeroScene({ children }: { children?: ReactNode }) {
           }
         >
           <div key={`${i}-${q}`} className="step-in">
-            <p className="text-[1.3rem] leading-tight font-semibold text-ink wd-condensed">{p.title}</p>
-            <p className="mx-auto mt-1.5 max-w-[34ch] text-[1rem] leading-relaxed text-ink-soft [&_b]:font-bold [&_b]:text-ink">
+            <p className="text-[1.2rem] leading-tight font-semibold text-ink wd-condensed sm:text-[1.3rem]">{p.title}</p>
+            <p className="mx-auto mt-1 max-w-none text-[0.98rem] sm:mt-1.5 sm:max-w-[34ch] sm:text-[1rem] leading-relaxed text-ink-soft [&_b]:font-bold [&_b]:text-ink">
               {p.body}
             </p>
             {p.answer ? (
               reveal ? (
-                <p className="step-in mx-auto mt-3 max-w-[34ch] rounded-2xl bg-sticker-soft px-4 py-2.5 text-[0.98rem] font-semibold text-ink">{p.answer}</p>
+                <p className="step-in mx-auto mt-2.5 max-w-none rounded-2xl sm:mt-3 sm:max-w-[34ch] bg-sticker-soft px-4 py-2.5 text-[0.98rem] font-semibold text-ink">{p.answer}</p>
               ) : (
                 <button
                   type="button"
@@ -262,7 +266,7 @@ export function HeroScene({ children }: { children?: ReactNode }) {
                     paused.current = true;
                     setReveal(true);
                   }}
-                  className="btn btn-primary mt-3"
+                  className="btn btn-primary mt-2.5 sm:mt-3"
                 >
                   Show the answer
                 </button>
