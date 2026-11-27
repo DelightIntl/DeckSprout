@@ -173,12 +173,6 @@ export function HeroScene({ children }: { children?: ReactNode }) {
 
   const s = SCENES[i];
   const p = s.prompts[q % s.prompts.length];
-  const pick = (n: number) => {
-    paused.current = true;
-    setReveal(false);
-    setQ(0);
-    setI(n);
-  };
   const next = () => {
     paused.current = true;
     setReveal(false);
@@ -221,24 +215,10 @@ export function HeroScene({ children }: { children?: ReactNode }) {
         onBlur={() => (paused.current = false)}
         onTouchStart={() => (paused.current = true)}
       >
-        {/* Pick a moment: the tabs double as the break between intro and scene */}
-        <div className="mx-auto mb-3 flex max-w-[440px] flex-wrap justify-center gap-1.5" role="tablist" aria-label="Choose a moment">
-          {SCENES.map((sc, n) => (
-            <button
-              key={sc.word}
-              type="button"
-              role="tab"
-              aria-selected={n === i}
-              onClick={() => pick(n)}
-              className={`inline-flex min-h-9 items-center rounded-full border-2 px-3 font-display text-[0.88rem] font-semibold whitespace-nowrap transition-colors duration-300 ${
-                n === i ? "" : "border-rule bg-surface text-ink-soft hover:border-sticker hover:bg-sticker hover:text-ink"
-              }`}
-              style={n === i ? { background: sc.bg, borderColor: sc.bg, color: sc.fg } : undefined}
-            >
-              {sc.word.charAt(0).toUpperCase() + sc.word.slice(1)}
-            </button>
-          ))}
-        </div>
+        {/* A line for the parent, in the friendly display face */}
+        <p className="mx-auto mb-2 max-w-[18ch] text-center font-display text-[clamp(1.6rem,6vw,2.1rem)] leading-[1.1] font-semibold text-ink lg:text-[1.9rem]">
+          Try this one with your child tonight
+        </p>
 
         <PeekStage
           cards={p.cards}
