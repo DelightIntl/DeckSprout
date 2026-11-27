@@ -215,15 +215,12 @@ export function HeroScene({ children }: { children?: ReactNode }) {
         onBlur={() => (paused.current = false)}
         onTouchStart={() => (paused.current = true)}
       >
-        {/* A line for the parent: a band that doubles as the divider on phones, plain text beside the headline on large screens */}
+        {/* A line for the parent: a band that doubles as the divider, phones and tablets only */}
         <div className="poke-band -mx-4 mb-7 sm:-mx-6 lg:hidden">
           <span aria-hidden="true" className="poke-spark" />
           <p className="poke-band-text text-[clamp(1.2rem,4.8vw,1.5rem)]">Try this one with your child tonight</p>
           <span aria-hidden="true" className="poke-spark" />
         </div>
-        <p className="mx-auto mb-2 hidden max-w-[18ch] text-center font-display text-[1.9rem] leading-[1.1] font-semibold text-ink lg:block">
-          Try this one with your child tonight
-        </p>
 
         <PeekStage
           cards={p.cards}
