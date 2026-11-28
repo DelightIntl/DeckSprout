@@ -207,7 +207,17 @@ function ZoomView({
             }}
           />
         </div>
-      ) : null}
+      ) : (
+        /* Keep the card visible in the server render and before measurement. */
+        <img
+          src={thumbSrc}
+          alt={alt}
+          width={245}
+          height={342}
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-contain p-3"
+        />
+      )}
 
       {/* Where on the card: a small whole-card map */}
       <div className="absolute right-3 bottom-3 z-10 w-[58px] rounded-[6px] bg-ink/60 p-1 shadow-[var(--shadow-lift)] ring-1 ring-white/20 sm:w-[72px]" aria-hidden="true">

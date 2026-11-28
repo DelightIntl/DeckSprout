@@ -161,7 +161,7 @@ export const HUBS: Hub[] = [
     videos: ["setup", "turn", "attack", "winning"],
     resources: [
       { label: "Battle Academy", href: "https://tcg.pokemon.com/en-us/battleacademy/", note: "The official 'Start Here' box with tutorial guides." },
-      { label: "Pokémon TCG Live", href: "https://tcg.pokemon.com/en-us/tcgl/", note: "Free official app that teaches the rules." },
+      { label: "Pokémon TCG Live", href: "https://tcg.pokemon.com/en-us/tcgl/", note: "Official app with an interactive rules tutorial." },
     ],
   },
 
@@ -429,7 +429,7 @@ export const HUBS: Hub[] = [
         steps: [
           "Four players team up against one Boss Pokémon.",
           "Each brings two Pokémon cards. The Boss attacks from its own small deck.",
-          "Use the free printables or the Digital Raid Battle Assistant to run the Boss.",
+          "Use the printable materials or the Digital Raid Battle Assistant to run the Boss.",
         ],
         teaches: "Teamwork: everyone wins or loses together.",
       },
@@ -469,7 +469,7 @@ export const HUBS: Hub[] = [
     guides: ["family-games-with-pokemon-cards", "poke-catch-easy-pokemon-game-for-young-kids", "how-to-play-pokemon-cards-with-your-kid"],
     resources: [
       { label: "Poké Catch rules", href: "https://tcg.pokemon.com/en-us/pokecatch/", note: "The official one-page instructions." },
-      { label: "Raid Battle kit", href: "https://tcg.pokemon.com/en-us/raid-battle/", note: "Free printables and the Digital Raid Battle Assistant." },
+      { label: "Raid Battle kit", href: "https://tcg.pokemon.com/en-us/raid-battle/", note: "Printable materials and the Digital Raid Battle Assistant." },
       { label: "Official printables", href: "https://www.pokemon.com/us/printable-activities/", note: "For a rainy afternoon." },
     ],
   },
@@ -482,8 +482,8 @@ export const HUBS: Hub[] = [
     description:
       "A readiness check, a packing list you can tick off, and what actually happens at a Pokémon League night at a local card shop.",
     intro:
-      "A League is a friendly play night at a local card shop, usually free or a few dollars. Tick through the check below and you'll both walk in ready.",
-    chips: ["Ages 6+", "Free or a few dollars", "Local card shop"],
+      "A League is a friendly play night at a local card shop, usually with no entry fee or a small cost. Tick through the check below and you'll both walk in ready.",
+    chips: ["Ages 6+", "No entry fee or a few dollars", "Local card shop"],
     ...STEP(1),
     fg: "var(--color-ink)",
     hero: ["sv08-057"],

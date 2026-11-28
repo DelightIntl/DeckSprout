@@ -19,7 +19,7 @@ pnpm install && cp .env.example .env.local && pnpm dev
 ```
 
 `/` home · `/guides` + `/guides/[slug]` · `/tools/binder-check` (free, no signup) ·
-`/pricing` · `/about` · `/legal/*` · `/api/waitlist`
+`/app` (the family app and its Free / Family plans) · `/about` · `/legal/*` · `/api/waitlist`
 
 Everything is static but the waitlist endpoint. No accounts, no Stripe, no children's data.
 Start with **[docs/10-website.md](docs/10-website.md)** — it holds the telemetry contract and
@@ -38,6 +38,7 @@ the written-down rules for deciding, from the data, what to build and for which 
 | [docs/08-feature-plugins.md](docs/08-feature-plugins.md) | **Features as plugins** — the four unlock gates, the 28-entry registry in mount order, onboarding as configuration, page slot maps, the two-track learning path, and how the same UI upgrades over time |
 | [docs/10-website.md](docs/10-website.md) | **This website** — the funnel, the intent-telemetry contract, the decision rules (platform, v1 feature, price, when to start building), the waitlist schema, and how to write a guide |
 | [docs/11-validation.md](docs/11-validation.md) | **Will parents pay?** The intent ladder, the interest prompt's psychology and its limits, the reservation-rate decision rules, and how to onboard founding families before the iOS app exists |
+| [docs/12-family-blueprint.md](docs/12-family-blueprint.md) | **The family blueprint (adopted 2026-11-28)** — vision, two kinds of parent, the four child stages, the six shared systems, V1 / Phase 2 / Phase 3, Family pricing. Wins over older docs where they disagree |
 | [docs/09-assistant.md](docs/09-assistant.md) | **The assistant, Even Match and the parent's deck** — the chat component contract and grounding rules, the self-tuning handicap, why the parent needs their own deck (built from the kid's duplicates), where the kid-side AI line is drawn and why |
 | [docs/07-service-setup.md](docs/07-service-setup.md) | Exactly what's needed from Supabase, Stripe, trigger.dev, Resend and the AI provider — and why card recognition needs no vendor at all |
 | [.env.example](.env.example) | Copy to `.env.local` and fill in |
@@ -68,7 +69,7 @@ every proto-deck built from cards the child already owns.
 - **A child is never a user.** No child email, login, password, public profile or chat. A child
   profile is a row the parent owns.
 - **Kid Mode is a server-enforced scope**, not a UI flag, and leaving it needs the parent's PIN.
-- **No prices shown to a child.** A Vault card is "a keeper", not "$28".
+- **No prices below 9**, and from 9 only if the parent switches them on. A Vault card is "a keeper", not "$28".
 - **No portfolio value, no price charts, no streaks, no guilt mechanics.**
 - **The engine decides, the model explains.** No AI output is shown without a tool result behind it.
 - **No child data for advertising or model training. Ever.**

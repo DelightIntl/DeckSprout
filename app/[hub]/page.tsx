@@ -9,7 +9,7 @@ import { PromptDeck } from "@/components/site/PromptDeck";
 import { Checklist } from "@/components/site/Checklist";
 import { GamePicker } from "@/components/site/GamePicker";
 import { Videos } from "@/components/site/Video";
-import { JoinBlock } from "@/components/site/JoinBlock";
+import { AppDownload } from "@/components/site/AppDownload";
 import { OfficialLink } from "@/components/site/OfficialLink";
 
 export const dynamicParams = false;
@@ -43,9 +43,9 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
   return (
     <>
       {/* Header */}
-      <header className="overflow-hidden" style={{ background: h.soft }}>
-        <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 pt-8 pb-0 sm:px-6 md:grid-cols-[1.1fr_0.9fr] md:pt-12 lg:px-8">
-          <div className="min-w-0 md:pb-12">
+      <header style={{ background: h.soft }}>
+        <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-8 sm:px-6 md:grid-cols-[1.1fr_0.9fr] md:py-10 lg:px-8">
+          <div className="min-w-0">
             <span
               className="inline-block -rotate-1 rounded-[10px] px-3 py-1 text-[1rem] font-semibold wd-condensed shadow-[var(--shadow-sticker)]"
               style={{ background: h.bg, color: h.fg }}
@@ -62,14 +62,13 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
               ))}
             </ul>
           </div>
-          {/* Cards rise out of the bottom edge: only their best half shows */}
-          <div className="peek-card mx-auto -mb-[30%] w-full max-w-[340px] self-end md:-mb-[26%]">
+          <div className="mx-auto w-full max-w-[340px]">
             <CardFan cards={h.hero} size="lg" />
           </div>
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-8 sm:px-6 md:gap-10 md:pt-10 lg:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pt-8 sm:px-6 md:gap-8 md:pt-10 lg:px-8">
         {/* The interactive centrepiece */}
         {h.levels ? <PromptDeck title={h.deckTitle ?? "Try these"} levels={h.levels} accent={h.bg} soft={h.soft} /> : null}
         {h.picker ? <GamePicker games={h.activities} accent={h.bg} /> : null}
@@ -136,8 +135,8 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
           </section>
         ) : null}
 
-        {/* Join */}
-        <JoinBlock source={`hub:${h.slug}`} title="Get one new idea like this every week" />
+        {/* Get the app */}
+        <AppDownload compact title="More ideas like this, in the free app" />
 
         {/* Other hubs */}
         <nav aria-label="More moments">

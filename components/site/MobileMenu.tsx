@@ -7,8 +7,6 @@ import { useEffect, useState } from "react";
 export interface MenuItem {
   href: string;
   label: string;
-  /** Colour dot for the item, e.g. a step colour. */
-  dot?: string;
 }
 
 /** Phones and small tablets: a menu button that opens the site links as a tidy sheet. */
@@ -58,9 +56,8 @@ export function MobileMenu({ items }: { items: MenuItem[] }) {
                   <Link
                     href={it.href}
                     aria-current={pathname === it.href ? "page" : undefined}
-                    className="flex min-h-12 items-center gap-3 rounded-2xl px-4 font-display text-[1.08rem] font-semibold text-ink transition-colors hover:bg-sticker aria-[current=page]:bg-ground-deep"
+                    className="flex min-h-12 items-center rounded-2xl px-4 font-display text-[1.08rem] font-semibold text-ink transition-colors hover:bg-sticker aria-[current=page]:bg-ground-deep"
                   >
-                    <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: it.dot ?? "var(--color-rule-strong)" }} aria-hidden="true" />
                     {it.label}
                   </Link>
                 </li>

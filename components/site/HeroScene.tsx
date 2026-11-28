@@ -12,11 +12,11 @@ import { PeekStage } from "./PeekStage";
  * printed on the cards shown (Squirtle 151 007: Skull Bash 20; Charmander
  * 151 004: 70 HP, Weakness Water ×2).
  *
- * Rotation pauses while a parent is looking (hover, focus or a tap), holds
- * still for reduced motion, and the dots let anyone pick a scene.
+ * Rotation pauses while a parent is looking (hover, focus or a tap), and
+ * holds still for reduced motion.
  */
 
-type Prompt = { title: string; body: ReactNode; answer?: string; cards: CardId[] };
+type Prompt = { eyebrow?: string; title: ReactNode; body: ReactNode; cards: CardId[] };
 
 type Scene = {
   word: string;
@@ -24,8 +24,6 @@ type Scene = {
   fg: string;
   soft: string;
   prompts: Prompt[];
-  /** "Try another" label when there's more than one prompt. */
-  another?: string;
   more: { href: string; label: string };
 };
 
@@ -48,10 +46,15 @@ const SCENES: Scene[] = [
         title: "Your turn!",
         body: (
           <>
-            Pikachu uses <b>Pika Punch</b> for 50. Bulbasaur has 70 HP. Will it survive?
+            <span className="rounded-md bg-step-1-soft px-1.5 py-1 text-ink">
+              Pikachu uses <b>Pika Punch</b> for <b>50</b>.
+            </span>{" "}
+            <span className="rounded-md bg-sage-soft px-1.5 py-1 text-ink">
+              Bulbasaur has <b>70 HP</b>.
+            </span>{" "}
+            Will it survive?
           </>
         ),
-        answer: "Yes, just. It has 20 HP left.",
       },
     ],
     more: { href: "/pokemon-game-night", label: "Plan a game night" },
@@ -61,7 +64,6 @@ const SCENES: Scene[] = [
     bg: "var(--color-step-5)",
     fg: "#fff",
     soft: "var(--color-step-5-soft)",
-    another: "New question",
     prompts: [
       {
         cards: ["sv03.5-007", "sv03.5-004"],
@@ -72,7 +74,6 @@ const SCENES: Scene[] = [
             <b>70 HP</b>. How much is left?
           </>
         ),
-        answer: "20 × 2 = 40 damage. 70 − 40 = 30 HP left.",
       },
       {
         cards: ["sv03.5-025", "sv03.5-007"],
@@ -83,7 +84,6 @@ const SCENES: Scene[] = [
             <b>60 HP</b>. Knocked out?
           </>
         ),
-        answer: "50 × 2 = 100 damage. 100 is more than 60, so yes: knocked out!",
       },
       {
         cards: ["sv03.5-001"],
@@ -94,7 +94,6 @@ const SCENES: Scene[] = [
             knocked out?
           </>
         ),
-        answer: "3 counters = 30 damage. 70 − 30 = 40 left, so 4 more counters.",
       },
     ],
     more: { href: "/pokemon-maths", label: "More maths" },
@@ -104,7 +103,6 @@ const SCENES: Scene[] = [
     bg: "var(--color-step-3)",
     fg: "#fff",
     soft: "var(--color-step-3-soft)",
-    another: "New story",
     prompts: [
       {
         cards: ["sv03.5-001", "sv03.5-025", "sv03.5-007"],
@@ -118,8 +116,14 @@ const SCENES: Scene[] = [
       },
       {
         cards: ["sv08-057", "sv03.5-133"],
-        title: "The big day",
-        body: <>Eevee is nervous about the big tournament. Pikachu ex has a plan to help. What is it?</>,
+        title: <span className="text-[var(--color-step-3)]">The big day</span>,
+        body: (
+          <>
+            <span className="font-bold text-[var(--color-step-3)]">Eevee</span> is nervous about the{" "}
+            <b>big tournament</b>. <span className="font-bold text-[var(--color-step-3)]">Pikachu ex</span> has a
+            <b> plan</b> to help. What is it?
+          </>
+        ),
       },
     ],
     more: { href: "/pokemon-story-time", label: "More stories" },
@@ -146,50 +150,61 @@ const SCENES: Scene[] = [
     prompts: [
       {
         cards: ["sv08-057"],
-        title: "League night bag",
-        body: <>Deck in sleeves, a dice, a coin, a snack. Off to the card shop to play other kids.</>,
+        eyebrow: "Featured guide",
+        title: "Ready for your first League night?",
+        body: (
+          <>
+            A sleeved deck, a few dice, a coin and a snack are all you need. We&rsquo;ll show you what
+            to expect at the card shop and help your child feel ready.
+          </>
+        ),
       },
     ],
-    more: { href: "/pokemon-league-night", label: "League night checklist" },
+    more: { href: "/pokemon-league-night", label: "See the League night checklist" },
   },
 ];
 
-export function HeroScene({ children }: { children?: ReactNode }) {
-  const [i, setI] = useState(0);
-  const [q, setQ] = useState(0);
-  const [reveal, setReveal] = useState(false);
+export function HeroScene({ children, eyebrow }: { children?: ReactNode; eyebrow?: ReactNode }) {
+  const [active, setActive] = useState({ scene: 0, prompt: 0 });
   const paused = useRef(false);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
       if (document.hidden || paused.current) return;
-      setReveal(false);
-      setQ(0);
-      setI((n) => (n + 1) % SCENES.length);
+      setActive(({ scene, prompt }) => {
+        const prompts = SCENES[scene].prompts;
+        if (prompt + 1 < prompts.length) return { scene, prompt: prompt + 1 };
+        return { scene: (scene + 1) % SCENES.length, prompt: 0 };
+      });
     }, 5200);
     return () => window.clearInterval(id);
   }, []);
 
-  const s = SCENES[i];
-  const p = s.prompts[q % s.prompts.length];
-  const next = () => {
-    paused.current = true;
-    setReveal(false);
-    setQ((n) => (n + 1) % s.prompts.length);
-  };
+  const s = SCENES[active.scene];
+  const p = s.prompts[active.prompt];
 
   const linkCls =
-    "inline-flex min-h-11 items-center gap-1.5 rounded-full px-1.5 font-display text-[0.95rem] font-semibold whitespace-nowrap text-ink transition-colors hover:text-sticker-deep";
+    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 font-display text-base font-semibold whitespace-nowrap text-ink transition-colors hover:text-sticker-deep sm:text-lg";
 
   return (
-    <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-8 sm:px-6 md:pt-12 lg:grid-cols-[1.3fr_minmax(0,420px)] lg:gap-14 lg:px-8 lg:pt-16">
+    <div
+      className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-8 pb-10 sm:px-6 md:pt-12 md:pb-12 lg:grid-cols-[1.5fr_minmax(0,430px)] lg:items-end lg:gap-12 lg:px-8 lg:pt-16 lg:pb-16"
+      onMouseEnter={() => (paused.current = true)}
+      onMouseLeave={() => (paused.current = false)}
+      onFocus={() => (paused.current = true)}
+      onBlur={() => (paused.current = false)}
+      onTouchStart={() => (paused.current = true)}
+    >
       {/* Left on large screens, top on phones: the headline */}
-      <div className="text-center lg:text-left">
-        <h1 className="text-[clamp(2.15rem,7.6vw,4.3rem)] leading-[1.04] font-semibold lg:text-[clamp(2.7rem,3.6vw,3.8rem)]">
-          Your kid&rsquo;s Pokémon cards
-          <br className="hidden sm:block" /> can be{" "}
-          <br className="sm:hidden" />
+      <div className="relative text-center lg:text-left">
+        {eyebrow ? (
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-sticker-deep sm:text-sm">
+            {eyebrow}
+          </p>
+        ) : null}
+        <h1 className="text-[clamp(2.2rem,7.5vw,4.3rem)] leading-[1.02] font-semibold lg:text-[clamp(3rem,4vw,4rem)]">
+          Turn their Pokémon cards into{" "}
           <span className="sr-only">game night, maths time, story time, family time and Saturday fun</span>
           <span
             aria-hidden="true"
@@ -197,7 +212,7 @@ export function HeroScene({ children }: { children?: ReactNode }) {
             style={{ background: s.bg, color: s.fg }}
           >
             {SCENES.map((sc, n) => (
-              <span key={sc.word} className={`col-start-1 row-start-1 text-center ${n === i ? "word-in" : "invisible"}`}>
+              <span key={sc.word} className={`col-start-1 row-start-1 text-center ${n === active.scene ? "word-in" : "invisible"}`}>
                 {sc.word}
               </span>
             ))}
@@ -207,68 +222,36 @@ export function HeroScene({ children }: { children?: ReactNode }) {
       </div>
 
       {/* Right on large screens, below on phones: the scene */}
-      <div
-        className="min-w-0 mt-4 lg:mt-0"
-        onMouseEnter={() => (paused.current = true)}
-        onMouseLeave={() => (paused.current = false)}
-        onFocus={() => (paused.current = true)}
-        onBlur={() => (paused.current = false)}
-        onTouchStart={() => (paused.current = true)}
-      >
-        {/* A line for the parent: a band that doubles as the divider, phones and tablets only */}
-        <div className="poke-band -mx-4 mb-7 sm:-mx-6 lg:hidden">
-          <span aria-hidden="true" className="poke-spark" />
-          <p className="poke-band-text text-[clamp(1.2rem,4.8vw,1.5rem)]">Try this one with your child tonight</p>
-          <span aria-hidden="true" className="poke-spark" />
-        </div>
-
+      <div className="min-w-0 mt-4 lg:mt-0">
         <PeekStage
           cards={p.cards}
-          stageKey={`${i}-${q}`}
+          stageKey={`${active.scene}-${active.prompt}`}
           vs={p.cards.length === 2}
           footerBg={s.soft}
           accent={s.bg}
-          maxWidth={440}
-          minBody={196}
-          minBodyPhone={150}
+          maxWidth={430}
+          minBody={218}
+          minBodyPhone={202}
+          fixedBodyHeight
           footer={
-            <>
-              {s.prompts.length > 1 ? (
-                <button type="button" onClick={next} className={linkCls}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                    <path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" />
-                  </svg>
-                  {s.another}
-                </button>
-              ) : null}
+            <div className="flex w-full items-center justify-center">
               <Link href={s.more.href} className={linkCls}>
                 {s.more.label}
                 <span aria-hidden="true">→</span>
               </Link>
-            </>
+            </div>
           }
         >
-          <div key={`${i}-${q}`} className="step-in">
+          <div key={`${active.scene}-${active.prompt}`} className="step-in">
+            {p.eyebrow ? (
+              <p className="mb-1 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-ink-muted">
+                {p.eyebrow}
+              </p>
+            ) : null}
             <p className="text-[1.2rem] leading-tight font-semibold text-ink wd-condensed sm:text-[1.3rem]">{p.title}</p>
             <p className="mx-auto mt-1 max-w-none text-[0.98rem] sm:mt-1.5 sm:max-w-[34ch] sm:text-[1rem] leading-relaxed text-ink-soft [&_b]:font-bold [&_b]:text-ink">
               {p.body}
             </p>
-            {p.answer ? (
-              reveal ? (
-                <p className="step-in mx-auto mt-2.5 max-w-none rounded-2xl sm:mt-3 sm:max-w-[34ch] bg-sticker-soft px-4 py-2.5 text-[0.98rem] font-semibold text-ink">{p.answer}</p>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    paused.current = true;
-                    setReveal(true);
-                  }}
-                  className="btn btn-primary mt-2.5 sm:mt-3"
-                >
-                  Show the answer
-                </button>
-              )
-            ) : null}
           </div>
         </PeekStage>
 

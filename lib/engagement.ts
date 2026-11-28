@@ -12,6 +12,7 @@
 export type PromptTrigger =
   | "guide_read"
   | "quiz_complete"
+  | "browse"
   | "exit_intent"
   | "manual";
 

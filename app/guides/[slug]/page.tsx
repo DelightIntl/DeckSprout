@@ -8,7 +8,7 @@ import { Videos } from "@/components/site/Video";
 import { CardTour } from "@/components/site/CardTour";
 import { BoxPicker } from "@/components/site/BoxPicker";
 import { ReadTracker } from "@/components/site/ReadTracker";
-import { JoinBlock } from "@/components/site/JoinBlock";
+import { AppDownload } from "@/components/site/AppDownload";
 import { RealCard } from "@/components/site/RealCard";
 import { allGuides, getGuide, guidesIn, neighbours, CLUSTERS } from "@/lib/guides";
 import { STEP_LOOK } from "@/lib/steps";
@@ -59,7 +59,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
       {/* Header: the step's soft field */}
       <header style={{ background: look.soft }}>
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-8 pb-10 sm:px-6 md:grid-cols-[1fr_auto] md:items-end md:pt-12 md:pb-14 lg:px-8">
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 pt-8 pb-8 sm:px-6 md:grid-cols-[1fr_auto] md:items-end md:pt-10 md:pb-10 lg:px-8">
           <div className="min-w-0">
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[0.9rem] font-semibold text-ink-soft">
               <Link href="/guides" className="hover:text-ink">The path</Link>
@@ -89,11 +89,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               ))}
             </ul>
           </div>
-          <RealCard id={look.card} className="hidden w-[150px] rotate-[5deg] md:block" priority />
+          <RealCard id={look.card} className="mx-auto mt-2 w-[104px] rotate-[5deg] sm:w-[120px] md:mt-0 md:w-[150px]" priority />
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:px-8">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:px-8">
         <div className="min-w-0">
           <div className="prose-sprout">
             <MDXRemote source={guide.body} components={{ CardRow, Callout, Step, Official, Game, Note, Videos, CardTour, BoxPicker }} />
@@ -101,7 +101,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
           {/* Next along the path */}
           {onPath && (prev || next) ? (
-            <nav aria-label="Along the path" className="mt-14 grid gap-3 sm:grid-cols-2">
+            <nav aria-label="Along the path" className="mt-10 grid gap-3 sm:grid-cols-2">
               {prev ? (
                 <Link href={`/guides/${prev.slug}`} className="panel group p-5 transition-shadow hover:shadow-[var(--shadow-card)]">
                   <span className="text-sm font-semibold text-ink-muted">← Previous</span>
@@ -123,11 +123,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </nav>
           ) : null}
 
-          <div className="mt-12">
-            <JoinBlock source={`guide:${guide.slug}`} title="Want the next guide?" />
+          <div className="mt-10">
+            <AppDownload compact title="Keep this guide in your pocket" />
           </div>
 
-          <p className="mt-10 max-w-[68ch] text-[0.8rem] leading-relaxed text-ink-muted">{site.disclaimer}</p>
+          <p className="mt-8 max-w-[68ch] text-[0.8rem] leading-relaxed text-ink-muted">{site.disclaimer}</p>
         </div>
 
         {/* Side rail: this step's guides (desktop) */}

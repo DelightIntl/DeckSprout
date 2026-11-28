@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function GuidesIndex() {
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-10 pb-6 sm:px-6 md:pt-16 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 pt-8 pb-6 sm:px-6 md:pt-12 lg:px-8">
       <h1 className="max-w-[16ch] text-[clamp(2.4rem,6.4vw,4.2rem)] leading-[0.98] font-semibold">
         The path, one step at a time
       </h1>
@@ -53,13 +53,13 @@ export default function GuidesIndex() {
         </ol>
       </nav>
 
-      <div className="mt-10 flex flex-col gap-8 md:gap-10">
+      <div className="mt-8 flex flex-col gap-6 md:gap-8">
         {PATH.map((id) => (
           <StepSection key={id} id={id} />
         ))}
       </div>
 
-      <section id="shelf" className="mt-20 scroll-mt-24">
+      <section id="shelf" className="mt-14 scroll-mt-24">
         <h2 className="text-[clamp(1.9rem,4vw,2.6rem)] leading-[1] font-semibold">
           For any step: safety and money
         </h2>

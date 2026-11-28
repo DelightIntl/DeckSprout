@@ -7,14 +7,14 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
       <h1 className="font-display text-[clamp(2rem,4.5vw,3rem)] leading-tight font-semibold">
         Terms
       </h1>
-      <div className="prose-sprout mt-10">
+      <div className="prose-sprout mt-8">
         <h2>What you&rsquo;re reading</h2>
         <p>
-          Free guides, written to be useful. They are general information, not a valuation, not
+          Guides are written to be useful. They are general information, not a valuation, not
           an authentication service, and not financial advice. Card prices move daily and
           anything quoted here may be out of date by the time you read it.
         </p>

@@ -7,11 +7,11 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
       <h1 className="font-display text-[clamp(2rem,4.5vw,3rem)] leading-tight font-semibold">
         Privacy
       </h1>
-      <div className="prose-sprout mt-10">
+      <div className="prose-sprout mt-8">
         <p>
           This is a website with no accounts and no login. It collects two things, and this page
           is the whole list.
@@ -21,13 +21,13 @@ export default function PrivacyPage() {
         <p>
           We store your email address and the answers you tap on the way: whether you&rsquo;re a
           parent, grandparent or teacher, an age range, where your family is with the game, what
-          you&rsquo;d like help with, and the page you were on. We use them to send you a short
-          guide each week that fits, and to decide which guides to write next. We do not sell
+          you&rsquo;d like help with, and the page you were on. We use them to send one guide
+          matched to your interests and to decide which guides to write next. We do not sell
           them, share them, or use them for anything else. Ask us and we will delete them.
         </p>
         <p>
-          If you tick the boxes about a family app or a 15-minute chat, we note that too, and
-          only contact you about those if you ticked them.
+          If you tick the family-app box, we note your interest and phone platform so we can
+          contact you when the app is available.
         </p>
         <h2>On your device</h2>
         <p>

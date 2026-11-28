@@ -20,8 +20,9 @@ import { CARDS, cardImage, type CardId } from "@/lib/cards";
  * The family-list popup. It carries the same step-by-step JoinFlow as the
  * inline section, and follows the rules in docs/11-validation.md:
  *
- *  - Earned, never on arrival: a guide read to the end, the binder check
- *    finished, desktop exit intent after 25s, or a button the parent pressed.
+ *  - Never on arrival: a guide read to the end, the binder check finished,
+ *    three content blocks browsed after six seconds, desktop exit intent
+ *    after 25s, or a button the parent pressed.
  *  - Centred dialog (owner's call, 2026-11-27): it only ever opens after the
  *    parent got value, so it is not a page-load interstitial. Escape, the
  *    close button, "Not now" and a tap outside all close it.
@@ -32,12 +33,13 @@ export function InterestPrompt() {
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
   const [trigger, setTrigger] = useState<PromptTrigger>("manual");
+  const [requestMobileApp, setRequestMobileApp] = useState(false);
   const openedAt = useRef(Date.now());
 
   const quietPage = pathname.startsWith("/legal");
 
   const show = useCallback(
-    (t: PromptTrigger, force = false) => {
+    (t: PromptTrigger, force = false, appRequest = false) => {
       if (!force) {
         if (quietPage || hasJoined() || recentlyDismissed() || shownThisSession()) return;
         const inline = document.querySelector("[data-waitlist-form]");
@@ -48,6 +50,7 @@ export function InterestPrompt() {
       }
       markShownThisSession();
       setTrigger(t);
+      setRequestMobileApp(appRequest);
       setDone(false);
       setOpen(true);
       track({ name: "prompt_shown", props: { trigger: t, path: pathname } });
@@ -55,7 +58,52 @@ export function InterestPrompt() {
     [pathname, quietPage],
   );
 
-  useEffect(() => onEngaged((d) => show(d.trigger, Boolean(d.force))), [show]);
+  useEffect(
+    () => onEngaged((d) => show(d.trigger, Boolean(d.force), d.context === "mobile_app")),
+    [show],
+  );
+
+  useEffect(() => {
+    if (quietPage) return;
+
+    let hasWaited = false;
+    let hasBrowsed = false;
+    const maybeShow = () => {
+      if (hasWaited && hasBrowsed) show("browse");
+    };
+    const timer = window.setTimeout(() => {
+      hasWaited = true;
+      maybeShow();
+    }, 6000);
+    const blocks = document.querySelectorAll("main section, main article, main header, main article h2");
+
+    if (blocks.length < 3) {
+      return () => window.clearTimeout(timer);
+    }
+
+    const visited = new Set<Element>();
+    const topInset = Math.floor(window.innerHeight * 0.2);
+    const bottomInset = Math.floor(window.innerHeight * 0.7);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visited.add(entry.target);
+        });
+        if (visited.size >= 3) {
+          hasBrowsed = true;
+          observer.disconnect();
+          maybeShow();
+        }
+      },
+      { rootMargin: `-${topInset}px 0px -${bottomInset}px 0px` },
+    );
+    blocks.forEach((block) => observer.observe(block));
+
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [pathname, quietPage, show]);
 
   useEffect(() => {
     openedAt.current = Date.now();
@@ -130,7 +178,13 @@ export function InterestPrompt() {
           </button>
         </div>
         <div className="p-5 pb-6 sm:p-8">
-          <JoinFlow source={`popup:${pathname}`} trigger={trigger} onDone={() => setDone(true)} autoFocus />
+          <JoinFlow
+            source={`popup:${pathname}`}
+            trigger={trigger}
+            initialAppInterest={requestMobileApp}
+            onDone={() => setDone(true)}
+            autoFocus
+          />
           {!done && (
             <button
               type="button"
@@ -157,9 +211,27 @@ function MiniCard({ id }: { id: CardId }) {
 }
 
 /** A button that opens the popup on request. */
-export function OpenPromptButton({ children, className }: { children: React.ReactNode; className?: string }) {
+export function OpenPromptButton({
+  children,
+  className,
+  requestMobileApp = false,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  requestMobileApp?: boolean;
+}) {
   return (
-    <button type="button" className={className} onClick={() => announceEngaged({ trigger: "manual", force: true })}>
+    <button
+      type="button"
+      className={className}
+      onClick={() =>
+        announceEngaged({
+          trigger: "manual",
+          force: true,
+          ...(requestMobileApp ? { context: "mobile_app" } : {}),
+        })
+      }
+    >
       {children}
     </button>
   );

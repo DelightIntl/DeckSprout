@@ -24,7 +24,7 @@ const ROLES = [
   { v: "player", l: "No, I play myself" },
 ] as const;
 
-const AGES = ["Under 6", "6–7", "8–9", "10–12", "13+"] as const;
+const AGES = ["Under 6", "6–8", "9–11", "12–16"] as const;
 
 const STAGES = [
   { v: "collecting", l: "Just collecting", sub: "A pile of cards, nobody plays yet" },
@@ -80,12 +80,15 @@ export function JoinFlow({
   trigger = "inline",
   onDone,
   autoFocus = false,
+  initialAppInterest = false,
 }: {
   source: string;
   trigger?: string;
   onDone?: () => void;
   /** Move focus to each new question (used inside the popup). */
   autoFocus?: boolean;
+  /** Preselect app interest when the family opened the form from its app CTA. */
+  initialAppInterest?: boolean;
 }) {
   const [step, setStep] = useState<Step>("role");
   const [role, setRole] = useState("");
@@ -93,9 +96,8 @@ export function JoinFlow({
   const [stage, setStage] = useState("");
   const [help, setHelp] = useState<string[]>([]);
   const [email, setEmail] = useState("");
-  const [appInterest, setAppInterest] = useState(false);
+  const [appInterest, setAppInterest] = useState(initialAppInterest);
   const [platform, setPlatform] = useState("ios");
-  const [callOk, setCallOk] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [started, setStarted] = useState(false);
@@ -135,7 +137,7 @@ export function JoinFlow({
           help: help.join(","),
           appInterest,
           platform: appInterest ? platform : "",
-          callOk,
+          callOk: false,
           source,
           trigger,
         }),
@@ -153,7 +155,6 @@ export function JoinFlow({
       if (appInterest && (platform === "ios" || platform === "android")) {
         track({ name: "platform_intent", props: { platform, source } });
       }
-      if (callOk) track({ name: "call_optin", props: { source, stage } });
       markJoined("newsletter");
       setStep("done");
       onDone?.();
@@ -318,11 +319,11 @@ export function JoinFlow({
 
       {step === "email" && (
         <form key="email" onSubmit={submit} className="step-in mx-auto max-w-[480px]">
-          {heading(isPlayer ? "Get the new guides by email" : `Last thing: where should we send ${who}'s guides?`)}
+          {heading(isPlayer ? "Get your guide by email" : `Last thing: where should we send ${who}'s guide?`)}
           <p className="mt-2 text-center text-ink-soft">
             {isPlayer
-              ? "A new guide every week or two. Unsubscribe in one click."
-              : `One short guide a week, picked for where ${kid} are now — first games, family games, what to buy. Unsubscribe in one click.`}
+              ? "We'll send the guide that fits what you're looking for."
+              : `We'll send one guide picked for where ${kid} are now.`}
           </p>
 
           <label className="mt-5 flex flex-col gap-1.5">
@@ -339,10 +340,10 @@ export function JoinFlow({
             />
           </label>
 
-          {!isPlayer && (
+          {(!isPlayer || initialAppInterest) && (
             <div className="mt-4 flex flex-col gap-3 rounded-2xl bg-ground-deep p-4">
               <Check checked={appInterest} onChange={setAppInterest}>
-                Tell me if a family app for this comes along
+                I&rsquo;d like a mobile app to play with my kid
               </Check>
               {appInterest && (
                 <div className="flex gap-2 pl-7" role="group" aria-label="Your phone">
@@ -362,14 +363,11 @@ export function JoinFlow({
                   ))}
                 </div>
               )}
-              <Check checked={callOk} onChange={setCallOk}>
-                I&rsquo;d happily share how it goes in a 15-minute chat
-              </Check>
             </div>
           )}
 
           <button type="submit" disabled={sending} className="btn btn-primary btn-lg mt-5 w-full">
-            {sending ? "Saving…" : "Send me the guides"}
+            {sending ? "Saving…" : appInterest ? "Request mobile app" : "Send me my guide"}
           </button>
           {error && (
             <p role="alert" className="mt-3 text-sm font-semibold text-danger">
@@ -397,7 +395,9 @@ export function JoinFlow({
             tabIndex={-1}
             className="mt-4 text-[1.85rem] leading-[1.05] font-semibold text-ink outline-none wd-condensed"
           >
-            You&rsquo;re in. First guide is on its way.
+            {appInterest
+              ? "Your app request is in. Your first guide is on its way."
+              : "You&rsquo;re in. First guide is on its way."}
           </h3>
           {NEXT[stage] && (
             <Link
@@ -429,12 +429,12 @@ function Check({
   children: React.ReactNode;
 }) {
   return (
-    <label className="flex cursor-pointer items-start gap-3 text-[0.95rem] leading-snug text-ink">
+    <label className="flex cursor-pointer items-start gap-3 text-[1.05rem] leading-snug font-bold text-ink">
       <input
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[var(--color-sticker-deep)]"
+        className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--color-sticker-deep)]"
       />
       <span>{children}</span>
     </label>

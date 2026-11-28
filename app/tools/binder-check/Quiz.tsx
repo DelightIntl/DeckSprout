@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { track } from "@/lib/analytics";
 import { announceEngaged } from "@/lib/engagement";
-import { JoinBlock } from "@/components/site/JoinBlock";
+import { AppDownload } from "@/components/site/AppDownload";
 
 interface Option {
   label: string;
@@ -184,7 +184,7 @@ export function Quiz() {
           </div>
 
           <div className="mt-8">
-            <JoinBlock source={`quiz:${risk}`} />
+            <AppDownload compact title="Sort their binders together in the app" shot="/app/iphone-binder.webp" alt="A binder page in the DeckSprout app" />
           </div>
         </section>
       )}

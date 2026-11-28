@@ -5,7 +5,7 @@ import { track as vercelTrack } from "@vercel/analytics";
 /**
  * Intent telemetry, through Vercel Web Analytics custom events (Pro plan).
  *
- * The site is a free guide. These events tell us which guides hold a parent,
+ * The site is a guide library. These events tell us which guides hold a parent,
  * which steps of the path they reach, and what families want help with, so
  * the next guides — and anything built later — follow evidence, not guesses.
  */
@@ -36,7 +36,7 @@ export type IntentEvent =
   /** The popup: shown (and why), and closed early. */
   | { name: "prompt_shown"; props: { trigger: string; path: string } }
   | { name: "prompt_dismiss"; props: { trigger: string } }
-  /** The free binder check. */
+  /** The binder check. */
   | { name: "quiz_start"; props: Record<string, never> }
   | { name: "quiz_complete"; props: { risk: string; flagged: number } };
 

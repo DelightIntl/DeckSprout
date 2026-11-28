@@ -29,7 +29,8 @@ export function CardFan({ cards, size = "md" }: { cards: CardId[]; size?: "md" |
               alt={`${CARDS[id].name}, ${CARDS[id].set} ${CARDS[id].number}`}
               width={245}
               height={342}
-              loading="lazy"
+              loading="eager"
+              fetchPriority={n === Math.round(mid) ? "high" : "auto"}
               className="absolute inset-0 h-full w-full object-cover"
             />
           </span>

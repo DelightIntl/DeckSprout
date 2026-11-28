@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function BinderCheckPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
       <h1 className="font-display max-w-[26ch] text-[clamp(2rem,4.5vw,3rem)] leading-tight font-semibold">
         Is their binder safe to take to school?
       </h1>

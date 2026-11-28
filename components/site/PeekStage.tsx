@@ -36,6 +36,7 @@ export function PeekStage({
   maxWidth = 560,
   minBody,
   minBodyPhone,
+  fixedBodyHeight = false,
 }: {
   cards: CardId[];
   children: ReactNode;
@@ -52,8 +53,13 @@ export function PeekStage({
   minBody?: number;
   /** Smaller fixed body height on phones, where space is tight. Defaults to minBody. */
   minBodyPhone?: number;
+  /** Use the supplied body dimensions exactly rather than as minimum heights. */
+  fixedBodyHeight?: boolean;
 }) {
   const layout = LAYOUT[Math.min(cards.length, 3)] ?? LAYOUT[1];
+  const bodyHeightClass = fixedBodyHeight
+    ? "h-[var(--mb-phone)] sm:h-[var(--mb)]"
+    : "min-h-[var(--mb-phone)] sm:min-h-[var(--mb)]";
   return (
     <div className="relative mx-auto w-full pt-[clamp(110px,28vw,150px)]" style={{ maxWidth }}>
       {/* Cards, behind the block */}
@@ -94,13 +100,13 @@ export function PeekStage({
         style={{ border: `2.5px solid ${accent ?? "var(--color-rule)"}` }}
       >
         <div
-          className="flex min-h-[var(--mb-phone)] flex-col items-center justify-center px-4 py-3 sm:min-h-[var(--mb)] sm:px-6 sm:py-4"
+          className={`flex ${bodyHeightClass} flex-col items-center justify-center px-4 py-3 sm:px-6 sm:py-4`}
           style={{ "--mb": minBody ? `${minBody}px` : "0px", "--mb-phone": `${minBodyPhone ?? minBody ?? 0}px` } as React.CSSProperties}
         >
           {children}
         </div>
         {footer ? (
-          <div className="flex min-h-[42px] items-center justify-center gap-x-4 px-3 py-0.5 sm:min-h-[46px] sm:py-1 sm:gap-x-6 transition-colors duration-500" style={{ background: footerBg }}>
+          <div className="flex min-h-[46px] flex-wrap items-center justify-center gap-x-3 gap-y-2 px-3 py-2 transition-colors duration-500" style={{ background: footerBg }}>
             {footer}
           </div>
         ) : null}

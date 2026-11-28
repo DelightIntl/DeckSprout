@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { CLUSTERS, PATH } from "@/lib/guides";
 import { HUBS } from "@/lib/hubs";
-import { OpenPromptButton } from "./InterestPrompt";
+import { GetAppButton } from "./AppCta";
 import { MobileMenu } from "./MobileMenu";
 
 export function Sprout({ size = 34 }: { size?: number }) {
@@ -20,17 +20,18 @@ export function Sprout({ size = 34 }: { size?: number }) {
 }
 
 const NAV = [
-  { href: "/guides", label: "The path", wide: false, dot: "var(--color-ink)" },
-  { href: "/pokemon-game-night", label: "Game night", wide: true, dot: "var(--color-step-2)" },
-  { href: "/pokemon-family-games", label: "Family games", wide: false, dot: "var(--color-step-4)" },
-  { href: "/pokemon-maths", label: "Maths", wide: false, dot: "var(--color-step-5)" },
-  { href: "/pokemon-story-time", label: "Stories", wide: false, dot: "var(--color-step-3)" },
-  { href: "/pokemon-league-night", label: "League", wide: true, dot: "var(--color-step-1)" },
+  { href: "/guides", label: "The path", wide: false },
+  { href: "/pokemon-game-night", label: "Game night", wide: true },
+  { href: "/pokemon-family-games", label: "Family games", wide: false },
+  { href: "/pokemon-maths", label: "Maths", wide: false },
+  { href: "/pokemon-story-time", label: "Stories", wide: false },
+  { href: "/pokemon-league-night", label: "League", wide: true },
+  { href: "/app", label: "The app", wide: false },
 ];
 
 const MOBILE_NAV = [
-  ...NAV.map(({ href, label, dot }) => ({ href, label: label === "League" ? "League night" : label === "Stories" ? "Story time" : label, dot })),
-  { href: "/tools/binder-check", label: "Binder check", dot: "var(--color-sage)" },
+  ...NAV.map(({ href, label }) => ({ href, label: label === "League" ? "League night" : label === "Stories" ? "Story time" : label })),
+  { href: "/tools/binder-check", label: "Binder check" },
 ];
 
 export function Header() {
@@ -48,16 +49,16 @@ export function Header() {
             <Link
               key={n.href}
               href={n.href}
-              className={`${n.wide ? "hidden lg:inline-flex" : ""} rounded-full px-3 py-2 text-[0.95rem] font-semibold text-ink-soft transition-colors hover:bg-sticker hover:text-ink`}
+              className={`${n.wide ? "hidden lg:inline-flex" : ""} whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] font-semibold text-ink-soft transition-colors hover:bg-sticker hover:text-ink`}
             >
               {n.label}
             </Link>
           ))}
         </nav>
 
-        <OpenPromptButton className="btn btn-primary ml-auto min-h-10 px-4 text-sm sm:min-h-10 md:ml-2">
-          Join free
-        </OpenPromptButton>
+        <GetAppButton className="btn btn-primary ml-auto min-h-10 px-4 text-sm sm:min-h-10 md:ml-2">
+          Get the free app
+        </GetAppButton>
         <MobileMenu items={MOBILE_NAV} />
       </div>
       </div>
@@ -67,8 +68,8 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="mt-24 bg-ink text-[#e9e4dc]">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="mt-16 bg-ink text-[#e9e4dc]">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
@@ -76,7 +77,7 @@ export function Footer() {
               <span className="text-xl font-semibold text-surface wd-condensed">{site.name}</span>
             </div>
             <p className="mt-4 max-w-[34ch] text-[1.05rem] leading-relaxed">
-              Pokémon cards, played together. Free guides for the grown-up at the table.
+              {site.positioning} A free family app for the card hobby, and plain-English guides for parents.
             </p>
           </div>
 
@@ -100,15 +101,16 @@ export function Footer() {
 
           <nav aria-label="More" className="flex flex-col gap-2.5 text-[0.95rem]">
             <span className="font-bold text-surface">More</span>
+            <Link href="/app" className="hover:text-surface">The free app</Link>
             <Link href="/guides#shelf" className="hover:text-surface">Safety and money</Link>
-            <Link href="/tools/binder-check" className="hover:text-surface">Free binder check</Link>
+            <Link href="/tools/binder-check" className="hover:text-surface">Binder check</Link>
             <Link href="/about" className="hover:text-surface">About</Link>
             <Link href="/legal/privacy" className="hover:text-surface">Privacy</Link>
             <Link href="/legal/terms" className="hover:text-surface">Terms</Link>
           </nav>
         </div>
 
-        <p className="mt-12 border-t border-white/15 pt-6 text-[0.8rem] leading-relaxed text-[#bdb6aa]">
+        <p className="mt-8 border-t border-white/15 pt-5 text-[0.8rem] leading-relaxed text-[#bdb6aa]">
           {site.disclaimer} Card prices are TCGplayer market prices on the date shown and move daily.
         </p>
       </div>

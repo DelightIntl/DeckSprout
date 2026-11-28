@@ -3,7 +3,9 @@
 <!-- impeccable:product-schema 1 -->
 
 Derived from the user's own briefs in this project's planning conversation (2026-11-27), not
-from an inferred interview. Full detail in `docs/02-product.md`.
+from an inferred interview. On 2026-11-28 the owner adopted the family blueprint
+(`docs/12-family-blueprint.md`), which wins wherever this file or `docs/02-product.md` disagree.
+The native app lives in `../DeckSproutApp`.
 
 ## Platform
 
@@ -26,14 +28,19 @@ Framework-free packages: `engine` (rules), `catalog` (card data), `tokens` (desi
 
 ## Users
 
-**Buyer and primary user: the parent** of a 6–12-year-old who has become the finance and
-logistics department of a hobby they do not understand and do not play. They want fewer
-arguments, less wasted money, no scams, and a way to be part of it. They do not want market
-data, portfolio value, or grading.
+**Buyer and primary user: the parent**, in two kinds. The *beginner parent* (the main
+acquisition audience) has become the finance and logistics department of a hobby they do not
+understand and do not play: they want confidence, plain explanations, buying guidance and a way
+to join in. The *experienced parent* already plays or collects and wants deck, collection and
+trade tools without being taught what a Pokémon card is. Neither wants portfolio value or
+grading.
 
-**Secondary user: the child, 7–11** (Guided mode works at 6; a plain Teen view handles 12+).
-Served through Kid Mode, which is a PIN-gated view inside the parent's session — never an
-account. Capability scales in three tiers that default from the child's Sprout Path stage.
+**Secondary user: the child, initially 7–11**, served in four stages: Together (under 6,
+adult-led), Explorer (6–8), Collector (9–11, the primary child experience) and Teen (12–16, with
+13–16 controlling optional sharing). Stage sets safety, reading level and density; hobby
+experience sets depth; interests (collecting, playing, artwork, friends and trading) set what
+comes first. Kid Mode is a PIN-gated view inside the parent's family account, never a child
+account.
 
 **Not for:** adult solo collectors, pack-opening investors, grading submitters, competitive
 grinders. Each is well served elsewhere, and serving them pulls the design toward the
@@ -48,6 +55,12 @@ trades on the parent's side of the app. Success is behavioural: **weekly active 
 pairs** — the child did something and the parent saw it, in the same week.
 
 ## Positioning
+
+**Growing better collectors, together.** For children: discover, collect, play, learn and choose.
+For parents: understand, guide, protect and decide. For families: enjoy the hobby with the cards
+you already own. Scanners, trackers and price tools already exist; the differentiator is the
+connection between the child's real hobby and the parent's decisions (wishlist × collection ×
+family rules × guidance).
 
 Every card app is built for the collector; this one is built for the person paying. The three
 bands are the public organising idea — **A Just Cards · B Kitchen Table · C Shop Day** — and the
@@ -102,8 +115,10 @@ is unreliable, and a scan taken with no signal must still be a real local row.
   `#f5cac3`, muted teal `#84a59d`, light coral `#f28482`. One palette, two energies: parent
   surfaces restrained, Kid Mode saturated.
 - Must carry "Fan-made tool. Not affiliated with The Pokémon Company or Nintendo."
-- Prices in the ladder: Starter $13.99/mo · $134/yr · $269 lifetime; Pod $19.99 · $189 · $399.
-  Held in one server-side config value because $13.99 is a price test, not a decision.
+- Pricing (2026-11-28): Free, and **DeckSprout Family at $5.99/month or $49.99/year** per
+  family, every child included, no lifetime plan at launch. Child safety, parent controls and
+  trading education are never paywalled. Shown on the website's /app page only, never in guides.
+  Test $3.99 / $5.99 / $7.99 with real purchases and 60-day retention.
 - Voice to the parent: plain, calm, specific, never alarmist. To the child: warm, short,
   celebratory, never condescending. No streaks, no guilt, no urgency, ever.
 
@@ -116,7 +131,8 @@ collector numbers, HP and prices used in mockups come from live TCGdex data and 
 
 1. The engine decides; the model and the UI explain. Every claim traces to data.
 2. A child is never a user, and Kid Mode is enforced on the server, not in React.
-3. Never show a child a price. A Vault card is "a keeper", not "$28".
+3. No prices below 9. From 9, only if the parent switches them on, always with source and date.
+   A Vault card is "a keeper", not "$28".
 4. Colour encodes data; it never decorates a container.
 5. One step at a time. A list of twelve things a parent should do is a list they ignore.
 6. Quiet is a valid state. Inventing a task to fill the space is how guidance dies.

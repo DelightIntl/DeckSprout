@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { RealCard } from "@/components/site/RealCard";
-import { HeroScene } from "@/components/site/HeroScene";
-import { JoinBlock } from "@/components/site/JoinBlock";
 import { CardTour } from "@/components/site/CardTour";
-import { OpenPromptButton } from "@/components/site/InterestPrompt";
+import { AppDownload } from "@/components/site/AppDownload";
+import { StoreButtons } from "@/components/site/AppCta";
+import { Phone, Tablet } from "@/components/site/Device";
 import { CLUSTERS, PATH, guidesIn, type ClusterId } from "@/lib/guides";
 import type { CardId } from "@/lib/cards";
 import { STEP_LOOK } from "@/lib/steps";
@@ -40,6 +40,45 @@ const MOMENTS: Array<{ title: string; body: string; href: string; card: CardId; 
   },
 ];
 
+const KIDS = [
+  { t: "Scan the cards they own", b: "A photo of a real card adds it. No catalogue to scroll, so their binder only holds what’s on their table." },
+  { t: "Sort binders page by page", b: "Named binders with nine pockets a page. Drag a card into place, swap two, or take one out, just like the real thing." },
+  { t: "Make it theirs", b: "Their favourite Pokémon as a picture, their own colour and a background pattern. The app grows with them from under 6 to 16." },
+];
+
+const PARENTS = [
+  { t: "What they love", b: "Favourite Pokémon, types and what they enjoy, learned from their binder and the odd one-tap question. Always explained, always yours to correct." },
+  { t: "Where do we start?", b: "Four questions, then one clear first box, an optional second and a free first week. No booster-pack lottery." },
+  { t: "Gift ideas and birthdays", b: "Ideas built on what they love, within your budget. Add a birthday and the hub nudges you a few weeks before." },
+  { t: "Plain-English guides", b: "Pokémon in five minutes, fair trades, mystery boxes and packs, and a healthy hobby: collect, play, remember." },
+];
+
+const ROOMS = [
+  { name: "Together", ages: "Under 6", bg: "var(--color-step-1)", soft: "var(--color-room-together)", fg: "var(--color-ink)", line: "Big pictures, read aloud, you lead." },
+  { name: "Explorer", ages: "6–8", bg: "var(--color-step-4)", soft: "var(--color-room-explorer)", fg: "var(--color-ink)", line: "Four big choices and one idea a day." },
+  { name: "Collector", ages: "9–11", bg: "var(--color-step-3)", soft: "var(--color-room-collector)", fg: "#fff", line: "Binders, decks and trade practice." },
+  { name: "Teen", ages: "12–16", bg: "var(--color-step-5)", soft: "var(--color-room-teen)", fg: "#fff", line: "Full card text and 60-card decks." },
+];
+
+function Ticks({ items, color }: { items: { t: string; b: string }[]; color: string }) {
+  return (
+    <ul className="mt-6 space-y-4">
+      {items.map((i) => (
+        <li key={i.t} className="flex gap-3.5">
+          <span aria-hidden="true" className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px]" style={{ background: color }}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4.5 4.5L19 7" /></svg>
+          </span>
+          <span>
+            <span className="block text-[1.18rem] leading-tight font-semibold wd-condensed">{i.t}</span>
+            <span className="mt-1 block leading-relaxed text-ink-soft">{i.b}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+
 const LADDER = [
   { name: "My First Battle", age: "Ages 6+", what: "Two 17-card mini decks and simpler rules", img: "/products/my-first-battle-pikachu-bulbasaur.webp", bg: "var(--color-step-1-soft)" },
   { name: "Battle Academy", age: "Start here", what: "Three ready decks and a game board for two", img: "/products/battle-academy.webp", bg: "var(--color-step-4-soft)" },
@@ -50,52 +89,121 @@ const LADDER = [
 export default function Home() {
   return (
     <>
-      {/* ── Hero ───────────────────────────────────────────── */}
-      <section className="relative overflow-hidden">
-        <HeroScene>
-          <p className="mx-auto mt-5 max-w-[42ch] text-[1.12rem] leading-relaxed text-ink-soft sm:text-[1.18rem] lg:mx-0">
-            Free guides for parents who don&rsquo;t play (yet). Understand the cards, play your first
-            game together, and turn that shoebox into afternoons you&rsquo;ll both remember.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 lg:justify-start">
-            <Link href="/guides" className="btn btn-primary btn-lg">
-              Start the path
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </Link>
-            <OpenPromptButton className="inline-flex min-h-11 items-center px-2 font-display text-[1rem] font-semibold text-ink underline decoration-sticker decoration-2 underline-offset-4 transition-colors hover:text-sticker-deep">
-              Get a guide a week
-            </OpenPromptButton>
+      {/* ── Hero: the app, with real screens ─────────────────── */}
+      <section className="pattern-stars relative overflow-hidden bg-gradient-to-b from-sticker-soft/70 to-ground">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-10 pb-14 sm:px-6 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:px-8 lg:pt-16 lg:pb-20">
+          <div className="min-w-0 text-center lg:text-left">
+            <p className="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-xs font-bold tracking-[0.08em] text-sticker-deep uppercase shadow-[var(--shadow-card)] sm:text-sm">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-step-4" /> Free Parent App
+            </p>
+            <h1 className="mt-5 text-[clamp(2.5rem,7vw,4.6rem)] leading-[0.98] font-semibold">
+              The family app for the Pokémon card hobby
+            </h1>
+            <p className="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-soft sm:text-lg lg:mx-0">
+              Your child scans the cards they own and sorts them into binders, page by page. You get a hub that learns what they love, with the right
+              first box, gift ideas and plain-English help. No Pokémon knowledge needed.
+            </p>
+            <StoreButtons className="mt-7 justify-center lg:justify-start" />
+            <p className="mt-4 text-sm text-ink-muted">
+              iPhone, iPad and Android. No ads, no chat.{" "}
+              <a href="#inside" className="font-bold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">See inside</a>
+            </p>
           </div>
-        </HeroScene>
+          <div className="relative mx-auto w-full max-w-[560px]">
+            <span aria-hidden="true" className="absolute inset-[8%] rounded-full bg-step-4/25 blur-3xl" />
+            <Tablet src="/app/ipad-hub.webp" alt="The Parent hub on iPad: switch player, a birthday reminder, help tiles and what each child loves" className="relative ml-auto w-[80%] rotate-[2deg]" priority />
+            <Phone src="/app/iphone-kidhome.webp" alt="A child’s home on iPhone: My binders, Scan cards and Play" className="float-slow absolute bottom-[-6%] left-0 w-[36%] -rotate-[5deg]" priority />
+          </div>
+        </div>
+      </section>
+
+      {/* ── For kids ───────────────────────────────────────── */}
+      <section id="inside" className="pattern-leaves scroll-mt-20 bg-room-explorer">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1fr_1.05fr] md:py-16 lg:px-8">
+          <div className="relative order-2 mx-auto flex w-full max-w-[520px] items-end justify-center gap-4 md:order-1">
+            <Tablet src="/app/ipad-binder.webp" alt="A binder page on iPad with cards in pockets and a to-sort tray below" className="w-[64%] -rotate-[2deg]" />
+            <Phone src="/app/iphone-binder.webp" alt="The same binder on iPhone" className="mb-[-4%] w-[33%] rotate-[3deg]" />
+          </div>
+          <div className="order-1 md:order-2">
+            <p className="text-xs font-bold tracking-[0.14em] text-[#2f6b2b] uppercase sm:text-sm">For kids</p>
+            <h2 className="mt-2 max-w-[16ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">Their real cards, in binders they arrange</h2>
+            <Ticks items={KIDS} color="#3f9a46" />
+          </div>
+        </div>
+      </section>
+
+      {/* ── For parents ────────────────────────────────────── */}
+      <section className="pattern-dots bg-room-collector">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.05fr_1fr] md:py-16 lg:px-8">
+          <div>
+            <p className="text-xs font-bold tracking-[0.14em] text-[#1f5bb3] uppercase sm:text-sm">For parents</p>
+            <h2 className="mt-2 max-w-[17ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">A Parent hub that gets to know each child</h2>
+            <Ticks items={PARENTS} color="#2a6fd1" />
+          </div>
+          <div className="relative mx-auto flex w-full max-w-[620px] items-start justify-center gap-4">
+            <Tablet src="/app/ipad-loves.webp" alt="What Leo loves: his favourite Pokémon ranked with reasons, his types and what he enjoys" className="w-[62%] rotate-[-2deg]" />
+            <Tablet src="/app/ipad-starter.webp" alt="A first step for Leo: Battle Academy, with a free first week" className="mt-[14%] w-[46%] rotate-[3deg]" />
+          </div>
+        </div>
+      </section>
+
+      {/* ── Everyone has a profile, and a room of their own ────── */}
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-16 lg:px-8">
+        <div className="grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr]">
+          <div className="relative mx-auto flex w-full max-w-[460px] items-end justify-center gap-4">
+            <Phone src="/app/iphone-who.webp" alt="Who’s playing? Profiles for Mia, Leo, Ava, Noah and Sam the parent" className="w-[42%] -rotate-[3deg]" />
+            <Tablet src="/app/ipad-look.webp" alt="Your look: a child picks their colour, background pattern and picture" className="w-[54%] rotate-[2deg]" />
+          </div>
+          <div>
+            <h2 className="max-w-[18ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">Everyone plays, each in a room of their own</h2>
+            <p className="mt-4 max-w-[50ch] text-[1.08rem] leading-relaxed text-ink-soft">
+              Every child gets a profile that fits their age, and parents can have one too. Only a parent switches players, from the Parent hub behind
+              your PIN.
+            </p>
+            <ul className="mt-6 grid grid-cols-2 gap-3">
+              {ROOMS.map((r) => (
+                <li key={r.name} className="overflow-hidden rounded-[20px] shadow-[var(--shadow-card)] ring-1 ring-ink/5" style={{ background: r.soft }}>
+                  <span className="flex items-baseline justify-between px-4 py-2.5" style={{ background: r.bg, color: r.fg }}>
+                    <span className="text-[1.15rem] font-semibold wd-condensed">{r.name}</span>
+                    <span className="text-xs font-bold">{r.ages}</span>
+                  </span>
+                  <span className="block px-4 py-3 text-[0.92rem] leading-snug text-ink-soft">{r.line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
       {/* ── Try it: read a card ─────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 md:pt-16 lg:px-8">
-        <h2 className="max-w-[20ch] text-[clamp(1.75rem,4.6vw,3.2rem)] leading-[1.02] font-semibold">
-          Read their first card with them
-        </h2>
-        <p className="mt-3 hidden max-w-[52ch] text-[1.08rem] leading-relaxed text-ink-soft sm:block">
-          Tap through a real card. Each step explains it to you, then gives you one line to say to
-          your child.
-        </p>
-        <CardTour id="read-a-card" />
+      <section className="bg-sage-soft">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-12 lg:px-8">
+          <h2 className="mx-auto max-w-none text-center font-sans text-[clamp(1.7rem,3.8vw,2.7rem)] leading-[1.08] font-bold tracking-tight text-sticker-deep">
+            Read their first card with them
+          </h2>
+          <p className="mx-auto mt-5 hidden max-w-[52ch] text-center text-[1.08rem] leading-relaxed text-ink-soft sm:block">
+            Tap through a real card. Each step explains it to you, then gives you one line to say to
+            your child.
+          </p>
+          <div className="pt-3 sm:pt-5">
+            <CardTour id="read-a-card" />
+          </div>
+        </div>
       </section>
 
       {/* ── The path ───────────────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-4 pt-14 pb-4 sm:px-6 md:pt-16 lg:px-8">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-4 sm:px-6 md:pt-12 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="max-w-[18ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">
             Your path, from a pile of cards to League night
           </h2>
           <p className="max-w-[38ch] text-[1.05rem] leading-relaxed text-ink-soft">
-            Six steps written for parents. Start wherever your family is: read a short guide on the
-            sofa, try it at the table tonight.
+            Six steps written for parents, free here and in the app. Read a short guide on the sofa,
+            try it at the table tonight.
           </p>
         </div>
 
-        <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {PATH.map((id: ClusterId) => {
             const c = CLUSTERS[id];
             const look = STEP_LOOK[id];
@@ -104,7 +212,7 @@ export default function Home() {
               <li key={id}>
                 <Link
                   href={`/guides#${id}`}
-                  className="group relative flex h-full min-h-[210px] flex-col overflow-hidden rounded-[24px] p-5 pr-[38%] shadow-[var(--shadow-card)] ring-1 ring-ink/5 transition-transform duration-300 ease-[var(--ease-case)] hover:-translate-y-1 sm:p-6 sm:pr-[38%]"
+                  className="float-card group relative flex h-full min-h-[210px] flex-col overflow-hidden rounded-[24px] p-5 pr-[38%] shadow-[var(--shadow-card)] ring-1 ring-ink/5 sm:p-6 sm:pr-[38%]"
                   style={{ background: look.soft }}
                 >
                   <span className="flex items-center gap-2.5">
@@ -140,7 +248,7 @@ export default function Home() {
 
       {/* ── Moments ────────────────────────────────────────── */}
       <section className="bg-ink text-surface">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-16 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-12 lg:px-8">
           <h2 className="max-w-[20ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">
             What your child will remember isn&rsquo;t the cards
           </h2>
@@ -149,12 +257,12 @@ export default function Home() {
             table, this week.
           </p>
 
-          <ul className="mt-12 grid gap-5 md:grid-cols-2">
+          <ul className="mt-8 grid gap-4 md:grid-cols-2">
             {MOMENTS.map((m, i) => (
               <li key={m.title}>
                 <Link
                   href={m.href}
-                  className="group flex h-full items-center gap-5 rounded-[24px] bg-[#363930] p-5 transition-colors hover:bg-[#3e4237] sm:p-6"
+                  className="float-card group flex h-full items-center gap-5 rounded-[24px] bg-[#363930] p-5 sm:p-6"
                 >
                   <span className="relative w-[28%] max-w-[120px] shrink-0">
                     <span
@@ -181,8 +289,8 @@ export default function Home() {
       </section>
 
       {/* ── The official ladder ────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-16 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:items-center">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-12 lg:px-8">
+        <div className="grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-center">
           <div>
             <h2 className="max-w-[16ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">
               Buying for your child? Skip the packs.
@@ -198,7 +306,7 @@ export default function Home() {
 
           <ol className="grid grid-cols-2 gap-3 sm:gap-4">
             {LADDER.map((l, i) => (
-              <li key={l.name} className="flex flex-col overflow-hidden rounded-[22px] bg-surface shadow-[var(--shadow-card)] ring-1 ring-ink/5">
+              <li key={l.name} className="float-card flex flex-col overflow-hidden rounded-[22px] bg-surface shadow-[var(--shadow-card)] ring-1 ring-ink/5">
                 <span className="relative flex h-32 items-center justify-center sm:h-40" style={{ background: l.bg }}>
                   <span className="sticker absolute top-2.5 left-2.5 h-8 w-8 rounded-full text-sm">{i + 1}</span>
                   {/* eslint-disable-next-line @next/next/no-img-element -- official packshot */}
@@ -215,16 +323,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Join ───────────────────────────────────────────── */}
-      <section id="join" className="scroll-mt-20 px-4 pt-4 sm:px-6 lg:px-8">
-        <JoinBlock source="home" title="One idea a week for you and your child" />
-      </section>
+      {/* ── Get the app ─────────────────────────────────────── */}
+      <div id="get-app" className="scroll-mt-20 pt-4">
+        <AppDownload />
+      </div>
 
       {/* ── Binder check ───────────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:px-8">
         <Link
           href="/tools/binder-check"
-          className="panel group flex flex-wrap items-center justify-between gap-5 p-6 transition-colors hover:border-rule-strong sm:p-8"
+          className="panel float-card group flex flex-wrap items-center justify-between gap-5 p-6 sm:p-8"
         >
           <span>
             <span className="block text-[1.6rem] leading-tight font-semibold wd-condensed">
@@ -232,7 +340,7 @@ export default function Home() {
             </span>
             <span className="mt-1 block text-ink-soft">Four questions for parents. One minute, no sign-up.</span>
           </span>
-          <span className="btn btn-ghost">Run the free check</span>
+          <span className="btn btn-ghost">Run the check</span>
         </Link>
       </section>
     </>

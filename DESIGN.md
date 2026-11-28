@@ -304,3 +304,12 @@ Motion drop motion and particles while every state still reads as a static frame
 - No gradient text, no glass-as-decoration, no emoji standing in for icons.
 - No Pokémon art, logos or trade dress in marketing, ads or App Store screenshots.
 - No `--key-edge` outside Kid Mode tiers Guided and Explorer.
+
+## The app on the site (2026-11-28)
+
+The site now leads with the free DeckSprout app, and borrows the app's own design language:
+
+- **One call to action: get the free app.** The header button, every page's closing panel (`AppDownload`) and the heroes use `StoreButtons` / `GetAppButton` (components/site/AppCta.tsx). There is no free-guide popup any more. Until store links are set (`NEXT_PUBLIC_APP_STORE_URL`, `NEXT_PUBLIC_PLAY_STORE_URL`), the buttons say "Coming soon" and lead to `/app#download`, where the launch list (JoinFlow) waits.
+- **Real screenshots only.** iPhone and iPad shots from the app live in `public/app/` (webp, status bar cropped on iPad) and sit in plain frames (`Phone`, `Tablet` in Device.tsx). No drawn mock-ups, no store or device brand marks.
+- **Rooms and patterns from the app.** Sections take the app's room washes (`bg-room-explorer`, `bg-room-collector`, …) with the matching quiet pattern (`pattern-leaves`, `pattern-dots`, `pattern-stars`, `pattern-stars-night`), drawn in the room's deep tone at about 8% opacity. Kids' content uses Explorer green, parent content Collector blue, the closing panel the app's warm night (`bg-night-guided`).
+- **Copy matches the app.** Children add cards only by scanning and sort them into binders; parents get the Parent hub (what they love, where to start, gift ideas, birthdays, prices, guides). Never describe browsing a catalogue or hearting cards in the kids' space.
