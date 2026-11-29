@@ -218,10 +218,8 @@ export default function AppPage() {
             Scanners and price trackers already exist. DeckSprout links what your child loves to the decisions you make, and explains every
             suggestion in plain words.
           </p>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mx-auto mt-8 w-full max-w-[560px]">
             <Tablet src="/app/ipad-loves.webp" alt="What Leo loves, with ranked favourites and reasons" />
-            <Tablet src="/app/ipad-gift.webp" alt="The gift finder: occasion, budget and ideas from the child’s wishes" className="md:mt-10" />
-            <Tablet src="/app/ipad-starter.webp" alt="A first step for Leo: Battle Academy and a first week of things to do" />
           </div>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {CONNECTED.map((c) => (

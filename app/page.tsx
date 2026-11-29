@@ -3,7 +3,7 @@ import { RealCard } from "@/components/site/RealCard";
 import { CardTour } from "@/components/site/CardTour";
 import { AppDownload } from "@/components/site/AppDownload";
 import { StoreButtons } from "@/components/site/AppCta";
-import { DevicePair, Tablet } from "@/components/site/Device";
+import { DevicePair, Phone, Tablet } from "@/components/site/Device";
 import { CLUSTERS, PATH, guidesIn, type ClusterId } from "@/lib/guides";
 import type { CardId } from "@/lib/cards";
 import { STEP_LOOK } from "@/lib/steps";
@@ -123,11 +123,9 @@ export default function Home() {
       {/* ── For kids ───────────────────────────────────────── */}
       <section id="inside" className="pattern-leaves scroll-mt-20 bg-room-explorer">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1fr_1.05fr] md:py-16 lg:px-8">
-          <DevicePair
-            className="order-2 mx-auto w-full max-w-[540px] md:order-1"
-            tablet={{ src: "/app/ipad-binder.webp", alt: "A binder page on iPad with cards in pockets and a to-sort tray below" }}
-            phone={{ src: "/app/iphone-binder.webp", alt: "The same binder on iPhone" }}
-          />
+          <div className="order-2 mx-auto w-full max-w-[330px] md:order-1">
+            <Phone src="/app/iphone-binder.webp" alt="A full binder page on iPhone: nine cards in their pockets and a to-sort tray below" />
+          </div>
           <div className="order-1 md:order-2">
             <p className="text-xs font-bold tracking-[0.14em] text-[#2f6b2b] uppercase sm:text-sm">For kids</p>
             <h2 className="mt-2 max-w-[16ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">Their real cards, in binders they arrange</h2>
@@ -144,9 +142,8 @@ export default function Home() {
             <h2 className="mt-2 max-w-[17ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">A Parent hub that gets to know each child</h2>
             <Ticks items={PARENTS} color="#2a6fd1" />
           </div>
-          <div className="relative mx-auto flex w-full max-w-[620px] items-start justify-center gap-4">
-            <Tablet src="/app/ipad-loves.webp" alt="What Leo loves: his favourite Pokémon ranked with reasons, his types and what he enjoys" className="w-[62%] rotate-[-2deg]" />
-            <Tablet src="/app/ipad-starter.webp" alt="A first step for Leo: Battle Academy, with a first week of things to do" className="mt-[14%] w-[46%] rotate-[3deg]" />
+          <div className="mx-auto w-full max-w-[520px]">
+            <Tablet src="/app/ipad-loves.webp" alt="What Leo loves: his favourite Pokémon ranked with reasons, his types and what he enjoys" />
           </div>
         </div>
       </section>
@@ -154,12 +151,9 @@ export default function Home() {
       {/* ── Everyone has a profile, and a room of their own ────── */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-16 lg:px-8">
         <div className="grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr]">
-          <DevicePair
-            phoneFirst
-            className="mx-auto w-full max-w-[500px]"
-            tablet={{ src: "/app/ipad-look.webp", alt: "Your look: a child picks their colour, background pattern and picture" }}
-            phone={{ src: "/app/iphone-who.webp", alt: "Who’s playing? Profiles for Mia, Leo, Ava, Noah and Sam the parent" }}
-          />
+          <div className="mx-auto w-full max-w-[480px]">
+            <Tablet src="/app/ipad-look.webp" alt="Your look: a child picks their colour, background pattern and picture" />
+          </div>
           <div>
             <h2 className="max-w-[18ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">Everyone plays, each in a room of their own</h2>
             <p className="mt-4 max-w-[50ch] text-[1.08rem] leading-relaxed text-ink-soft">

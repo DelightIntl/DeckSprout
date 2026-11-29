@@ -26,10 +26,10 @@ type Shot = { src: string; alt: string };
  * iPad and iPhone as twins: upright, side by side, standing on one shared base, so the two
  * screens read as the same app on two devices rather than one stacked under the other.
  */
-export function DevicePair({ tablet, phone, className = "", priority = false, phoneFirst = false }: { tablet: Shot; phone: Shot; className?: string; priority?: boolean; phoneFirst?: boolean }) {
+export function DevicePair({ tablet, phone, className = "", priority = false }: { tablet: Shot; phone: Shot; className?: string; priority?: boolean }) {
   return (
     <div className={`device-pair ${className}`}>
-      <div className={`relative z-[1] flex items-end justify-center gap-[4%] px-[3%] ${phoneFirst ? "flex-row-reverse" : ""}`}>
+      <div className={`relative z-[1] flex items-end justify-center gap-[4%] px-[3%]`}>
         <Tablet src={tablet.src} alt={tablet.alt} className="w-[64%]" priority={priority} />
         <Phone src={phone.src} alt={phone.alt} className="w-[27%]" priority={priority} />
       </div>

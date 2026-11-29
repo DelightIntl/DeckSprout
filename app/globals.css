@@ -213,9 +213,8 @@
     font-family: var(--font-display);
     font-weight: 600;
     -webkit-tap-highlight-color: transparent;
-    transition: background-color 180ms var(--ease-case), color 180ms var(--ease-case),
-      border-color 180ms var(--ease-case), box-shadow 180ms var(--ease-case),
-      transform 180ms var(--ease-case);
+    /* Colour changes land instantly so a tap feels immediate; only movement eases. */
+    transition: box-shadow 160ms var(--ease-case), transform 160ms var(--ease-case);
   }
   .btn:active,
   .chip:active,
@@ -239,6 +238,7 @@
     color: var(--color-ink);
     box-shadow: var(--shadow-sticker);
   }
+  .btn-primary:active { background: #ff9442; }
   .btn-primary:hover { background: #ff9442; box-shadow: 0 2px 2px rgb(94 41 0 / 0.2), 0 8px 18px -4px rgb(188 81 0 / 0.45); transform: translateY(-1px); }
   .btn-primary:disabled { opacity: 0.6; transform: none; }
   .btn-ghost {
@@ -261,9 +261,13 @@
     font-size: 0.98rem;
     color: var(--color-ink);
   }
-  .chip:hover { background: var(--color-sticker); border-color: var(--color-sticker); }
+  @media (hover: hover) {
+    .chip:hover { background: var(--color-sticker); border-color: var(--color-sticker); }
+  }
   .chip[aria-pressed="true"],
-  .chip[aria-selected="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-surface); }
+  .chip[aria-selected="true"],
+  .chip[aria-pressed="true"]:hover,
+  .chip[aria-selected="true"]:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-surface); }
 
   /* A big tappable answer: icon + label, for one-tap questions */
   .choice {
@@ -281,7 +285,11 @@
     text-align: left;
     box-shadow: 0 1px 2px rgb(43 45 37 / 0.05);
   }
-  .choice:hover { background: var(--color-sticker); border-color: var(--color-sticker); box-shadow: var(--shadow-sticker); transform: translateY(-2px); }
+  @media (hover: hover) {
+    .choice:hover { background: var(--color-sticker); border-color: var(--color-sticker); box-shadow: var(--shadow-sticker); transform: translateY(-2px); }
+    .choice:hover .choice-icon { background: rgb(255 255 255 / 0.55); }
+  }
+  .choice:active { background: var(--color-sticker); border-color: var(--color-sticker); }
   .choice-icon {
     display: flex;
     align-items: center;
@@ -291,9 +299,7 @@
     flex-shrink: 0;
     border-radius: 12px;
     background: var(--color-ground-deep);
-    transition: background-color 180ms;
   }
-  .choice:hover .choice-icon { background: rgb(255 255 255 / 0.55); }
 
   @media (min-width: 640px) {
     .btn { min-height: 3rem; padding: 0 1.35rem; font-size: 1.02rem; }
@@ -441,20 +447,20 @@
 /* ── Devices: real app screenshots in a simple frame (no brand marks). ── */
 .device-phone {
   position: relative;
-  border-radius: 13% / 6.2%;
-  padding: 3.2%;
+  border-radius: 12% / 5.6%;
+  padding: 1.7%;
   background: #1d1f19;
   box-shadow: 0 2px 4px rgb(43 45 37 / 0.12), 0 30px 60px -20px rgb(43 45 37 / 0.45), inset 0 0 0 1.5px #3a3d33;
 }
-.device-phone img { border-radius: 10.5% / 4.9%; display: block; width: 100%; height: auto; }
+.device-phone img { border-radius: 10.6% / 4.9%; display: block; width: 100%; height: auto; }
 .device-tablet {
   position: relative;
-  border-radius: 5.5% / 4%;
-  padding: 2.6%;
+  border-radius: 4.2% / 3%;
+  padding: 1.4%;
   background: #1d1f19;
   box-shadow: 0 2px 4px rgb(43 45 37 / 0.12), 0 34px 70px -24px rgb(43 45 37 / 0.45), inset 0 0 0 1.5px #3a3d33;
 }
-.device-tablet img { border-radius: 3.4% / 2.5%; display: block; width: 100%; height: auto; }
+.device-tablet img { border-radius: 3% / 2.15%; display: block; width: 100%; height: auto; }
 .float-slow { animation: float-slow 7s ease-in-out infinite; }
 @keyframes float-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 /* On dark sections a faint light rim keeps the device edge visible. */
