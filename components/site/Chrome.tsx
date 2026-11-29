@@ -56,8 +56,8 @@ export function Header() {
           ))}
         </nav>
 
-        <GetAppButton className="btn btn-primary ml-auto min-h-10 px-4 text-sm sm:min-h-10 md:ml-2">
-          Get the free app
+        <GetAppButton placement="header" className="btn btn-primary ml-auto min-h-10 px-4 text-sm sm:min-h-10 md:ml-2">
+          Get the family app
         </GetAppButton>
         <MobileMenu items={MOBILE_NAV} />
       </div>
@@ -77,7 +77,7 @@ export function Footer() {
               <span className="text-xl font-semibold text-surface wd-condensed">{site.name}</span>
             </div>
             <p className="mt-4 max-w-[34ch] text-[1.05rem] leading-relaxed">
-              {site.positioning} A free family app for the card hobby, and plain-English guides for parents.
+              {site.positioning} A family app for the card hobby, and plain-English guides for parents.
             </p>
           </div>
 
@@ -101,7 +101,7 @@ export function Footer() {
 
           <nav aria-label="More" className="flex flex-col gap-2.5 text-[0.95rem]">
             <span className="font-bold text-surface">More</span>
-            <Link href="/app" className="hover:text-surface">The free app</Link>
+            <Link href="/app" className="hover:text-surface">The family app</Link>
             <Link href="/guides#shelf" className="hover:text-surface">Safety and money</Link>
             <Link href="/tools/binder-check" className="hover:text-surface">Binder check</Link>
             <Link href="/about" className="hover:text-surface">About</Link>

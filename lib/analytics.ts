@@ -36,6 +36,8 @@ export type IntentEvent =
   /** The popup: shown (and why), and closed early. */
   | { name: "prompt_shown"; props: { trigger: string; path: string } }
   | { name: "prompt_dismiss"; props: { trigger: string } }
+  /** Any app button: store buttons, "Get the family app", "Join the waitlist". */
+  | { name: "cta_click"; props: { cta: string; placement: string; platform: string; path: string; live: boolean } }
   /** The binder check. */
   | { name: "quiz_start"; props: Record<string, never> }
   | { name: "quiz_complete"; props: { risk: string; flagged: number } };

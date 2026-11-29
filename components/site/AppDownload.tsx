@@ -1,26 +1,27 @@
 import { StoreButtons } from "./AppCta";
 import { Phone } from "./Device";
+import { site } from "@/lib/site";
 
 const POINTS = [
-  "Free for parents: the Parent hub, starter boxes and gift ideas",
+  "For parents: the Parent hub, starter boxes and gift ideas",
   "Children scan the cards they own and sort them into binders",
   "No ads, no chat, nothing sold. Your family’s data stays yours",
 ];
 
 /**
- * The site's one call to action: get the free app. A night panel like the app's own heroes,
+ * The site's one call to action: get the family app. A night panel like the app's own heroes,
  * with a real screenshot, three plain promises and the store buttons.
  */
-export function AppDownload({ title = "Get the free DeckSprout app", shot = "/app/iphone-kidhome.webp", alt = "A child’s home in the DeckSprout app", compact = false }: { title?: string; shot?: string; alt?: string; compact?: boolean }) {
+export function AppDownload({ title = "Get the DeckSprout family app", shot = "/app/iphone-kidhome.webp", alt = "A child’s home in the DeckSprout app", compact = false }: { title?: string; shot?: string; alt?: string; compact?: boolean }) {
   if (compact) {
     // Inside a reading column (a guide, the quiz, About): one row, a small phone beside the words.
     return (
       <section className="pattern-stars-night relative flex items-center gap-5 overflow-hidden rounded-[28px] bg-night-guided p-6 text-surface sm:p-8">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold tracking-[0.14em] text-sticker-mid uppercase">Free Parent App</p>
+          <p className="text-xs font-bold tracking-[0.14em] text-sticker-mid uppercase">{site.appStore ? "Family app" : "Coming soon · Family app"}</p>
           <h2 className="mt-1.5 text-[clamp(1.5rem,3.4vw,2.1rem)] leading-[1.05] font-semibold text-surface">{title}</h2>
           <p className="mt-2 max-w-[44ch] leading-relaxed text-[#eadbcd]">Every guide is in the app too, alongside a hub that learns what your child loves.</p>
-          <StoreButtons tone="dark" className="mt-5" />
+          <StoreButtons tone="dark" className="mt-5" placement="download-compact" />
         </div>
         <Phone src={shot} alt={alt} className="hidden w-[130px] shrink-0 rotate-[4deg] sm:block" />
       </section>
@@ -30,7 +31,7 @@ export function AppDownload({ title = "Get the free DeckSprout app", shot = "/ap
     <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div className="pattern-stars-night relative overflow-hidden rounded-[32px] bg-night-guided px-6 py-10 text-surface sm:px-10 md:grid md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-10 md:py-12">
         <div>
-          <p className="text-xs font-bold tracking-[0.14em] text-sticker-mid uppercase sm:text-sm">Free Parent App</p>
+          <p className="text-xs font-bold tracking-[0.14em] text-sticker-mid uppercase sm:text-sm">{site.appStore ? "Family app" : "Coming soon · Family app"}</p>
           <h2 className="mt-2 max-w-[18ch] text-[clamp(1.9rem,4.2vw,2.9rem)] leading-[1.02] font-semibold text-surface">{title}</h2>
           <ul className="mt-5 space-y-2.5">
             {POINTS.map((p) => (
@@ -40,7 +41,7 @@ export function AppDownload({ title = "Get the free DeckSprout app", shot = "/ap
               </li>
             ))}
           </ul>
-          <StoreButtons tone="dark" className="mt-7" />
+          <StoreButtons tone="dark" className="mt-7" placement="download-panel" />
           <p className="mt-4 text-sm text-[#cbb7a4]">For iPhone, iPad and Android. One family account for every child.</p>
         </div>
         <div className="relative mt-10 flex justify-center md:mt-0" aria-hidden="false">

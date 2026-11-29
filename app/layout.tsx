@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { InterestPrompt } from "@/components/site/InterestPrompt";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Header, Footer } from "@/components/site/Chrome";
 import { site } from "@/lib/site";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <InterestPrompt />
         <Analytics />
         <SpeedInsights />
       </body>

@@ -136,7 +136,7 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
         ) : null}
 
         {/* Get the app */}
-        <AppDownload compact title="More ideas like this, in the free app" />
+        <AppDownload compact title="More ideas like this, in the family app" />
 
         {/* Other hubs */}
         <nav aria-label="More moments">

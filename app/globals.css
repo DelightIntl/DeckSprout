@@ -461,3 +461,15 @@
 .bg-ink .device-tablet, .bg-ink .device-phone, .bg-night-guided .device-phone {
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 30px 60px -20px rgb(0 0 0 / 0.55), inset 0 0 0 1.5px #3a3d33;
 }
+/* Twin devices on one base: a soft plinth the iPad and iPhone both stand on. */
+.device-pair { position: relative; }
+.device-base {
+  position: relative;
+  display: block;
+  height: clamp(16px, 3vw, 24px);
+  margin: calc(clamp(16px, 3vw, 24px) * -0.4) -1% 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f3e8d8 45%, #e2d0b7 100%);
+  box-shadow: 0 1.5px 0 rgb(255 255 255 / 0.95) inset, 0 22px 36px -14px rgb(43 45 37 / 0.42), 0 0 0 1px rgb(43 45 37 / 0.08);
+}
+.bg-ink .device-base, .bg-night-guided .device-base { background: linear-gradient(180deg, #4a4d42 0%, #2b2d25 100%); box-shadow: 0 1px 0 rgb(255 255 255 / 0.18) inset, 0 22px 36px -14px rgb(0 0 0 / 0.6); }

@@ -3,7 +3,7 @@ import { RealCard } from "@/components/site/RealCard";
 import { CardTour } from "@/components/site/CardTour";
 import { AppDownload } from "@/components/site/AppDownload";
 import { StoreButtons } from "@/components/site/AppCta";
-import { Phone, Tablet } from "@/components/site/Device";
+import { DevicePair, Tablet } from "@/components/site/Device";
 import { CLUSTERS, PATH, guidesIn, type ClusterId } from "@/lib/guides";
 import type { CardId } from "@/lib/cards";
 import { STEP_LOOK } from "@/lib/steps";
@@ -48,7 +48,7 @@ const KIDS = [
 
 const PARENTS = [
   { t: "What they love", b: "Favourite Pokémon, types and what they enjoy, learned from their binder and the odd one-tap question. Always explained, always yours to correct." },
-  { t: "Where do we start?", b: "Four questions, then one clear first box, an optional second and a free first week. No booster-pack lottery." },
+  { t: "Where do we start?", b: "Four questions, then one clear first box, an optional second and a first week of things to do. No booster-pack lottery." },
   { t: "Gift ideas and birthdays", b: "Ideas built on what they love, within your budget. Add a birthday and the hub nudges you a few weeks before." },
   { t: "Plain-English guides", b: "Pokémon in five minutes, fair trades, mystery boxes and packs, and a healthy hobby: collect, play, remember." },
 ];
@@ -94,7 +94,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-10 pb-14 sm:px-6 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:px-8 lg:pt-16 lg:pb-20">
           <div className="min-w-0 text-center lg:text-left">
             <p className="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-xs font-bold tracking-[0.08em] text-sticker-deep uppercase shadow-[var(--shadow-card)] sm:text-sm">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-step-4" /> Free Parent App
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-step-4" /> The family app
             </p>
             <h1 className="mt-5 text-[clamp(2.5rem,7vw,4.6rem)] leading-[0.98] font-semibold">
               The family app for the Pokémon card hobby
@@ -103,16 +103,19 @@ export default function Home() {
               Your child scans the cards they own and sorts them into binders, page by page. You get a hub that learns what they love, with the right
               first box, gift ideas and plain-English help. No Pokémon knowledge needed.
             </p>
-            <StoreButtons className="mt-7 justify-center lg:justify-start" />
+            <StoreButtons placement="hero" className="mt-7 justify-center lg:justify-start" />
             <p className="mt-4 text-sm text-ink-muted">
               iPhone, iPad and Android. No ads, no chat.{" "}
               <a href="#inside" className="font-bold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">See inside</a>
             </p>
           </div>
-          <div className="relative mx-auto w-full max-w-[560px]">
+          <div className="relative mx-auto w-full max-w-[600px]">
             <span aria-hidden="true" className="absolute inset-[8%] rounded-full bg-step-4/25 blur-3xl" />
-            <Tablet src="/app/ipad-hub.webp" alt="The Parent hub on iPad: switch player, a birthday reminder, help tiles and what each child loves" className="relative ml-auto w-[80%] rotate-[2deg]" priority />
-            <Phone src="/app/iphone-kidhome.webp" alt="A child’s home on iPhone: My binders, Scan cards and Play" className="float-slow absolute bottom-[-6%] left-0 w-[36%] -rotate-[5deg]" priority />
+            <DevicePair
+              priority
+              tablet={{ src: "/app/ipad-hub.webp", alt: "The Parent hub on iPad: switch player, a birthday reminder, help tiles and what each child loves" }}
+              phone={{ src: "/app/iphone-kidhome.webp", alt: "A child’s home on iPhone: My binders, Scan cards and Play" }}
+            />
           </div>
         </div>
       </section>
@@ -120,10 +123,11 @@ export default function Home() {
       {/* ── For kids ───────────────────────────────────────── */}
       <section id="inside" className="pattern-leaves scroll-mt-20 bg-room-explorer">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1fr_1.05fr] md:py-16 lg:px-8">
-          <div className="relative order-2 mx-auto flex w-full max-w-[520px] items-end justify-center gap-4 md:order-1">
-            <Tablet src="/app/ipad-binder.webp" alt="A binder page on iPad with cards in pockets and a to-sort tray below" className="w-[64%] -rotate-[2deg]" />
-            <Phone src="/app/iphone-binder.webp" alt="The same binder on iPhone" className="mb-[-4%] w-[33%] rotate-[3deg]" />
-          </div>
+          <DevicePair
+            className="order-2 mx-auto w-full max-w-[540px] md:order-1"
+            tablet={{ src: "/app/ipad-binder.webp", alt: "A binder page on iPad with cards in pockets and a to-sort tray below" }}
+            phone={{ src: "/app/iphone-binder.webp", alt: "The same binder on iPhone" }}
+          />
           <div className="order-1 md:order-2">
             <p className="text-xs font-bold tracking-[0.14em] text-[#2f6b2b] uppercase sm:text-sm">For kids</p>
             <h2 className="mt-2 max-w-[16ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">Their real cards, in binders they arrange</h2>
@@ -142,7 +146,7 @@ export default function Home() {
           </div>
           <div className="relative mx-auto flex w-full max-w-[620px] items-start justify-center gap-4">
             <Tablet src="/app/ipad-loves.webp" alt="What Leo loves: his favourite Pokémon ranked with reasons, his types and what he enjoys" className="w-[62%] rotate-[-2deg]" />
-            <Tablet src="/app/ipad-starter.webp" alt="A first step for Leo: Battle Academy, with a free first week" className="mt-[14%] w-[46%] rotate-[3deg]" />
+            <Tablet src="/app/ipad-starter.webp" alt="A first step for Leo: Battle Academy, with a first week of things to do" className="mt-[14%] w-[46%] rotate-[3deg]" />
           </div>
         </div>
       </section>
@@ -150,10 +154,12 @@ export default function Home() {
       {/* ── Everyone has a profile, and a room of their own ────── */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-16 lg:px-8">
         <div className="grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr]">
-          <div className="relative mx-auto flex w-full max-w-[460px] items-end justify-center gap-4">
-            <Phone src="/app/iphone-who.webp" alt="Who’s playing? Profiles for Mia, Leo, Ava, Noah and Sam the parent" className="w-[42%] -rotate-[3deg]" />
-            <Tablet src="/app/ipad-look.webp" alt="Your look: a child picks their colour, background pattern and picture" className="w-[54%] rotate-[2deg]" />
-          </div>
+          <DevicePair
+            phoneFirst
+            className="mx-auto w-full max-w-[500px]"
+            tablet={{ src: "/app/ipad-look.webp", alt: "Your look: a child picks their colour, background pattern and picture" }}
+            phone={{ src: "/app/iphone-who.webp", alt: "Who’s playing? Profiles for Mia, Leo, Ava, Noah and Sam the parent" }}
+          />
           <div>
             <h2 className="max-w-[18ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">Everyone plays, each in a room of their own</h2>
             <p className="mt-4 max-w-[50ch] text-[1.08rem] leading-relaxed text-ink-soft">
@@ -198,7 +204,7 @@ export default function Home() {
             Your path, from a pile of cards to League night
           </h2>
           <p className="max-w-[38ch] text-[1.05rem] leading-relaxed text-ink-soft">
-            Six steps written for parents, free here and in the app. Read a short guide on the sofa,
+            Six steps written for parents, here and in the app. Read a short guide on the sofa,
             try it at the table tonight.
           </p>
         </div>

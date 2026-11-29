@@ -28,19 +28,22 @@ import { CARDS, cardImage, type CardId } from "@/lib/cards";
  *    close button, "Not now" and a tap outside all close it.
  *  - Once a session; quiet for 14 days after "Not now"; never after joining.
  */
-export function InterestPrompt() {
+export function InterestPrompt({ auto = false }: { auto?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
   const [trigger, setTrigger] = useState<PromptTrigger>("manual");
   const [requestMobileApp, setRequestMobileApp] = useState(false);
+  const [waitlist, setWaitlist] = useState(false);
+  const [platform, setPlatform] = useState<"ios" | "android" | undefined>(undefined);
   const openedAt = useRef(Date.now());
 
   const quietPage = pathname.startsWith("/legal");
 
   const show = useCallback(
-    (t: PromptTrigger, force = false, appRequest = false) => {
+    (t: PromptTrigger, force = false, appRequest = false, list = false, phone?: "ios" | "android") => {
       if (!force) {
+        if (!auto) return;
         if (quietPage || hasJoined() || recentlyDismissed() || shownThisSession()) return;
         const inline = document.querySelector("[data-waitlist-form]");
         if (inline) {
@@ -50,21 +53,26 @@ export function InterestPrompt() {
       }
       markShownThisSession();
       setTrigger(t);
-      setRequestMobileApp(appRequest);
+      setRequestMobileApp(appRequest || list);
+      setWaitlist(list);
+      setPlatform(phone);
       setDone(false);
       setOpen(true);
       track({ name: "prompt_shown", props: { trigger: t, path: pathname } });
     },
-    [pathname, quietPage],
+    [pathname, quietPage, auto],
   );
 
   useEffect(
-    () => onEngaged((d) => show(d.trigger, Boolean(d.force), d.context === "mobile_app")),
+    () =>
+      onEngaged((d) =>
+        show(d.trigger, Boolean(d.force), d.context === "mobile_app", d.context === "waitlist", d.platform === "ios" || d.platform === "android" ? d.platform : undefined),
+      ),
     [show],
   );
 
   useEffect(() => {
-    if (quietPage) return;
+    if (quietPage || !auto) return;
 
     let hasWaited = false;
     let hasBrowsed = false;
@@ -103,11 +111,11 @@ export function InterestPrompt() {
       window.clearTimeout(timer);
       observer.disconnect();
     };
-  }, [pathname, quietPage, show]);
+  }, [pathname, quietPage, show, auto]);
 
   useEffect(() => {
     openedAt.current = Date.now();
-    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (!auto || !window.matchMedia("(pointer: fine)").matches) return;
     const onOut = (e: MouseEvent) => {
       if (e.relatedTarget || e.clientY > 8) return;
       if (Date.now() - openedAt.current < 25_000) return;
@@ -115,15 +123,15 @@ export function InterestPrompt() {
     };
     document.addEventListener("mouseout", onOut);
     return () => document.removeEventListener("mouseout", onOut);
-  }, [pathname, show]);
+  }, [pathname, show, auto]);
 
   const close = useCallback(() => {
     if (!done) {
-      markDismissed();
+      if (!waitlist) markDismissed();
       track({ name: "prompt_dismiss", props: { trigger } });
     }
     setOpen(false);
-  }, [done, trigger]);
+  }, [done, trigger, waitlist]);
 
   useEffect(() => {
     if (!open) return;
@@ -154,7 +162,7 @@ export function InterestPrompt() {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Join the family list"
+        aria-label={waitlist ? "Join the waitlist" : "Join the family list"}
         className="ip-enter relative max-h-[92dvh] w-full max-w-[540px] overflow-y-auto rounded-[30px] bg-surface shadow-[0_30px_80px_-20px_rgb(0_0_0_/_0.5)]"
       >
         {/* A cheerful band of real cards across the top */}
@@ -178,7 +186,14 @@ export function InterestPrompt() {
           </button>
         </div>
         <div className="p-5 pb-6 sm:p-8">
+          {waitlist && !done ? (
+            <p className="mx-auto mb-4 w-fit rounded-full bg-sticker-soft px-3.5 py-1.5 text-xs font-bold tracking-[0.08em] text-sticker-deep uppercase">
+              Coming soon · Join the waitlist
+            </p>
+          ) : null}
           <JoinFlow
+            waitlist={waitlist}
+            initialPlatform={platform}
             source={`popup:${pathname}`}
             trigger={trigger}
             initialAppInterest={requestMobileApp}

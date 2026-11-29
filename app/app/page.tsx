@@ -3,13 +3,13 @@ import Link from "next/link";
 import { JoinBlock } from "@/components/site/JoinBlock";
 import { AppDownload } from "@/components/site/AppDownload";
 import { StoreButtons } from "@/components/site/AppCta";
-import { Phone, Tablet } from "@/components/site/Device";
+import { DevicePair, Tablet } from "@/components/site/Device";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "The free DeckSprout app",
+  title: "The DeckSprout family app",
   description:
-    "A free family app for the Pokémon card hobby. Children scan the cards they own and sort them into binders; parents get a hub that learns what each child loves, with starter boxes, gift ideas and plain-English guides.",
+    "The family app for the Pokémon card hobby. Children scan the cards they own and sort them into binders; parents get a hub that learns what each child loves, with starter boxes, gift ideas and plain-English guides.",
   alternates: { canonical: "/app" },
 };
 
@@ -80,7 +80,7 @@ const STAGES = [
 
 const CONNECTED = [
   { title: "What they love", body: "Favourite Pokémon, types and what they enjoy, built from their binders and an occasional one-tap “which do you like more?”. Every conclusion says why, and you can correct or clear it." },
-  { title: "Where do we start?", body: "Four questions about your child, then one clear first box, an optional second and a free first week. Ready decks beat a booster-pack lottery." },
+  { title: "Where do we start?", body: "Four questions about your child, then one clear first box, an optional second and a first week of things to do. Ready decks beat a booster-pack lottery." },
   { title: "Gift ideas", body: "Cards of the Pokémon they love that they don’t own yet, priced and within your budget, plus the set they’re closest to finishing." },
   { title: "Birthdays", body: "Add a month and day, never a year. A few weeks before, the hub nudges you and quietly asks a few more questions. Nothing is ever mentioned to your child." },
   { title: "Prices", body: "What each child’s collection is worth today and their most valuable cards, from TCGplayer market prices. Never shown to children unless you allow it from age nine." },
@@ -95,8 +95,8 @@ const NEVER = [
   "No child data sold, shared or used to train AI",
 ];
 
-const FREE = ["Card scanning and binders", "A profile for every child, and for you", "The Parent hub and “Where do we start?”", "Parent controls and family rules", "Every guide, including safety and trading"];
-const FAMILY = ["Everything in Free", "Full card explanations", "Gift finder", "Collection-aware suggestions", "Release planning", "Every family activity"];
+const BASIC = ["Card scanning and binders", "A profile for every child, and for you", "The Parent hub and “Where do we start?”", "Parent controls and family rules", "Every guide, including safety and trading"];
+const FAMILY = ["Everything in the Parent App", "Full card explanations", "Gift finder", "Collection-aware suggestions", "Release planning", "Every family activity"];
 
 function Tick({ color = "var(--color-step-4)" }: { color?: string }) {
   return (
@@ -113,19 +113,22 @@ export default function AppPage() {
       <section className="pattern-stars relative overflow-hidden bg-gradient-to-b from-sticker-soft/70 to-ground">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-14 sm:px-6 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:px-8 lg:pt-16">
           <div className="min-w-0 text-center lg:text-left">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-sticker-deep sm:text-sm">The free DeckSprout app</p>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-sticker-deep sm:text-sm">The DeckSprout family app</p>
             <h1 className="text-[clamp(2.4rem,7vw,4.4rem)] leading-[1.02] font-semibold">{site.positioning}</h1>
             <p className="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-soft sm:text-lg lg:mx-0">
               Children scan the cards they own, sort them into binders and play at their level. You get a Parent hub that learns what each child loves,
               so you know what to buy, what to gift and how to help, without becoming an expert first.
             </p>
-            <StoreButtons className="mt-7 justify-center lg:justify-start" />
-            <p className="mt-4 text-sm text-ink-muted">Free for parents. iPhone, iPad and Android.</p>
+            <StoreButtons placement="hero" className="mt-7 justify-center lg:justify-start" />
+            <p className="mt-4 text-sm text-ink-muted">One family account. iPhone, iPad and Android.</p>
           </div>
-          <div className="relative mx-auto w-full max-w-[540px]">
+          <div className="relative mx-auto w-full max-w-[600px]">
             <span aria-hidden="true" className="absolute inset-[10%] rounded-full bg-step-3/20 blur-3xl" />
-            <Tablet src="/app/ipad-home.webp" alt="Ava’s home on iPad: her binders, scan cards, a challenge, the deck builder and trade check" className="relative ml-auto w-[78%] rotate-[2deg]" priority />
-            <Phone src="/app/iphone-who.webp" alt="Who’s playing? A profile for every child and one for the parent" className="float-slow absolute bottom-[-5%] left-0 w-[36%] -rotate-[5deg]" priority />
+            <DevicePair
+              priority
+              tablet={{ src: "/app/ipad-home.webp", alt: "Ava’s home on iPad: her binders, scan cards, a challenge, the deck builder and trade check" }}
+              phone={{ src: "/app/iphone-who.webp", alt: "Who’s playing? A profile for every child and one for the parent" }}
+            />
           </div>
         </div>
       </section>
@@ -218,7 +221,7 @@ export default function AppPage() {
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             <Tablet src="/app/ipad-loves.webp" alt="What Leo loves, with ranked favourites and reasons" />
             <Tablet src="/app/ipad-gift.webp" alt="The gift finder: occasion, budget and ideas from the child’s wishes" className="md:mt-10" />
-            <Tablet src="/app/ipad-starter.webp" alt="A first step for Leo: Battle Academy and a free first week" />
+            <Tablet src="/app/ipad-starter.webp" alt="A first step for Leo: Battle Academy and a first week of things to do" />
           </div>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {CONNECTED.map((c) => (
@@ -251,15 +254,15 @@ export default function AppPage() {
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
           <h2 className="text-center text-[clamp(2rem,4.6vw,3.1rem)] leading-[1] font-semibold">One plan for the whole family</h2>
           <p className="mx-auto mt-4 max-w-[50ch] text-center text-[1.05rem] leading-relaxed text-ink-soft">
-            Every child is included. Child safety, parent controls and trading guidance are free, always.
+            Every child is included. Child safety, parent controls and trading guidance are included, always.
           </p>
           <div className="mx-auto mt-8 grid max-w-4xl gap-4 md:grid-cols-2">
             <div className="flex flex-col rounded-[24px] bg-surface p-6 ring-1 ring-rule sm:p-7">
-              <span className="text-lg font-semibold wd-condensed">Free Parent App</span>
+              <span className="text-lg font-semibold wd-condensed">Parent App</span>
               <span className="mt-1 text-[2.4rem] leading-none font-semibold wd-condensed">$0</span>
               <span className="mt-1 text-sm text-ink-muted">Genuinely useful on its own</span>
               <ul className="mt-5 space-y-2">
-                {FREE.map((f) => (
+                {BASIC.map((f) => (
                   <li key={f} className="flex gap-2 leading-snug">
                     <Tick />
                     {f}
@@ -294,18 +297,18 @@ export default function AppPage() {
 
       {/* ── Download ───────────────────────────────────────── */}
       <section id="download" className="scroll-mt-20 pt-12">
-        <AppDownload title="Download the free app" shot="/app/iphone-binder.webp" alt="A binder page in the DeckSprout app" />
+        <AppDownload title="Get the family app" shot="/app/iphone-binder.webp" alt="A binder page in the DeckSprout app" />
         {site.appStore || site.playStore ? null : (
           <div className="px-4 pt-10 sm:px-6 lg:px-8">
-            <JoinBlock source="app" title="Tell me the day it’s in the store" appInterest />
+            <JoinBlock source="app" title="Join the waitlist" waitlist />
           </div>
         )}
       </section>
 
       <div className="mx-auto mt-10 max-w-3xl px-4 text-center sm:px-6">
         <p className="text-sm leading-relaxed text-ink-muted">
-          Prefer to start with the guides? <Link href="/guides" className="font-bold text-ink underline underline-offset-4">The parent path</Link> is free
-          and needs no app.
+          Prefer to start with the guides? <Link href="/guides" className="font-bold text-ink underline underline-offset-4">The parent path</Link> is open to
+          everyone and needs no app.
         </p>
         <p className="mt-4 text-xs leading-relaxed text-ink-muted">{site.disclaimer}</p>
       </div>

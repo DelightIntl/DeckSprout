@@ -22,6 +22,8 @@ export interface EngagedDetail {
   context?: string;
   /** True when the parent asked for it (a button), which skips the frequency cap. */
   force?: boolean;
+  /** Which store button opened the waitlist, to preselect the phone. */
+  platform?: "ios" | "android" | "any";
 }
 
 const EVENT = "ds:engaged";

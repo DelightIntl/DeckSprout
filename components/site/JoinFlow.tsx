@@ -81,6 +81,8 @@ export function JoinFlow({
   onDone,
   autoFocus = false,
   initialAppInterest = false,
+  waitlist = false,
+  initialPlatform,
 }: {
   source: string;
   trigger?: string;
@@ -89,6 +91,10 @@ export function JoinFlow({
   autoFocus?: boolean;
   /** Preselect app interest when the family opened the form from its app CTA. */
   initialAppInterest?: boolean;
+  /** Opened from a "Coming soon" app button: the email joins the app waitlist. */
+  waitlist?: boolean;
+  /** The store button that opened it, to preselect their phone. */
+  initialPlatform?: "ios" | "android";
 }) {
   const [step, setStep] = useState<Step>("role");
   const [role, setRole] = useState("");
@@ -97,7 +103,7 @@ export function JoinFlow({
   const [help, setHelp] = useState<string[]>([]);
   const [email, setEmail] = useState("");
   const [appInterest, setAppInterest] = useState(initialAppInterest);
-  const [platform, setPlatform] = useState("ios");
+  const [platform, setPlatform] = useState<string>(initialPlatform ?? "ios");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [started, setStarted] = useState(false);
@@ -139,7 +145,7 @@ export function JoinFlow({
           platform: appInterest ? platform : "",
           callOk: false,
           source,
-          trigger,
+          trigger: waitlist ? `waitlist:${trigger}` : trigger,
         }),
       });
       const data = (await res.json()) as { ok: boolean; message: string };
@@ -319,11 +325,13 @@ export function JoinFlow({
 
       {step === "email" && (
         <form key="email" onSubmit={submit} className="step-in mx-auto max-w-[480px]">
-          {heading(isPlayer ? "Get your guide by email" : `Last thing: where should we send ${who}'s guide?`)}
+          {heading(waitlist ? "Last thing: where should we tell you it’s out?" : isPlayer ? "Get your guide by email" : `Last thing: where should we send ${who}'s guide?`)}
           <p className="mt-2 text-center text-ink-soft">
-            {isPlayer
-              ? "We'll send the guide that fits what you're looking for."
-              : `We'll send one guide picked for where ${kid} are now.`}
+            {waitlist
+              ? `One email the day the app is in the store, plus a guide picked for where ${isPlayer ? "you" : kid} are now.`
+              : isPlayer
+                ? "We'll send the guide that fits what you're looking for."
+                : `We'll send one guide picked for where ${kid} are now.`}
           </p>
 
           <label className="mt-5 flex flex-col gap-1.5">
@@ -340,7 +348,21 @@ export function JoinFlow({
             />
           </label>
 
-          {(!isPlayer || initialAppInterest) && (
+          {waitlist ? (
+            <div className="mt-4 flex flex-col gap-2 rounded-2xl bg-ground-deep p-4">
+              <span className="text-sm font-semibold text-ink-soft">Your phone</span>
+              <div className="flex gap-2" role="group" aria-label="Your phone">
+                {[
+                  { v: "ios", l: "iPhone / iPad" },
+                  { v: "android", l: "Android" },
+                ].map((p) => (
+                  <button key={p.v} type="button" aria-pressed={platform === p.v} onClick={() => setPlatform(p.v)} className="chip min-h-10 px-3.5 py-1.5 text-sm">
+                    {p.l}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (!isPlayer || initialAppInterest) && (
             <div className="mt-4 flex flex-col gap-3 rounded-2xl bg-ground-deep p-4">
               <Check checked={appInterest} onChange={setAppInterest}>
                 I&rsquo;d like a mobile app to play with my kid
@@ -367,7 +389,7 @@ export function JoinFlow({
           )}
 
           <button type="submit" disabled={sending} className="btn btn-primary btn-lg mt-5 w-full">
-            {sending ? "Saving…" : appInterest ? "Request mobile app" : "Send me my guide"}
+            {sending ? "Saving…" : waitlist ? "Join the waitlist" : appInterest ? "Request mobile app" : "Send me my guide"}
           </button>
           {error && (
             <p role="alert" className="mt-3 text-sm font-semibold text-danger">
@@ -395,9 +417,11 @@ export function JoinFlow({
             tabIndex={-1}
             className="mt-4 text-[1.85rem] leading-[1.05] font-semibold text-ink outline-none wd-condensed"
           >
-            {appInterest
+            {waitlist
+              ? "You’re on the waitlist. We’ll tell you the day it’s out."
+              : appInterest
               ? "Your app request is in. Your first guide is on its way."
-              : "You&rsquo;re in. First guide is on its way."}
+              : "You’re in. First guide is on its way."}
           </h3>
           {NEXT[stage] && (
             <Link

@@ -1,4 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { track } from "@/lib/analytics";
+import { announceEngaged } from "@/lib/engagement";
 import { site } from "@/lib/site";
 
 function AppleMark() {
@@ -17,11 +22,28 @@ function PlayMark() {
   );
 }
 
+type Platform = "ios" | "android" | "any";
+
 /**
- * The two store buttons. Until the app is live in a store, each one leads to the launch list
- * on /app so a parent can be told the moment it is out. Ink capsules, never the stores' badges.
+ * Every app button goes through here: it counts the click (Vercel Analytics, `cta_click`) and,
+ * while the app is not in a store yet, opens the waitlist dialog instead of leaving the page.
  */
-export function StoreButtons({ tone = "light", className = "" }: { tone?: "light" | "dark"; className?: string }) {
+function useCta(placement: string) {
+  const path = usePathname();
+  return (cta: string, platform: Platform, live: boolean) => (e: React.MouseEvent) => {
+    track({ name: "cta_click", props: { cta, placement, platform, path, live } });
+    if (live) return;
+    e.preventDefault();
+    announceEngaged({ trigger: "manual", force: true, context: "waitlist", platform });
+  };
+}
+
+/**
+ * The two store buttons. Until the app is live in a store, each one opens the waitlist so a
+ * parent is told the moment it is out. Ink capsules, never the stores' badges.
+ */
+export function StoreButtons({ tone = "light", className = "", placement = "page" }: { tone?: "light" | "dark"; className?: string; placement?: string }) {
+  const click = useCta(placement);
   const cls =
     tone === "dark"
       ? "bg-surface text-ink hover:bg-sticker"
@@ -31,28 +53,34 @@ export function StoreButtons({ tone = "light", className = "" }: { tone?: "light
   const android = site.playStore || "/app#download";
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
-      <Link href={ios} className={btn}>
+      <Link href={ios} className={btn} onClick={click("app_store", "ios", !!site.appStore)}>
         <AppleMark />
         <span className="flex flex-col leading-none">
           <span className="text-[0.68rem] font-semibold opacity-75">{site.appStore ? "Download on the" : "Coming soon to the"}</span>
           <span className="mt-0.5">App Store</span>
         </span>
       </Link>
-      <Link href={android} className={btn}>
+      <Link href={android} className={btn} onClick={click("google_play", "android", !!site.playStore)}>
         <PlayMark />
         <span className="flex flex-col leading-none">
           <span className="text-[0.68rem] font-semibold opacity-75">{site.playStore ? "Get it on" : "Coming soon to"}</span>
           <span className="mt-0.5">Google Play</span>
         </span>
       </Link>
+      {site.appStore && site.playStore ? null : (
+        <button type="button" onClick={click("join_waitlist", "any", false)} className={`text-[0.95rem] font-bold underline underline-offset-4 ${tone === "dark" ? "text-surface decoration-surface/40 hover:decoration-surface" : "text-ink decoration-ink/30 hover:decoration-ink"}`}>
+          Join the waitlist
+        </button>
+      )}
     </div>
   );
 }
 
 /** The short primary call to action used in the header and heroes. */
-export function GetAppButton({ className = "btn btn-primary", children = "Get the free app" }: { className?: string; children?: React.ReactNode }) {
+export function GetAppButton({ className = "btn btn-primary", children = "Get the family app", placement = "page" }: { className?: string; children?: React.ReactNode; placement?: string }) {
+  const click = useCta(placement);
   return (
-    <Link href={site.appStore || "/app#download"} className={className}>
+    <Link href={site.appStore || "/app#download"} className={className} onClick={click("get_app", "any", !!site.appStore)}>
       {children}
     </Link>
   );
