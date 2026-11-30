@@ -101,11 +101,15 @@ knows nothing about condition is met correctly in both:
 `identification` · `rarity` · `condition` · `authenticity` · `fair-trading` · `budgeting` ·
 `organisation` · `play` · `history`
 
-**Built 2026-11-30**, as five of those: *reading a card*, *rarity*, *playing*, *where cards come
-from* and *trading fairly* — fourteen levels, thirty topics, questions generated from the child's
-own cards. Those five are the ones the data already supports. `condition` waits on the condition
-field, `authenticity` and `budgeting` are content-only trees still to write, and `organisation`
-is folded into trading's "looking after them" for now rather than shipped thin.
+**All nine built 2026-11-30** — twenty-three levels, forty-six topics, questions generated from
+the child's own cards where the data allows and authored in variants where the topic is a
+judgement rather than a fact. `condition` arrived with the condition field it needed.
+
+It is drawn as a map, walked from the bottom up: one road, every level a stop along it, every
+skill a region with its own colour, banner and scenery. Two versions were thrown away first — a
+list of cards with progress bars, which read as an admin screen, and a branching tree, which
+asks a child to look two ways at once and turns into a diagram at nine skills. A road has
+exactly one next stop, which is the question they are actually asking.
 
 Mastery is tracked per topic within a tree, not as a count of games played, and is refreshed by
 spaced repetition: a topic answered correctly twice, a week apart, is mastered until it decays.
@@ -273,8 +277,17 @@ the quiz screen running a level of a tree, and each child's mastery on their pag
 View. The rarity, evolution and history material that Rarity Explorer, Evolution Challenge and
 Collection Historian were for arrives as topics inside trees rather than as separate games.
 
-Still P1: cross-profile duplicate and wishlist matching in `parent/(tabs)/collection.tsx`,
-collection-aware physical quests, and card notes.
+**P1 finished 2026-11-30.** Cross-profile intelligence (`src/lib/family.ts`) opens the Collection
+tab in Parent View: spares in the house that somebody else here wants — by name, or because they
+close a gap in a set — cards the house owns more than one of across people, and set progress for
+the whole household. Offering a match adds it to Rewards as a 'spare', which is what records the
+move on both sides. Collection-aware quests appear in the quests screen with the fact underneath
+each one. Card stories (`card_notes`) and condition both landed with
+`supabase/migrations/20261130150000_condition_and_stories_v1.sql`.
+
+Navigation moved with it: a Collector's tabs are Home · Binders · Scan · Quests · Academy, a
+Teen's are Home · Binders · Decks · Quests · Academy, and Parent View's Family tab is the Family
+Center.
 
 **P2 — context.** Release matching against each profile, budget-aware planning, store visit
 mode, the recommender that turns household context into suggested quests and activities,
