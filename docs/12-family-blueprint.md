@@ -4,6 +4,10 @@ This is the product authority for the DeckSprout app and the website's app page.
 docs (02-product, 06-gtm, 08-feature-plugins, 11-validation) disagree on audience, stages or
 price, this document wins.
 
+`docs/13-hobby-ecosystem.md` (adopted 2026-11-30) extends this one with configurable profiles,
+quests, a points ledger, rewards and the Collector Academy. It wins where the two differ; this
+document remains the authority on architecture, child stages, the six shared systems and brand.
+
 **Vision.** DeckSprout helps parents understand, guide and take part in their children's
 trading-card hobby, while giving children a fun place to discover, collect, learn and play.
 

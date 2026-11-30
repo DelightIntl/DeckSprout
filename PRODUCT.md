@@ -4,7 +4,9 @@
 
 Derived from the user's own briefs in this project's planning conversation (2026-11-27), not
 from an inferred interview. On 2026-11-28 the owner adopted the family blueprint
-(`docs/12-family-blueprint.md`), which wins wherever this file or `docs/02-product.md` disagree.
+(`docs/12-family-blueprint.md`), and on 2026-11-30 the hobby ecosystem brief
+(`docs/13-hobby-ecosystem.md`), which extends it. Both win wherever this file or
+`docs/02-product.md` disagree, 13 over 12.
 The native app lives in `../DeckSproutApp`.
 
 ## Platform
