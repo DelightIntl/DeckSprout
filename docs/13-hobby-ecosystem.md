@@ -101,10 +101,20 @@ knows nothing about condition is met correctly in both:
 `identification` · `rarity` · `condition` · `authenticity` · `fair-trading` · `budgeting` ·
 `organisation` · `play` · `history`
 
+**Built 2026-11-30**, as five of those: *reading a card*, *rarity*, *playing*, *where cards come
+from* and *trading fairly* — fourteen levels, thirty topics, questions generated from the child's
+own cards. Those five are the ones the data already supports. `condition` waits on the condition
+field, `authenticity` and `budgeting` are content-only trees still to write, and `organisation`
+is folded into trading's "looking after them" for now rather than shipped thin.
+
 Mastery is tracked per topic within a tree, not as a count of games played, and is refreshed by
 spaced repetition: a topic answered correctly twice, a week apart, is mastered until it decays.
-The existing `activity_events` table already records every answer with its skill and whether it
-was correct — mastery is derived from it, so there is history to build on from day one.
+Strength rises only when a topic is *due*, so answering the same question four times in one
+sitting moves nothing; a wrong answer drops a level and brings the topic straight back. A level
+opens when the one before it is known, which is strength 2 — right twice, days apart.
+
+`activity_events` keeps the history; `skill_mastery` keeps the conclusion, because a screen
+should not have to re-read a year of rows to say whether a child understands rarity symbols.
 
 Lessons and questions keep being generated from real printed card data
 (`src/lib/activities.ts`), now including the household's own cards, the current expansions and
@@ -257,10 +267,14 @@ The `role` column exists and per-profile permissions already live in `ProfileSet
 onboarding still assumes a parent with children, so §2's "an adult collector must be able to use
 DeckSprout alone" is a routing and onboarding change still to make.
 
-**P1 — the Academy and family intelligence.** Skill trees and mastery derived from
-`activity_events`; Rarity Explorer, Evolution Challenge and Collection Historian, which need no
-new data; cross-profile duplicate and wishlist matching in `parent/(tabs)/collection.tsx`;
-collection-aware physical quests; card notes.
+**P1 — the Academy and family intelligence.** The Academy is built (2026-11-30):
+`supabase/migrations/20261130140000_academy_v1.sql`, `src/lib/academy.ts`, `kid/academy.tsx`,
+the quiz screen running a level of a tree, and each child's mastery on their page in Parent
+View. The rarity, evolution and history material that Rarity Explorer, Evolution Challenge and
+Collection Historian were for arrives as topics inside trees rather than as separate games.
+
+Still P1: cross-profile duplicate and wishlist matching in `parent/(tabs)/collection.tsx`,
+collection-aware physical quests, and card notes.
 
 **P2 — context.** Release matching against each profile, budget-aware planning, store visit
 mode, the recommender that turns household context into suggested quests and activities,
