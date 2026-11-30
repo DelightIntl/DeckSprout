@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { markJoined } from "@/lib/engagement";
+import { Sprout } from "./Brand";
 
 /**
  * The family list, asked one question at a time.
@@ -407,11 +408,8 @@ export function JoinFlow({
 
       {step === "done" && (
         <div key="done" className="step-in mx-auto max-w-[480px] text-center" aria-live="polite">
-          <span className="sticker mx-auto h-12 w-12 rounded-full">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-              <path d="M4 13l5 5L20 6" />
-            </svg>
-          </span>
+          {/* Sprout celebrates the one moment that deserves it. */}
+          <Sprout pose="celebrate" width={112} className="mx-auto" />
           <h3
             ref={headingRef}
             tabIndex={-1}

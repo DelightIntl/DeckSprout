@@ -24,6 +24,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/* The brand card behind every share: the logo on cream, built by scripts/build-brand-assets.py. */
+const OG = { url: "/og.png", width: 1200, height: 630, alt: `${site.name} — ${site.tagline}` };
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -31,14 +34,26 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: site.description,
+  applicationName: site.name,
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  appleWebApp: { title: site.name },
   openGraph: {
     type: "website",
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
     url: site.url,
+    images: [OG],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: [OG] },
   robots: { index: true, follow: true },
 };
 

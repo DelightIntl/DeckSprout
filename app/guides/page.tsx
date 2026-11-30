@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CLUSTERS, PATH, SHELF, guidesIn, isLive, SHOW_SCHEDULED, type ClusterId } from "@/lib/guides";
+import { Sprout } from "@/components/site/Brand";
 import { RealCard } from "@/components/site/RealCard";
 import type { CardId } from "@/lib/cards";
 import { STEP_LOOK } from "@/lib/steps";
@@ -15,13 +16,18 @@ export const metadata: Metadata = {
 export default function GuidesIndex() {
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8 pb-6 sm:px-6 md:pt-12 lg:px-8">
-      <h1 className="max-w-[16ch] text-[clamp(2.4rem,6.4vw,4.2rem)] leading-[0.98] font-semibold">
-        The path, one step at a time
-      </h1>
-      <p className="mt-5 max-w-[52ch] text-[1.12rem] leading-relaxed text-ink-soft">
-        Written for a grown-up who doesn&rsquo;t play yet. Start at step 1, or jump to wherever your
-        family is today.
-      </p>
+      <div className="flex items-start gap-5 sm:gap-8">
+        <div className="min-w-0">
+          <h1 className="max-w-[16ch] text-[clamp(2.4rem,6.4vw,4.2rem)] leading-[0.98] font-semibold">
+            The path, one step at a time
+          </h1>
+          <p className="mt-5 max-w-[52ch] text-[1.12rem] leading-relaxed text-ink-soft">
+            Written for a grown-up who doesn&rsquo;t play yet. Start at step 1, or jump to wherever your
+            family is today.
+          </p>
+        </div>
+        <Sprout pose="reading" width={133} priority className="hidden shrink-0 md:block" />
+      </div>
 
       {/* Jump bar */}
       <nav aria-label="Steps" className="-mx-4 mt-8 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 no-scrollbar">

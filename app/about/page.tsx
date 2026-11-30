@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { Sprout } from "@/components/site/Brand";
 import { AppDownload } from "@/components/site/AppDownload";
 
 export const metadata: Metadata = {
@@ -12,9 +13,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="font-display text-[clamp(2rem,4.5vw,3rem)] leading-tight font-semibold">
-        About this
-      </h1>
+      <div className="flex items-center gap-4">
+        <Sprout pose="reading" width={90} priority className="shrink-0" />
+        <h1 className="font-display text-[clamp(2rem,4.5vw,3rem)] leading-tight font-semibold">
+          About this
+        </h1>
+      </div>
 
       <div className="prose-sprout mt-8">
         <p>

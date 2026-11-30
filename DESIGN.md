@@ -313,3 +313,62 @@ The site now leads with the free DeckSprout app, and borrows the app's own desig
 - **Real screenshots only.** iPhone and iPad shots from the app live in `public/app/` (webp, status bar cropped on iPad) and sit in plain frames (`Phone`, `Tablet` in Device.tsx). No drawn mock-ups, no store or device brand marks.
 - **Rooms and patterns from the app.** Sections take the app's room washes (`bg-room-explorer`, `bg-room-collector`, …) with the matching quiet pattern (`pattern-leaves`, `pattern-dots`, `pattern-stars`, `pattern-stars-night`), drawn in the room's deep tone at about 8% opacity. Kids' content uses Explorer green, parent content Collector blue, the closing panel the app's warm night (`bg-night-guided`).
 - **Copy matches the app.** Children add cards only by scanning and sort them into binders; parents get the Parent hub (what they love, where to start, gift ideas, birthdays, prices, guides). Never describe browsing a catalogue or hearting cards in the kids' space.
+
+## The brand kit and Sprout (2026-11-29)
+
+The logo, the app icon and Sprout — the green mascot — come from the brand kit. The kit itself
+(`brand-kit/DeckSprout_Brand_Kit_Final`, with the frame sequences beside it) is the source of
+truth, is about 390 MB, and is **not** committed or deployed. `scripts/build-brand-assets.py`
+cuts it down to what the site and the app actually load:
+
+| Shipped | What |
+| --- | --- |
+| `public/brand/logo*.webp`, `wordmark*.webp`, `mascot.webp` | the marks |
+| `public/brand/sprout/<pose>.webp` | 11 full-body poses, still |
+| `public/brand/head/<mood>.webp` | 8 head stickers, still |
+| `public/brand/card/` | the kit's four element cards and badges |
+| `public/favicon.ico`, `apple-touch-icon.png`, `android-chrome-*`, `maskable-*`, `og.png` | icons and the share card |
+| `lib/brand-art.json` | each file's trimmed pixel size |
+| `../DeckSproutApp/assets/` | the same set for the app, plus the app icon, splash and Android foreground |
+
+Re-run it after regenerating the kit: `python3 scripts/build-brand-assets.py` (needs Pillow).
+
+**Rules**
+
+- **Use `components/site/Brand.tsx`**, never a raw `<img>` at a brand file. It carries the alt
+  text, the trimmed size (so nothing shifts as the art loads) and the dark variants.
+- **No transparent margin is baked in**, so a width is the art's own width. Sprout is drawn
+  small — about the size of a card beside the thing it reacts to — and never becomes a hero
+  illustration surrounded by empty space.
+- **Sprout and the heads share one canvas per family.** Each mood is measured on its own, the
+  canvas is sized to hold the largest, and every mood is stood on it centred with its feet on
+  the bottom edge. So one width always gives one height, the character never changes size
+  between moods, and a position means the same thing whatever Sprout is doing. The canvas
+  follows the character's ink rather than its alpha, so `celebrate`'s confetti does not define
+  it; every mood fills 83–97% of the box. The body canvas is about 0.63 wide to 1 tall, the
+  heads about 0.86. `lib/brand-art.json` records the canvas under `frame`; `Brand.tsx` reads it from
+  there. The logos are trimmed to themselves, since they never swap for one another.
+- **Sprout reacts to the page it is on.** `wave` welcomes, `excited` is a card scanned,
+  `reading` is a guide, `thinking` is the hub working something out, `sad` is a 404 or nothing
+  found, `celebrate` is the one moment that earns it (the list signup's thank-you).
+- **Sprout is decorative.** The art is `aria-hidden` unless `labelled` is passed; the words
+  beside it carry the meaning. Real card art stays the loudest thing on any screen.
+- **The site uses stills only.** The kit also has a looping version of every pose, and the app
+  bundles all of them, but one loop is roughly 400 KB — nothing on a device that downloaded it
+  once, real money over a parent's mobile data for a decoration on a page. `build-brand-assets.py`
+  therefore writes the animations to the app and only the stills here. Keep it that way: if a
+  page ever needs movement, it should come from CSS on the still, not from a second asset.
+- **Dark panels take the `-dark` lettering**, where "Deck" reads cream instead of forest green.
+  The ink footer and the night download panel use it.
+- Orange stays the action colour. The kit's own orange (`#F7891F`) and the site's sticker
+  orange (`#FF7E1B`) are near-identical; the site keeps its token, the art keeps the kit's.
+
+## The main nav (2026-11-29)
+
+Three places and one button: **The path**, **Together**, **The app**, then "Get the family
+app". The five topic hubs used to sit in the bar as five more links, which read as a list of
+topics rather than a way around the site; they now live behind the "Together" menu
+(`components/site/NavMenu.tsx`), which is what they all are. The menu is DeckSprout's own, not
+a browser `<select>`: it opens on hover with a pointer and on click or Enter from the keyboard,
+and closes on Escape, on a click outside, and on every route change. The phone sheet
+(`MobileMenu`) shows the same links with "Together" and "Tools" as headings.

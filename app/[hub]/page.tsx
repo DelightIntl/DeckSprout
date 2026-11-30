@@ -10,6 +10,7 @@ import { Checklist } from "@/components/site/Checklist";
 import { GamePicker } from "@/components/site/GamePicker";
 import { Videos } from "@/components/site/Video";
 import { AppDownload } from "@/components/site/AppDownload";
+import { Sprout } from "@/components/site/Brand";
 import { OfficialLink } from "@/components/site/OfficialLink";
 
 export const dynamicParams = false;
@@ -62,8 +63,10 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
               ))}
             </ul>
           </div>
-          <div className="mx-auto w-full max-w-[340px]">
+          <div className="relative mx-auto w-full max-w-[340px]">
             <CardFan cards={h.hero} size="lg" />
+            {/* Sprout waits beside the fan, at the size of one of the cards. */}
+            <Sprout pose="idle" width="29%" className="pointer-events-none absolute bottom-[-4%] left-[-8%] max-w-[117px] drop-shadow-[0_10px_16px_rgb(43_45_37_/_0.16)]" />
           </div>
         </div>
       </header>

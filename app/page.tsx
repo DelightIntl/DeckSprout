@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Sprout } from "@/components/site/Brand";
 import { RealCard } from "@/components/site/RealCard";
 import { CardTour } from "@/components/site/CardTour";
 import { AppDownload } from "@/components/site/AppDownload";
@@ -116,6 +117,8 @@ export default function Home() {
               tablet={{ src: "/app/ipad-hub.webp", alt: "The Parent hub on iPad: switch player, a birthday reminder, help tiles and what each child loves" }}
               phone={{ src: "/app/iphone-kidhome.webp", alt: "A child’s home on iPhone: My binders, Scan cards and Play" }}
             />
+            {/* Sprout stands beside the devices and waves you in. */}
+            <Sprout pose="wave" width="19%" priority className="pointer-events-none absolute bottom-[-1%] left-[-1%] z-[2] max-w-[128px] drop-shadow-[0_10px_16px_rgb(43_45_37_/_0.16)]" />
           </div>
         </div>
       </section>
@@ -123,8 +126,9 @@ export default function Home() {
       {/* ── For kids ───────────────────────────────────────── */}
       <section id="inside" className="pattern-leaves scroll-mt-20 bg-room-explorer">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1fr_1.05fr] md:py-16 lg:px-8">
-          <div className="order-2 mx-auto w-full max-w-[330px] md:order-1">
+          <div className="relative order-2 mx-auto w-full max-w-[330px] md:order-1">
             <Phone src="/app/iphone-binder.webp" alt="A full binder page on iPhone: nine cards in their pockets and a to-sort tray below" />
+            <Sprout pose="excited" width="35%" className="pointer-events-none absolute right-[-15%] bottom-[-2%] max-w-[138px] drop-shadow-[0_10px_16px_rgb(43_45_37_/_0.16)]" />
           </div>
           <div className="order-1 md:order-2">
             <p className="text-xs font-bold tracking-[0.14em] text-[#2f6b2b] uppercase sm:text-sm">For kids</p>
@@ -142,8 +146,9 @@ export default function Home() {
             <h2 className="mt-2 max-w-[17ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">A Parent hub that gets to know each child</h2>
             <Ticks items={PARENTS} color="#2a6fd1" />
           </div>
-          <div className="mx-auto w-full max-w-[520px]">
+          <div className="relative mx-auto w-full max-w-[520px]">
             <Tablet src="/app/ipad-loves.webp" alt="What Leo loves: his favourite Pokémon ranked with reasons, his types and what he enjoys" />
+            <Sprout pose="thinking" width="24%" className="pointer-events-none absolute bottom-[-3%] left-[-8%] max-w-[130px] drop-shadow-[0_10px_16px_rgb(43_45_37_/_0.16)]" />
           </div>
         </div>
       </section>
@@ -178,9 +183,12 @@ export default function Home() {
       {/* ── Try it: read a card ─────────────────────────────── */}
       <section className="bg-sage-soft">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-12 lg:px-8">
-          <h2 className="mx-auto max-w-none text-center font-sans text-[clamp(1.7rem,3.8vw,2.7rem)] leading-[1.08] font-bold tracking-tight text-sticker-deep">
-            Read their first card with them
-          </h2>
+          <div className="flex items-center justify-center gap-3 sm:gap-5">
+            <Sprout pose="reading" width={85} className="hidden shrink-0 sm:block" />
+            <h2 className="max-w-none text-center font-sans text-[clamp(1.7rem,3.8vw,2.7rem)] leading-[1.08] font-bold tracking-tight text-sticker-deep">
+              Read their first card with them
+            </h2>
+          </div>
           <p className="mx-auto mt-5 hidden max-w-[52ch] text-center text-[1.08rem] leading-relaxed text-ink-soft sm:block">
             Tap through a real card. Each step explains it to you, then gives you one line to say to
             your child.

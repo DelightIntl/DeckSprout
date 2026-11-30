@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Sprout, SproutHead } from "@/components/site/Brand";
 import { JoinBlock } from "@/components/site/JoinBlock";
 import { AppDownload } from "@/components/site/AppDownload";
 import { StoreButtons } from "@/components/site/AppCta";
@@ -129,6 +130,7 @@ export default function AppPage() {
               tablet={{ src: "/app/ipad-home.webp", alt: "Ava’s home on iPad: her binders, scan cards, a challenge, the deck builder and trade check" }}
               phone={{ src: "/app/iphone-who.webp", alt: "Who’s playing? A profile for every child and one for the parent" }}
             />
+            <Sprout pose="wave" width="19%" priority className="pointer-events-none absolute bottom-[-1%] left-[-1%] z-[2] max-w-[128px] drop-shadow-[0_10px_16px_rgb(43_45_37_/_0.16)]" />
           </div>
         </div>
       </section>
@@ -160,7 +162,10 @@ export default function AppPage() {
       <section className="bg-surface-warm">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="max-w-[18ch] text-[clamp(2rem,4.6vw,3.1rem)] leading-[1] font-semibold">It grows with your child</h2>
+            <h2 className="flex max-w-[22ch] items-center gap-4 text-[clamp(2rem,4.6vw,3.1rem)] leading-[1] font-semibold">
+              <Sprout pose="idea" width={74} className="hidden shrink-0 sm:block" />
+              It grows with your child
+            </h2>
             <p className="max-w-[42ch] text-[1.05rem] leading-relaxed text-ink-soft">
               Age sets the screen: reading level, button size, independence. Experience sets the depth, so a ten-year-old beginner never meets deck
               jargon, and a ten-year-old player skips the basics.
@@ -270,7 +275,10 @@ export default function AppPage() {
             </div>
             <div className="flex flex-col rounded-[24px] bg-surface p-6 shadow-[var(--shadow-card)] ring-2 ring-sticker sm:p-7">
               <span className="flex items-center justify-between">
-                <span className="text-lg font-semibold wd-condensed">DeckSprout Family</span>
+                <span className="flex items-center gap-2 text-lg font-semibold wd-condensed">
+                  <SproutHead mood="love" size={37} />
+                  DeckSprout Family
+                </span>
                 <span className="sticker rounded-full px-3 py-1 text-xs">Every child</span>
               </span>
               <span className="mt-1 text-[2.4rem] leading-none font-semibold wd-condensed">

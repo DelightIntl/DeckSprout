@@ -31,3 +31,7 @@ coverage/
 
 # design review captures
 .impeccable/review/
+
+# brand kit: the ~390 MB source art for scripts/build-brand-assets.py.
+# Only the derived files in public/brand, public/*.png and the app assets are committed.
+brand-kit/

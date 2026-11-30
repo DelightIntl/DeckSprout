@@ -1,4 +1,5 @@
 import { StoreButtons } from "./AppCta";
+import { Sprout } from "./Brand";
 import { Phone } from "./Device";
 import { site } from "@/lib/site";
 
@@ -23,7 +24,10 @@ export function AppDownload({ title = "Get the DeckSprout family app", shot = "/
           <p className="mt-2 max-w-[44ch] leading-relaxed text-[#eadbcd]">Every guide is in the app too, alongside a hub that learns what your child loves.</p>
           <StoreButtons tone="dark" className="mt-5" placement="download-compact" />
         </div>
-        <Phone src={shot} alt={alt} className="hidden w-[130px] shrink-0 rotate-[4deg] sm:block" />
+        <div className="relative hidden w-[130px] shrink-0 sm:block">
+          <Phone src={shot} alt={alt} className="rotate-[4deg]" />
+          <Sprout pose="card-reveal" width="53%" className="pointer-events-none absolute bottom-[-2%] left-[-30%]" />
+        </div>
       </section>
     );
   }
@@ -47,6 +51,8 @@ export function AppDownload({ title = "Get the DeckSprout family app", shot = "/
         <div className="relative mt-10 flex justify-center md:mt-0" aria-hidden="false">
           <span aria-hidden="true" className="absolute top-[12%] left-1/2 h-[70%] w-[80%] -translate-x-1/2 rounded-full bg-sticker/25 blur-3xl" />
           <Phone src={shot} alt={alt} className="relative w-[58%] max-w-[250px] rotate-[3deg] md:w-[72%]" />
+          {/* Sprout hands the phone over. */}
+          <Sprout pose="card-reveal" width="31%" className="pointer-events-none absolute bottom-[-2%] left-[2%] max-w-[138px] md:left-[-4%]" />
         </div>
       </div>
     </section>
