@@ -115,10 +115,13 @@ is unreliable, and a scan taken with no signal must still be a real local row.
   `#f5cac3`, muted teal `#84a59d`, light coral `#f28482`. One palette, two energies: parent
   surfaces restrained, Kid Mode saturated.
 - Must carry "Fan-made tool. Not affiliated with The Pokémon Company or Nintendo."
-- Pricing (2026-11-28): Free, and **DeckSprout Family at $5.99/month or $49.99/year** per
-  family, every child included, no lifetime plan at launch. Child safety, parent controls and
-  trading education are never paywalled. Shown on the website's /app page only, never in guides.
-  Test $3.99 / $5.99 / $7.99 with real purchases and 60-day retention.
+- Pricing (2026-11-30, raised from $5.99/$49.99): Free, and **DeckSprout Family at $8.99/month
+  or $89.99/year** per family, every child included, no lifetime plan at launch. The comparison
+  that sets the price is a per-collector tracker at roughly $8/month: two children collecting is
+  two of those, so one family subscription is the cheaper answer for the household. Child
+  safety, parent controls and trading education are never paywalled. Shown on the website's
+  /app page only, never in guides. Test $6.99 / $8.99 / $11.99 with real purchases and 60-day
+  retention, watching two-child households separately.
 - Voice to the parent: plain, calm, specific, never alarmist. To the child: warm, short,
   celebratory, never condescending. No streaks, no guilt, no urgency, ever.
 

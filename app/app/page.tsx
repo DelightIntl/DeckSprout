@@ -97,7 +97,7 @@ const NEVER = [
 ];
 
 const BASIC = ["Card scanning and binders", "A profile for every child, and for you", "The Parent hub and “Where do we start?”", "Parent controls and family rules", "Every guide, including safety and trading"];
-const FAMILY = ["Everything in the Parent App", "Full card explanations", "Gift finder", "Collection-aware suggestions", "Release planning", "Every family activity"];
+const FAMILY = ["Everything in the Parent App", "Set completion for every child", "What the collection is worth, tracked daily", "Full card explanations", "Gift finder and release planning", "Collection-aware suggestions", "Every family activity"];
 
 function Tick({ color = "var(--color-step-4)" }: { color?: string }) {
   return (
@@ -282,9 +282,19 @@ export default function AppPage() {
                 <span className="sticker rounded-full px-3 py-1 text-xs">Every child</span>
               </span>
               <span className="mt-1 text-[2.4rem] leading-none font-semibold wd-condensed">
-                $5.99<span className="text-base font-bold text-ink-muted"> / month</span>
+                $8.99<span className="text-base font-bold text-ink-muted"> / month</span>
               </span>
-              <span className="mt-1 text-sm text-ink-muted">or $49.99 a year, about $4.17 a month</span>
+              <span className="mt-1 text-sm text-ink-muted">or $89.99 a year, about $7.50 a month</span>
+              {/*
+                * The comparison that makes the price make sense. Collection trackers are priced
+                * per collector, so a family with two children buys the thing twice. One
+                * subscription covering every child in the house is the whole point of Family,
+                * and saying so here is clearer than any feature in the list below.
+                */}
+              <span className="mt-3 rounded-[14px] bg-sage-soft px-3 py-2 text-sm leading-relaxed text-ink-soft">
+                Collection trackers charge per collector. Two children means paying twice. This
+                is one subscription, however many children you have.
+              </span>
               <ul className="mt-5 space-y-2">
                 {FAMILY.map((f) => (
                   <li key={f} className="flex gap-2 leading-snug">
