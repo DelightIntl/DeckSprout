@@ -28,6 +28,11 @@ Fill `.env.local` from `.env.example` as you go. Nothing here needs code first.
    - Access only ever through signed URLs generated server-side.
 5. **Database**: leave RLS **on** for every table — the migrations add the policies. No
    extensions needed (ULIDs are generated client-side, and scheduling is trigger.dev's job).
+   The schema's history lives in the app repo as plain SQL, one file per change, applied oldest
+   first: `../DeckSproutApp/supabase/migrations/`. **`../DeckSproutApp/supabase/README.md` is
+   the guide** — what each file adds, which have run against the live project, how to apply the
+   rest through the SQL Editor or `psql`, and the two failures worth recognising. Every file is
+   safe to run twice, so when in doubt, run the lot.
 6. **One decision I need from you:** confirm Supabase Auth for the parent session. The Kid Mode
    scoped session is our own signed cookie either way (architecture §3), so this only affects
    the parent sign-in. I have assumed yes.
