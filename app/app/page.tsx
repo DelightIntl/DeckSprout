@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "The DeckSprout family app",
   description:
-    "The family app for the Pokémon card hobby. Children scan the cards they own and sort them into binders; parents get a hub that learns what each child loves, with starter boxes, gift ideas and plain-English guides.",
+    "The family collecting companion. Children learn maths, reading, budgeting and fair trading through the cards they own, earn their goals with homework and jobs, and spend more time with real cards than screens.",
   alternates: { canonical: "/app" },
 };
 
@@ -20,14 +20,14 @@ const PILLARS = [
   {
     who: "For children",
     line: "Scan, sort, play and make it theirs.",
-    items: ["Scan the cards they really own, nothing else", "Named binders with nine-pocket pages they arrange", "Games and decks at their level, in their own colours", "A road of levels to climb in the Collector Academy"],
+    items: ["Scan the cards they really own, nothing else", "Named binders with nine-pocket pages they arrange", "Games and decks at their level, in their own colours", "A road of levels to climb in the Collector Academy", "Every game ends with a challenge for their real cards"],
     bg: "var(--color-room-explorer)",
     dot: "var(--color-step-4)",
   },
   {
     who: "For parents",
     line: "A hub that gets to know each child.",
-    items: ["What they love, explained and correctable", "The right first box, and gift ideas within budget", "Birthday nudges, prices and plain-English guides", "Quests you set and approve, paid in points you price"],
+    items: ["What they love, explained and correctable", "The right first box, and gift ideas within budget", "A monthly hobby budget, wishlists and approximate prices", "Homework, jobs and quests you set, paid in points you price"],
     bg: "var(--color-room-collector)",
     dot: "var(--color-step-3)",
   },
@@ -84,7 +84,9 @@ const CONNECTED = [
   { title: "Where do we start?", body: "Four questions about your child, then one clear first box, an optional second and a first week of things to do. Ready decks beat a booster-pack lottery." },
   { title: "Gift ideas", body: "Cards of the Pokémon they love that they don’t own yet, priced and within your budget, plus the set they’re closest to finishing." },
   { title: "Birthdays", body: "Add a month and day, never a year. A few weeks before, the hub nudges you and quietly asks a few more questions. Nothing is ever mentioned to your child." },
-  { title: "Prices", body: "What each child’s collection is worth today and their most valuable cards, from TCGplayer market prices. Never shown to children unless you allow it from age nine." },
+  { title: "Homework, jobs and quests", body: "A weekly quest board for each child: homework before screens, a job at home, an Academy lesson and a challenge with their real cards. You approve, they earn points towards rewards you choose." },
+  { title: "Card time, not screen time", body: "A few minutes in the app, then the real work happens at the table: sorting, counting, trading, teaching you. Set a daily time limit and every session ends by pointing off the screen." },
+  { title: "Approximate prices, dated", body: "Which cards to keep safe at home, and what the wishlist costs next to your monthly budget. No portfolio, no price alerts, and never shown to children unless you allow it from age nine." },
   { title: "Guides for parents", body: "Pokémon in five minutes, fair trades, mystery boxes and live breaks, and how to keep it a healthy hobby: collect, play, remember." },
 ];
 
@@ -93,11 +95,12 @@ const NEVER = [
   "Nothing hidden: what the app learns about a child is first-party, visible to you, correctable and clearable",
   "No prices for young children, and none at all unless you switch them on",
   "No ads, no marketplace, no streaks or rare-card chases",
+  "No investment tracking, price alerts or games built to keep them scrolling",
   "No child data sold, shared or used to train AI",
 ];
 
 const BASIC = ["Card scanning and binders", "A profile for every child, and for you", "The Parent hub and “Where do we start?”", "Parent controls and family rules", "Every guide, including safety and trading"];
-const FAMILY = ["Everything in the Parent App", "Set completion for every child", "What the collection is worth, tracked daily", "Full card explanations", "Gift finder and release planning", "Collection-aware suggestions", "Every family activity"];
+const FAMILY = ["Everything in the Parent App", "Set completion for every child", "Weekly quest board: homework, jobs and off-screen challenges", "Full card explanations", "Gift finder, store visits and release planning", "Collection-aware suggestions", "Every family activity"];
 
 function Tick({ color = "var(--color-step-4)" }: { color?: string }) {
   return (
@@ -117,11 +120,11 @@ export default function AppPage() {
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-sticker-deep sm:text-sm">The DeckSprout family app</p>
             <h1 className="text-[clamp(2.4rem,7vw,4.4rem)] leading-[1.02] font-semibold">{site.positioning}</h1>
             <p className="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-soft sm:text-lg lg:mx-0">
-              Children scan the cards they own, sort them into binders and play at their level. You get a Parent hub that learns what each child loves,
-              so you know what to buy, what to gift and how to help, without becoming an expert first.
+              Children learn maths, reading, budgeting and fair trading through the cards they already own, and earn their goals with homework and jobs
+              at home. A few minutes in the app, then real cards at the table. You get a Parent hub that keeps the hobby within your budget.
             </p>
             <StoreButtons placement="hero" className="mt-7 justify-center lg:justify-start" />
-            <p className="mt-4 text-sm text-ink-muted">One family account. iPhone, iPad and Android.</p>
+            <p className="mt-4 text-sm text-ink-muted">Collect. Learn. Grow. One family account, iPhone, iPad and Android.</p>
           </div>
           <div className="relative mx-auto w-full max-w-[600px]">
             <span aria-hidden="true" className="absolute inset-[10%] rounded-full bg-step-3/20 blur-3xl" />

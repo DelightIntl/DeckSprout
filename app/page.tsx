@@ -41,15 +41,33 @@ const MOMENTS: Array<{ title: string; body: string; href: string; card: CardId; 
   },
 ];
 
+/* Collect. Learn. Grow. — what parents pay for, in the site's own step colours. */
+const GROW = [
+  { t: "Learning in every card", b: "Maths in every attack, reading on every card, budgeting, card care and fair trades, at their level in the Collector Academy.", bg: "var(--color-step-3-soft)", dot: "var(--color-step-3)", tag: "Learn" },
+  { t: "Homework and jobs that count", b: "A weekly quest board: homework before screens, a job at home, a lesson and a card challenge. You approve, they earn goals you choose.", bg: "var(--color-step-6-soft)", dot: "var(--color-step-6)", tag: "Responsibility" },
+  { t: "More card time, less screen time", b: "Short sessions that end at the table. Set a daily limit, and when it runs out the app hands them something to do with their real cards.", bg: "var(--color-step-4-soft)", dot: "var(--color-step-4)", tag: "Card time" },
+  { t: "A hobby within your budget", b: "One monthly number, approved wishlists and rewards they earn. Approximate prices for keeping special cards safe, never a portfolio to watch.", bg: "var(--color-step-1-soft)", dot: "var(--color-step-1)", tag: "Budget" },
+];
+
+/* A typical adventure (illustrative): a few minutes on the screen, most of it off. */
+const ADVENTURE = [
+  { t: "Pick this week’s quest", m: 1, where: "In the app", b: "Their board offers a challenge, a job at home and something to do together." },
+  { t: "Learn one idea", m: 3, where: "In the app", b: "A short Collector Academy lesson: weakness, rarity or a fair trade." },
+  { t: "Do it with real cards", m: 20, where: "At the table", b: "Build a binder page, climb the HP ladder or practise a trade with you." },
+  { t: "Show a grown-up", m: 5, where: "Together", b: "They explain what they did. You approve the quest and the points land." },
+];
+
 const KIDS = [
   { t: "Scan the cards they own", b: "A photo of a real card adds it. No catalogue to scroll, so their binder only holds what’s on their table." },
   { t: "Sort binders page by page", b: "Named binders with nine pockets a page. Drag a card into place, swap two, or take one out, just like the real thing." },
+  { t: "Quests that leave the screen", b: "Homework, jobs and card challenges on a weekly board. Every game round ends with something to do with their real cards." },
   { t: "Make it theirs", b: "Their favourite Pokémon as a picture, their own colour and a background pattern. The app grows with them from under 6 to 16." },
 ];
 
 const PARENTS = [
   { t: "What they love", b: "Favourite Pokémon, types and what they enjoy, learned from their binder and the odd one-tap question. Always explained, always yours to correct." },
   { t: "Where do we start?", b: "Four questions, then one clear first box, an optional second and a first week of things to do. No booster-pack lottery." },
+  { t: "Quests, rewards and a budget", b: "Set homework and jobs, approve them in a tap and decide what points are worth. One monthly hobby budget keeps every wish in proportion." },
   { t: "Gift ideas and birthdays", b: "Ideas built on what they love, within your budget. Add a birthday and the hub nudges you a few weeks before." },
   { t: "Plain-English guides", b: "Pokémon in five minutes, fair trades, mystery boxes and packs, and a healthy hobby: collect, play, remember." },
 ];
@@ -95,18 +113,18 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-10 pb-14 sm:px-6 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:px-8 lg:pt-16 lg:pb-20">
           <div className="min-w-0 text-center lg:text-left">
             <p className="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-xs font-bold tracking-[0.08em] text-sticker-deep uppercase shadow-[var(--shadow-card)] sm:text-sm">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-step-4" /> The family app
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-step-4" /> The family collecting companion
             </p>
             <h1 className="mt-5 text-[clamp(2.5rem,7vw,4.6rem)] leading-[0.98] font-semibold">
               The family app for the Pokémon card hobby
             </h1>
             <p className="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-soft sm:text-lg lg:mx-0">
-              Your child scans the cards they own and sorts them into binders, page by page. You get a hub that learns what they love, with the right
-              first box, gift ideas and plain-English help. No Pokémon knowledge needed.
+              Turn their Pokémon cards into learning, homework done and jobs that count. A few minutes in the app, then real cards at the table. You get
+              a hub that learns what they love and keeps the hobby within your budget. No Pokémon knowledge needed.
             </p>
             <StoreButtons placement="hero" className="mt-7 justify-center lg:justify-start" />
             <p className="mt-4 text-sm text-ink-muted">
-              iPhone, iPad and Android. No ads, no chat.{" "}
+              iPhone, iPad and Android. No ads, no chat, no endless games.{" "}
               <a href="#inside" className="font-bold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">See inside</a>
             </p>
           </div>
@@ -120,6 +138,63 @@ export default function Home() {
             {/* Sprout stands beside the devices and waves you in. */}
             <Sprout pose="wave" width="19%" priority className="pointer-events-none absolute bottom-[-1%] left-[-1%] z-[2] max-w-[128px] drop-shadow-[0_10px_16px_rgb(43_45_37_/_0.16)]" />
           </div>
+        </div>
+      </section>
+
+      {/* ── Collect. Learn. Grow. ──────────────────────────── */}
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-16 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="max-w-[18ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">Collect. Learn. Grow.</h2>
+          <p className="max-w-[44ch] text-[1.05rem] leading-relaxed text-ink-soft">
+            Pokémon is why they&rsquo;re interested. Learning, responsibility, time away from screens and a hobby you share are why it&rsquo;s worth it.
+          </p>
+        </div>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {GROW.map((g) => (
+            <li key={g.t} className="flex flex-col rounded-[24px] p-6 ring-1 ring-ink/5" style={{ background: g.bg }}>
+              <span className="flex items-center gap-2 text-sm font-bold">
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: g.dot }} />
+                {g.tag}
+              </span>
+              <span className="mt-3 text-[1.4rem] leading-[1.1] font-semibold wd-condensed">{g.t}</span>
+              <span className="mt-2 leading-relaxed text-ink-soft">{g.b}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ── A typical adventure: 4 minutes on screen, 25 off ── */}
+      <section className="pattern-dots bg-room-together">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-16 lg:px-8">
+          <p className="text-xs font-bold tracking-[0.14em] text-sticker-deep uppercase sm:text-sm">More card time, less screen time</p>
+          <h2 className="mt-2 max-w-[20ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">Four minutes on the screen. Twenty-five at the table.</h2>
+          <p className="mt-4 max-w-[54ch] text-[1.08rem] leading-relaxed text-ink-soft">
+            The app is the guide, not the game. Every quest, lesson and round ends by sending your child back to the cards they already own.
+          </p>
+          {/* The split, drawn to scale: the screen is the small part. */}
+          <div className="mt-8 flex h-4 w-full overflow-hidden rounded-full ring-1 ring-ink/5" role="img" aria-label="About 4 minutes in the app and 25 minutes away from the screen">
+            <span style={{ width: `${(4 / 29) * 100}%`, background: "var(--color-step-3)" }} />
+            <span style={{ width: `${(25 / 29) * 100}%`, background: "var(--color-step-4)" }} />
+          </div>
+          <div className="mt-2 flex justify-between text-sm font-bold text-ink-soft">
+            <span>4 min in the app</span>
+            <span>25 min off the screen</span>
+          </div>
+          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {ADVENTURE.map((a, i) => (
+              <li key={a.t} className="flex flex-col rounded-[22px] bg-surface p-5 shadow-[var(--shadow-card)] ring-1 ring-ink/5">
+                <span className="flex items-center justify-between">
+                  <span className="sticker h-8 w-8 rounded-full text-sm">{i + 1}</span>
+                  <span className="text-xs font-bold" style={{ color: a.where === "In the app" ? "var(--color-step-3)" : "#2f6b2b" }}>
+                    {a.where} · {a.m} min
+                  </span>
+                </span>
+                <span className="mt-3 text-[1.25rem] leading-tight font-semibold wd-condensed">{a.t}</span>
+                <span className="mt-1 text-[0.95rem] leading-snug text-ink-soft">{a.b}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 text-xs text-ink-muted">An example adventure. Times vary by child and activity.</p>
         </div>
       </section>
 

@@ -155,7 +155,7 @@ what makes $8.99 the cheaper answer for the household rather than the dearer one
 | Deck Doctor and collection-aware alternatives | — | ✓ |
 | Personalised release planning | — | ✓ |
 | Family quests | Limited | ✓ |
-| Price history and daily collection value | — | ✓ |
+| ~~Price history and daily collection value~~ retired 2026-12-02 (docs/14); prices are approximate and dated | — | — |
 | Set completion and checklists | Limited | ✓ |
 
 Never paywall child safety, parent permissions or essential trading education. Test $6.99 /
