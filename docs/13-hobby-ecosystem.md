@@ -304,11 +304,8 @@ request, so cost does not scale with use.
 
 Four places needed a decision rather than a transcription.
 
-**Price — the brief's $69.99 a year is superseded.** It stays **$8.99/month or $89.99/year**
-(2026-11-30, already on the website and in 12 §7). The argument is per-family rather than
-per-collector, and the annual figure was set against that; $69.99 would undercut the monthly
-price by more than the yearly commitment is worth. The test ladder remains $6.99 / $8.99 /
-$11.99 with real purchases and 60-day retention.
+**Price — superseded on 2026-12-02.** Now **$5.99/month or $59.99/year** per family (12 §7,
+docs/14). The test ladder is $4.99 / $5.99 / $7.99 with real purchases and 60-day retention.
 
 **Audience order — adopted as written.** Collector parents first, then returning collectors, then
 parents learning alongside their children. This reorders `docs/06-gtm.md`, where the beginner

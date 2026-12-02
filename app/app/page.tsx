@@ -285,9 +285,9 @@ export default function AppPage() {
                 <span className="sticker rounded-full px-3 py-1 text-xs">Every child</span>
               </span>
               <span className="mt-1 text-[2.4rem] leading-none font-semibold wd-condensed">
-                $8.99<span className="text-base font-bold text-ink-muted"> / month</span>
+                $5.99<span className="text-base font-bold text-ink-muted"> / month</span>
               </span>
-              <span className="mt-1 text-sm text-ink-muted">or $89.99 a year, about $7.50 a month</span>
+              <span className="mt-1 text-sm text-ink-muted">or $59.99 a year, about $5 a month</span>
               {/*
                 * The comparison that makes the price make sense. Collection trackers are priced
                 * per collector, so a family with two children buys the thing twice. One

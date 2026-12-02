@@ -60,8 +60,8 @@ illustrative example, labelled as such.
 
 ## 4. Open decisions (owner)
 
-1. **Yearly price.** The brief says $69.99/yr; 12 §7 says $89.99/yr (decided 2026-11-30). The
-   site still shows $89.99. The app shows nothing for sale during early access.
+1. ~~Yearly price~~ **Decided 2026-12-02: $5.99/month or $59.99/year** per family, on the site's
+   /app page. The app shows nothing for sale during early access.
 2. **The Family tier list in 12 §7** still names "Price history and daily collection value";
    that feature is retired, so the paid tier's depth is now quests, Academy depth, gift finder,
    release and store-visit planning.

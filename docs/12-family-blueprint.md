@@ -131,7 +131,7 @@ Deterministic engine first; AI explains verified records, never invents legality
 
 ## 7. Pricing
 
-**DeckSprout Family: $8.99/month or $89.99/year** (about $7.50/month), one subscription per
+**DeckSprout Family: $5.99/month or $59.99/year** (about $5/month; set 2026-12-02), one subscription per
 family, every child included. No lifetime plan at launch.
 
 Priced against what a family actually pays today, not against a single-collector app. The
@@ -141,9 +141,9 @@ product, and the price reflects what it replaces rather than undercutting a tool
 different problem. The free tier still has to be genuinely useful on its own — scanning,
 binders, profiles, every guide — because the paid tier is for depth, never for access.
 
-Raised from $5.99/$49.99 (2026-11-30) once set completion and daily collection-value tracking
-landed: those are the two features collectors pay for elsewhere, and the per-family framing is
-what makes $8.99 the cheaper answer for the household rather than the dearer one.
+History: $5.99/$49.99, raised to $8.99/$89.99 on 2026-11-30 for daily collection-value tracking,
+then set to $5.99/$59.99 on 2026-12-02 when the direction became the family collecting companion
+(docs/14) and value tracking was retired. Below one per-collector tracker, for the whole house.
 
 | | Free | Family |
 | --- | --- | --- |
@@ -158,8 +158,8 @@ what makes $8.99 the cheaper answer for the household rather than the dearer one
 | ~~Price history and daily collection value~~ retired 2026-12-02 (docs/14); prices are approximate and dated | — | — |
 | Set completion and checklists | Limited | ✓ |
 
-Never paywall child safety, parent permissions or essential trading education. Test $6.99 /
-$8.99 / $11.99 with real purchases and 60-day retention, not survey answers — and watch the
+Never paywall child safety, parent permissions or essential trading education. Test $4.99 /
+$5.99 / $7.99 with real purchases and 60-day retention, not survey answers — and watch the
 two-child household separately, since that is the case the price is built around.
 
 ## 8. Measures
