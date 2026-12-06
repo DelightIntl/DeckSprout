@@ -146,7 +146,7 @@ export function EarlyAccessForm({ angle, price }: { angle: Angle; price: PriceId
           )}
           <div className="flex items-center gap-1.5" aria-label={`Question ${index + 1} of ${order.length}`}>
             {order.map((s, i) => (
-              <span key={s} className={`h-1.5 rounded-full transition-all duration-300 ${i <= index ? "w-6 bg-sticker" : "w-3 bg-rule"}`} />
+              <span key={s} className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${i <= index ? "w-6 bg-sticker" : "w-3 bg-rule"}`} />
             ))}
           </div>
         </div>
@@ -273,7 +273,7 @@ export function EarlyAccessForm({ angle, price }: { angle: Angle; price: PriceId
             </div>
           </div>
 
-          <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl bg-sticker-soft/70 p-4 text-[1.02rem] leading-snug font-bold text-ink">
+          <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl bg-sticker-soft/70 p-4 text-[1.02rem] leading-snug font-semibold text-ink">
             <input
               type="checkbox"
               checked={trial}

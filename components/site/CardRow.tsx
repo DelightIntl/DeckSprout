@@ -53,7 +53,7 @@ export function CardRow({
             </div>
             <div className="flex flex-col gap-0.5 text-[0.8rem] leading-snug">
               {notes[i] ? (
-                <span className="text-[0.7rem] font-bold tracking-wide text-honey-deep uppercase">
+                <span className="text-xs font-semibold text-honey-deep">
                   {notes[i]}
                 </span>
               ) : null}

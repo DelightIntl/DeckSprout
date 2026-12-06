@@ -3,7 +3,7 @@ import { Sprout } from "@/components/site/Brand";
 import { RealCard } from "@/components/site/RealCard";
 import { CardTour } from "@/components/site/CardTour";
 import { AppDownload } from "@/components/site/AppDownload";
-import { StoreButtons } from "@/components/site/AppCta";
+import { HeroActions } from "@/components/site/AppCta";
 import { DevicePair, Phone, Tablet } from "@/components/site/Device";
 import { CLUSTERS, PATH, guidesIn, type ClusterId } from "@/lib/guides";
 import type { CardId } from "@/lib/cards";
@@ -112,24 +112,22 @@ export default function Home() {
       <section className="pattern-stars relative overflow-hidden bg-gradient-to-b from-sticker-soft/70 to-ground">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-10 pb-14 sm:px-6 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:px-8 lg:pt-16 lg:pb-20">
           <div className="min-w-0 text-center lg:text-left">
-            <p className="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-xs font-bold tracking-[0.08em] text-sticker-deep uppercase shadow-[var(--shadow-card)] sm:text-sm">
+            <p className="inline-flex items-center gap-2 text-sm font-semibold text-sticker-deep">
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-step-4" /> The family collecting companion
             </p>
             <h1 className="mt-5 text-[clamp(2.5rem,7vw,4.6rem)] leading-[0.98] font-semibold">
               The family app for the Pokémon card hobby
             </h1>
             <p className="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-soft sm:text-lg lg:mx-0">
-              Turn their Pokémon cards into learning, homework done and jobs that count. A few minutes in the app, then real cards at the table. You get
-              a hub that learns what they love and keeps the hobby within your budget. No Pokémon knowledge needed.
+              Their Pokémon cards become learning, homework done and jobs that count: a few minutes in the app, then real cards at the table. You get a free
+              parent hub that keeps the hobby within your budget, with no Pokémon knowledge needed.
             </p>
-            <StoreButtons placement="hero" className="mt-7 justify-center lg:justify-start" />
+            <HeroActions className="mt-7 justify-center lg:justify-start" />
             <p className="mt-4 text-sm text-ink-muted">
-              iPhone, iPad and Android. No ads, no chat, no endless games.{" "}
-              <a href="#inside" className="font-bold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">See inside</a>
+              iPhone, iPad and Android. No ads, no chat, no endless games.
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-[600px]">
-            <span aria-hidden="true" className="absolute inset-[8%] rounded-full bg-step-4/25 blur-3xl" />
             <DevicePair
               priority
               tablet={{ src: "/app/ipad-hub.webp", alt: "The Parent hub on iPad: switch player, a birthday reminder, help tiles and what each child loves" }}
@@ -152,7 +150,7 @@ export default function Home() {
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {GROW.map((g) => (
             <li key={g.t} className="flex flex-col rounded-[24px] p-6 ring-1 ring-ink/5" style={{ background: g.bg }}>
-              <span className="flex items-center gap-2 text-sm font-bold">
+              <span className="flex items-center gap-2 text-sm font-semibold">
                 <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: g.dot }} />
                 {g.tag}
               </span>
@@ -166,7 +164,7 @@ export default function Home() {
       {/* ── A typical adventure: 4 minutes on screen, 25 off ── */}
       <section className="pattern-dots bg-room-together">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-16 lg:px-8">
-          <p className="text-xs font-bold tracking-[0.14em] text-sticker-deep uppercase sm:text-sm">More card time, less screen time</p>
+          <p className="text-sm font-semibold text-sticker-deep">More card time, less screen time</p>
           <h2 className="mt-2 max-w-[20ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">Four minutes on the screen. Twenty-five at the table.</h2>
           <p className="mt-4 max-w-[54ch] text-[1.08rem] leading-relaxed text-ink-soft">
             The app is the guide, not the game. Every quest, lesson and round ends by sending your child back to the cards they already own.
@@ -176,7 +174,7 @@ export default function Home() {
             <span style={{ width: `${(4 / 29) * 100}%`, background: "var(--color-step-3)" }} />
             <span style={{ width: `${(25 / 29) * 100}%`, background: "var(--color-step-4)" }} />
           </div>
-          <div className="mt-2 flex justify-between text-sm font-bold text-ink-soft">
+          <div className="mt-2 flex justify-between text-sm font-semibold text-ink-soft">
             <span>4 min in the app</span>
             <span>25 min off the screen</span>
           </div>
@@ -185,7 +183,7 @@ export default function Home() {
               <li key={a.t} className="flex flex-col rounded-[22px] bg-surface p-5 shadow-[var(--shadow-card)] ring-1 ring-ink/5">
                 <span className="flex items-center justify-between">
                   <span className="sticker h-8 w-8 rounded-full text-sm">{i + 1}</span>
-                  <span className="text-xs font-bold" style={{ color: a.where === "In the app" ? "var(--color-step-3)" : "#2f6b2b" }}>
+                  <span className="text-xs font-semibold" style={{ color: a.where === "In the app" ? "var(--color-step-3)" : "#2f6b2b" }}>
                     {a.where} · {a.m} min
                   </span>
                 </span>
@@ -206,7 +204,7 @@ export default function Home() {
             <Sprout pose="excited" width="35%" className="pointer-events-none absolute right-[-15%] bottom-[-2%] max-w-[138px] drop-shadow-[0_10px_16px_rgb(43_45_37_/_0.16)]" />
           </div>
           <div className="order-1 md:order-2">
-            <p className="text-xs font-bold tracking-[0.14em] text-[#2f6b2b] uppercase sm:text-sm">For kids</p>
+            <p className="text-sm font-semibold text-[#2f6b2b]">For kids</p>
             <h2 className="mt-2 max-w-[16ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">Their real cards, in binders they arrange</h2>
             <Ticks items={KIDS} color="#3f9a46" />
           </div>
@@ -217,7 +215,7 @@ export default function Home() {
       <section className="pattern-dots bg-room-collector">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.05fr_1fr] md:py-16 lg:px-8">
           <div>
-            <p className="text-xs font-bold tracking-[0.14em] text-[#1f5bb3] uppercase sm:text-sm">For parents</p>
+            <p className="text-sm font-semibold text-[#1f5bb3]">For parents</p>
             <h2 className="mt-2 max-w-[17ch] text-[clamp(2rem,4.6vw,3.2rem)] leading-[1] font-semibold">A Parent hub that gets to know each child</h2>
             <Ticks items={PARENTS} color="#2a6fd1" />
           </div>
@@ -245,7 +243,7 @@ export default function Home() {
                 <li key={r.name} className="overflow-hidden rounded-[20px] shadow-[var(--shadow-card)] ring-1 ring-ink/5" style={{ background: r.soft }}>
                   <span className="flex items-baseline justify-between px-4 py-2.5" style={{ background: r.bg, color: r.fg }}>
                     <span className="text-[1.15rem] font-semibold wd-condensed">{r.name}</span>
-                    <span className="text-xs font-bold">{r.ages}</span>
+                    <span className="text-xs font-semibold">{r.ages}</span>
                   </span>
                   <span className="block px-4 py-3 text-[0.92rem] leading-snug text-ink-soft">{r.line}</span>
                 </li>
@@ -260,7 +258,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-12 lg:px-8">
           <div className="flex items-center justify-center gap-3 sm:gap-5">
             <Sprout pose="reading" width={85} className="hidden shrink-0 sm:block" />
-            <h2 className="max-w-none text-center font-sans text-[clamp(1.7rem,3.8vw,2.7rem)] leading-[1.08] font-bold tracking-tight text-sticker-deep">
+            <h2 className="max-w-none text-center font-sans text-[clamp(1.7rem,3.8vw,2.7rem)] leading-[1.08] font-semibold tracking-tight text-sticker-deep">
               Read their first card with them
             </h2>
           </div>
@@ -300,22 +298,22 @@ export default function Home() {
                 >
                   <span className="flex items-center gap-2.5">
                     <span
-                      className="flex h-9 w-9 items-center justify-center rounded-full text-base font-bold wd-condensed"
+                      className="flex h-9 w-9 items-center justify-center rounded-full text-base font-semibold wd-condensed"
                       style={{ background: look.bg, color: look.fg }}
                     >
                       {c.step}
                     </span>
-                    <span className="text-sm font-bold text-ink-soft">{c.label}</span>
+                    <span className="text-sm font-semibold text-ink-soft">{c.label}</span>
                   </span>
                   <span className="mt-4 text-[1.6rem] leading-[1.05] font-semibold wd-condensed">{c.title}</span>
                   <span className="mt-2 text-[0.95rem] leading-snug text-ink-soft">{c.blurb}</span>
-                  <span className="mt-auto pt-4 text-sm font-bold text-ink">
+                  <span className="mt-auto pt-4 text-sm font-semibold text-ink">
                     {n} {n === 1 ? "guide" : "guides"}
                     <span aria-hidden="true" className="ml-1 inline-block transition-transform group-hover:translate-x-1">→</span>
                   </span>
                   {/* The step's card rises out of the tile's corner and floats */}
                   <span
-                    className="pointer-events-none absolute right-[-3%] bottom-[-22%] w-[36%] max-w-[170px] rotate-[9deg] transition-transform duration-500 ease-[var(--ease-case)] group-hover:-translate-y-4 group-hover:rotate-[3deg]"
+                    className="pointer-events-none absolute right-[-3%] bottom-[-22%] w-[36%] max-w-[170px] rotate-[9deg] transition-transform duration-500 ease-[var(--ease-case)] group-hover:-translate-y-1"
                     aria-hidden="true"
                   >
                     <span className="peek-card block" style={{ "--d": `${PATH.indexOf(id) * 90}ms` } as React.CSSProperties}>
@@ -360,7 +358,7 @@ export default function Home() {
                       {m.title}
                     </span>
                     <span className="mt-2 block leading-relaxed text-[#d9d3c8]">{m.body}</span>
-                    <span className="mt-3 inline-block text-sm font-bold text-sticker-mid group-hover:underline">
+                    <span className="mt-3 inline-block text-sm font-semibold text-sticker-mid group-hover:underline">
                       Explore →
                     </span>
                   </span>
@@ -396,7 +394,7 @@ export default function Home() {
                   <img src={l.img} alt={`${l.name} box`} width={300} height={300} loading="lazy" className="h-[85%] w-auto object-contain drop-shadow-[0_8px_12px_rgb(43_45_37_/_0.22)]" />
                 </span>
                 <span className="flex flex-1 flex-col p-3.5 sm:p-4">
-                  <span className="text-xs font-bold text-sticker-deep">{l.age}</span>
+                  <span className="text-xs font-semibold text-sticker-deep">{l.age}</span>
                   <span className="mt-0.5 text-[1.1rem] leading-tight font-semibold wd-condensed sm:text-[1.2rem]">{l.name}</span>
                   <span className="mt-1 text-[0.88rem] leading-snug text-ink-soft">{l.what}</span>
                 </span>

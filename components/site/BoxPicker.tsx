@@ -61,7 +61,7 @@ export function BoxPicker() {
     <div className="not-prose my-8 overflow-hidden rounded-[28px] bg-step-2-soft p-5 shadow-[var(--shadow-card)] sm:p-7">
       <p className="text-[1.5rem] leading-tight font-semibold text-ink wd-condensed">Find your box in two taps</p>
 
-      <p className="mt-4 text-sm font-bold text-ink-soft">1. How old is your child?</p>
+      <p className="mt-4 text-sm font-semibold text-ink-soft">1. How old is your child?</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {AGES.map((a) => (
           <button key={a.v} type="button" aria-pressed={age === a.v} onClick={() => setAge(a.v)} className="chip">
@@ -70,7 +70,7 @@ export function BoxPicker() {
         ))}
       </div>
 
-      <p className="mt-4 text-sm font-bold text-ink-soft">2. Where are you with the game?</p>
+      <p className="mt-4 text-sm font-semibold text-ink-soft">2. Where are you with the game?</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {WHERE.map((w) => (
           <button
@@ -90,7 +90,7 @@ export function BoxPicker() {
           {/* eslint-disable-next-line @next/next/no-img-element -- official packshot */}
           <img src={result.image} alt={`${result.name} box`} width={300} height={300} className="mx-auto h-36 w-auto object-contain drop-shadow-[0_10px_14px_rgb(43_45_37_/_0.22)]" />
           <div>
-            <p className="text-sm font-bold text-sticker-deep">Start with</p>
+            <p className="text-sm font-semibold text-sticker-deep">Start with</p>
             <p className="text-[1.45rem] leading-tight font-semibold text-ink wd-condensed">{result.name}</p>
             <p className="mt-1.5 leading-relaxed text-ink-soft">{result.why}</p>
             <a

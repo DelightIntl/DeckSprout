@@ -30,12 +30,12 @@ export function Checklist({ id, title, items, accent }: { id: string; title: str
     <section className="rounded-[28px] bg-surface p-5 shadow-[var(--shadow-card)] ring-1 ring-ink/5 sm:p-7">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-[1.5rem] leading-tight font-semibold text-ink sm:text-[1.75rem]">{title}</h2>
-        <span className="tnum text-sm font-bold text-ink-soft">
+        <span className="tnum text-sm font-semibold text-ink-soft">
           {count} of {items.length}
         </span>
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-sunk" aria-hidden="true">
-        <span className="block h-full rounded-full transition-all duration-500" style={{ width: `${(count / items.length) * 100}%`, background: accent }} />
+        <span className="block h-full rounded-full transition-[width] duration-500" style={{ width: `${(count / items.length) * 100}%`, background: accent }} />
       </div>
       <ul className="mt-4 flex flex-col gap-2">
         {items.map((t, n) => (
@@ -57,7 +57,7 @@ export function Checklist({ id, title, items, accent }: { id: string; title: str
           </li>
         ))}
       </ul>
-      {all ? <p className="step-in mt-4 rounded-2xl bg-sticker-soft px-4 py-3 font-bold text-ink">All set. Have a brilliant time!</p> : null}
+      {all ? <p className="step-in mt-4 rounded-2xl bg-sticker-soft px-4 py-3 font-semibold text-ink">All set. Have a brilliant time!</p> : null}
     </section>
   );
 }

@@ -48,7 +48,7 @@ export function StoreButtons({ tone = "light", className = "", placement = "page
     tone === "dark"
       ? "bg-surface text-ink hover:bg-sticker"
       : "bg-ink text-surface hover:bg-[#3a3d33]";
-  const btn = `inline-flex min-h-12 items-center gap-2.5 rounded-full px-5 text-[0.98rem] font-bold shadow-[var(--shadow-card)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 ${cls}`;
+  const btn = `inline-flex min-h-12 items-center gap-2.5 rounded-full px-5 text-[0.98rem] font-semibold shadow-[var(--shadow-card)] transition-colors duration-200 ${cls}`;
   const ios = site.appStore || "/app#download";
   const android = site.playStore || "/app#download";
   return (
@@ -68,10 +68,30 @@ export function StoreButtons({ tone = "light", className = "", placement = "page
         </span>
       </Link>
       {site.appStore && site.playStore ? null : (
-        <button type="button" onClick={click("join_waitlist", "any", false)} className={`text-[0.95rem] font-bold underline underline-offset-4 ${tone === "dark" ? "text-surface decoration-surface/40 hover:decoration-surface" : "text-ink decoration-ink/30 hover:decoration-ink"}`}>
+        <button type="button" onClick={click("join_waitlist", "any", false)} className={`text-[0.95rem] font-semibold underline underline-offset-4 ${tone === "dark" ? "text-surface decoration-surface/40 hover:decoration-surface" : "text-ink decoration-ink/30 hover:decoration-ink"}`}>
           Join the waitlist
         </button>
       )}
+    </div>
+  );
+}
+
+/**
+ * A hero's actions: one primary and one secondary. Before launch both store buttons would only
+ * say "Coming soon", so the hero asks for the waitlist instead and links to a look inside. Once
+ * either store is live, the store buttons take over.
+ */
+export function HeroActions({ className = "", placement = "hero", inside = "#inside" }: { className?: string; placement?: string; inside?: string }) {
+  const click = useCta(placement);
+  if (site.appStore || site.playStore) return <StoreButtons placement={placement} className={className} />;
+  return (
+    <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${className}`}>
+      <button type="button" className="btn btn-primary btn-lg" onClick={click("join_waitlist", "any", false)}>
+        Join the waitlist
+      </button>
+      <a href={inside} className="text-[0.95rem] font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink">
+        See inside
+      </a>
     </div>
   );
 }

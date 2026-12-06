@@ -5,7 +5,7 @@ export function Rich({ text }: { text: string }) {
     <>
       {parts.map((p, i) =>
         p.startsWith("**") && p.endsWith("**") ? (
-          <b key={i} className="font-bold text-ink">
+          <b key={i} className="font-semibold text-ink">
             {p.slice(2, -2)}
           </b>
         ) : (

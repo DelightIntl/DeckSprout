@@ -19,7 +19,7 @@ function Spark() {
 export function Callout({ title, body }: { title: string; body: string; source?: string; feature?: string }) {
   return (
     <aside className="not-prose my-10 rounded-[20px] bg-ink p-5 text-surface sm:p-6">
-      <p className="flex items-center gap-2 text-[0.8rem] font-bold text-sticker-mid">
+      <p className="flex items-center gap-2 text-[0.8rem] font-semibold text-sticker-mid">
         <Spark />
         Try this together
       </p>
@@ -35,7 +35,7 @@ export function Step({ n, title, children }: { n: string | number; title: string
     <div className="not-prose my-4 flex gap-4">
       <span className="sticker h-9 w-9 shrink-0 rounded-full text-lg">{n}</span>
       <div className="min-w-0 pt-1">
-        <p className="text-lg leading-snug font-bold text-ink">{title}</p>
+        <p className="text-lg leading-snug font-semibold text-ink">{title}</p>
         {children ? <div className="mt-1 leading-relaxed text-ink-soft [&_strong]:text-ink">{children}</div> : null}
       </div>
     </div>
@@ -84,7 +84,7 @@ export function Official({
         ) : null}
         <div className="p-5 sm:p-6">
           {level ? (
-            <span className="inline-block rounded-full px-3 py-1 text-xs font-bold" style={{ background: t.bg, color: t.fg }}>
+            <span className="inline-block rounded-full px-3 py-1 text-xs font-semibold" style={{ background: t.bg, color: t.fg }}>
               {level}
             </span>
           ) : null}
@@ -94,14 +94,14 @@ export function Official({
               <div className="flex gap-2.5">
                 <dt className="sr-only">Best for</dt>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-sage)" strokeWidth="2.2" className="mt-0.5 shrink-0" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
-                <dd className="text-ink"><strong className="font-bold">Best for:</strong> {who}</dd>
+                <dd className="text-ink"><strong className="font-semibold">Best for:</strong> {who}</dd>
               </div>
             ) : null}
             {inside ? (
               <div className="flex gap-2.5">
                 <dt className="sr-only">In the box</dt>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-sage)" strokeWidth="2.2" className="mt-0.5 shrink-0" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4Z" /><path d="M3 7v10l9 4 9-4V7" /></svg>
-                <dd className="text-ink"><strong className="font-bold">In the box:</strong> {inside}</dd>
+                <dd className="text-ink"><strong className="font-semibold">In the box:</strong> {inside}</dd>
               </div>
             ) : null}
           </dl>
@@ -141,7 +141,7 @@ export function Game({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule bg-surface-warm px-5 py-4">
         <h3 className="text-2xl leading-none font-semibold text-ink wd-condensed">{name}</h3>
         <span
-          className={`rounded-full px-3 py-1 text-xs font-bold ${
+          className={`rounded-full px-3 py-1 text-xs font-semibold ${
             official ? "bg-ink text-surface" : "bg-sage-soft text-ink-soft"
           }`}
         >
@@ -157,12 +157,12 @@ export function Game({
         ].map(([k, v]) => (
           <div key={k} className="bg-surface px-4 py-3">
             <dt className="text-xs font-semibold text-ink-muted">{k}</dt>
-            <dd className="mt-0.5 text-[0.95rem] leading-snug font-bold text-ink">{v}</dd>
+            <dd className="mt-0.5 text-[0.95rem] leading-snug font-semibold text-ink">{v}</dd>
           </div>
         ))}
       </dl>
       {children ? (
-        <div className="px-5 py-4 leading-relaxed text-ink-soft [&_li+li]:mt-1.5 [&_li::marker]:font-bold [&_li::marker]:text-sticker-deep [&_ol]:list-decimal [&_ol]:pl-5 [&_p+p]:mt-2 [&_p+ol]:mt-2 [&_ol+p]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_strong]:text-ink">
+        <div className="px-5 py-4 leading-relaxed text-ink-soft [&_li+li]:mt-1.5 [&_li::marker]:font-semibold [&_li::marker]:text-sticker-deep [&_ol]:list-decimal [&_ol]:pl-5 [&_p+p]:mt-2 [&_p+ol]:mt-2 [&_ol+p]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_strong]:text-ink">
           {children}
         </div>
       ) : null}
@@ -178,7 +178,7 @@ export function Note({ children }: { children: ReactNode }) {
         <circle cx="12" cy="12" r="9" />
         <path d="M12 8v5M12 16.5v.5" />
       </svg>
-      <div className="[&_strong]:font-bold">{children}</div>
+      <div className="[&_strong]:font-semibold">{children}</div>
     </div>
   );
 }

@@ -55,7 +55,7 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
             </span>
             <h1 className="mt-4 max-w-[16ch] text-[clamp(2.2rem,6vw,3.8rem)] leading-[1.02] font-semibold">{h.title}</h1>
             <p className="mt-4 max-w-[52ch] text-[1.1rem] leading-relaxed text-ink-soft">{h.intro}</p>
-            <ul className="mt-5 flex flex-wrap gap-2 text-[0.85rem] font-bold">
+            <ul className="mt-5 flex flex-wrap gap-2 text-[0.85rem] font-semibold">
               {h.chips.map((c) => (
                 <li key={c} className="rounded-full bg-surface px-3 py-1.5 text-ink">
                   {c}
@@ -104,11 +104,11 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
                 <li key={g.slug}>
                   <Link
                     href={`/guides/${g.slug}`}
-                    className="flex h-full flex-col rounded-[22px] bg-surface p-5 shadow-[var(--shadow-card)] ring-1 ring-ink/5 transition-transform hover:-translate-y-0.5"
+                    className="flex h-full flex-col rounded-[22px] bg-surface p-5 shadow-[var(--shadow-card)] ring-1 ring-ink/5 transition-shadow hover:ring-ink/15"
                   >
-                    <span className="text-[1.15rem] leading-snug font-bold text-ink">{g.question}</span>
+                    <span className="text-[1.15rem] leading-snug font-semibold text-ink">{g.question}</span>
                     <span className="mt-2 line-clamp-3 text-[0.95rem] leading-snug text-ink-soft">{g.description}</span>
-                    <span className="mt-auto pt-3 text-sm font-bold text-ink">{g.readingMinutes} min read →</span>
+                    <span className="mt-auto pt-3 text-sm font-semibold text-ink">{g.readingMinutes} min read →</span>
                   </Link>
                 </li>
               ))}
@@ -124,7 +124,7 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
               {h.resources.map((r) => (
                 <li key={r.href}>
                   <OfficialLink href={r.href} className="flex h-full flex-col rounded-[20px] bg-[#363930] p-4 transition-colors hover:bg-[#3e4237]">
-                    <span className="flex items-center gap-1.5 font-bold text-sticker-mid">
+                    <span className="flex items-center gap-1.5 font-semibold text-sticker-mid">
                       {r.label}
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
                         <path d="M7 17 17 7M9 7h8v8" />
@@ -149,7 +149,7 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
               <li key={o.slug}>
                 <Link
                   href={`/${o.slug}`}
-                  className="inline-flex min-h-11 items-center rounded-full px-4 font-bold text-ink transition-transform hover:-translate-y-0.5"
+                  className="inline-flex min-h-11 items-center rounded-full px-4 font-semibold text-ink transition-[filter] hover:brightness-95"
                   style={{ background: o.soft }}
                 >
                   {o.word}
@@ -169,22 +169,22 @@ function ActivityCard({ a, accent, soft }: { a: Activity; accent: string; soft: 
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
         <h3 className="text-[1.35rem] leading-tight font-semibold text-ink">{a.name}</h3>
         <span
-          className="rounded-full px-2.5 py-1 text-xs font-bold"
+          className="rounded-full px-2.5 py-1 text-xs font-semibold"
           style={a.official ? { background: "var(--color-ink)", color: "#fff" } : { background: soft, color: "var(--color-ink-soft)" }}
         >
           {a.official ? "Official" : "House rules"}
         </span>
       </div>
       <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 px-5 text-[0.88rem]">
-        <div className="flex gap-1"><dt className="text-ink-muted">Ages</dt><dd className="font-bold text-ink">{a.ages}</dd></div>
-        <div className="flex gap-1"><dt className="text-ink-muted">Time</dt><dd className="font-bold text-ink">{a.time}</dd></div>
-        <div className="flex gap-1"><dt className="text-ink-muted">Need</dt><dd className="font-bold text-ink">{a.need}</dd></div>
+        <div className="flex gap-1"><dt className="text-ink-muted">Ages</dt><dd className="font-semibold text-ink">{a.ages}</dd></div>
+        <div className="flex gap-1"><dt className="text-ink-muted">Time</dt><dd className="font-semibold text-ink">{a.time}</dd></div>
+        <div className="flex gap-1"><dt className="text-ink-muted">Need</dt><dd className="font-semibold text-ink">{a.need}</dd></div>
       </dl>
       <ol className="mt-3 flex flex-col gap-2 px-5">
         {a.steps.map((s, n) => (
           <li key={s} className="flex gap-3 text-[0.98rem] leading-snug text-ink-soft">
             <span
-              className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold"
+              className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold"
               style={{ background: accent, color: accent.includes("step-3") || accent.includes("step-5") ? "#fff" : "var(--color-ink)" }}
             >
               {n + 1}

@@ -131,7 +131,7 @@ function GuideList({ id }: { id: ClusterId }) {
             className="group flex items-start gap-4 rounded-[18px] bg-surface p-4 shadow-[0_1px_2px_rgb(43_45_37_/_0.06)] ring-1 ring-ink/5 transition-shadow hover:shadow-[var(--shadow-card)] sm:p-5"
           >
             <span className="min-w-0 flex-1">
-              <span className="block text-[1.2rem] leading-tight font-bold text-ink">{g.question}</span>
+              <span className="block text-[1.2rem] leading-tight font-semibold text-ink">{g.question}</span>
               <span className="mt-1.5 line-clamp-2 block text-[0.95rem] leading-snug text-ink-soft">
                 {g.description}
               </span>

@@ -60,15 +60,14 @@ export default async function EarlyAccessPage({
       <section className="pattern-stars relative overflow-hidden bg-gradient-to-b from-sticker-soft/70 to-ground">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-8 pb-12 sm:px-6 md:pt-12 lg:grid-cols-[1.05fr_1fr] lg:px-8 lg:pt-14">
           <div className="min-w-0 text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full bg-surface/85 px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-sticker-deep ring-1 ring-rule">
-              Coming soon · early access open
+            <span className="inline-flex items-center gap-2 text-sm font-semibold text-sticker-deep">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-step-4" /> {c.eyebrow} · early access open
             </span>
-            <p className="mt-4 text-sm font-bold text-ink-soft">{c.eyebrow}</p>
-            <h1 className="mt-2 text-[clamp(2.3rem,6.6vw,4.2rem)] leading-[1.02] font-semibold">{c.headline}</h1>
+            <h1 className="mt-4 text-[clamp(2.3rem,6.6vw,4.2rem)] leading-[1.02] font-semibold">{c.headline}</h1>
             <p className="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-soft sm:text-lg lg:mx-0">{c.sub}</p>
-            <ul className="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start">
+            <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 lg:justify-start">
               {c.points.map((pt) => (
-                <li key={pt} className="flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-sm font-bold ring-1 ring-rule">
+                <li key={pt} className="flex items-center gap-2 text-sm font-semibold text-ink-soft">
                   <Tick color="var(--color-sticker-deep)" />
                   {pt}
                 </li>
@@ -85,7 +84,6 @@ export default async function EarlyAccessPage({
             <p className="mt-4 text-sm text-ink-muted">Free for parents. Family adds your children, from {p.monthly} a month.</p>
           </div>
           <div className="relative mx-auto w-full max-w-[600px]">
-            <span aria-hidden="true" className="absolute inset-[10%] rounded-full bg-step-3/20 blur-3xl" />
             <DevicePair priority tablet={c.shots.tablet} phone={c.shots.phone} />
             <Sprout pose="wave" width="18%" priority className="pointer-events-none absolute bottom-[-1%] left-[-1%] z-[2] max-w-[120px] drop-shadow-[0_10px_16px_rgb(43_45_37_/_0.16)]" />
           </div>
@@ -98,7 +96,7 @@ export default async function EarlyAccessPage({
         <ol className="mt-8 grid gap-4 md:grid-cols-3">
           {c.how.map((h, i) => (
             <li key={h.title} className="panel p-6">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sticker text-lg font-bold">{i + 1}</span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sticker text-lg font-semibold">{i + 1}</span>
               <span className="mt-4 block text-[1.35rem] leading-[1.1] font-semibold wd-condensed">{h.title}</span>
               <span className="mt-2 block leading-relaxed text-ink-soft">{h.body}</span>
             </li>
@@ -123,7 +121,7 @@ export default async function EarlyAccessPage({
                   <li key={f.title} className="flex gap-2 leading-snug">
                     <Tick />
                     <span>
-                      <span className="font-bold">{f.title}</span>
+                      <span className="font-semibold">{f.title}</span>
                       <span className="block text-[0.95rem] text-ink-soft">{f.body}</span>
                     </span>
                   </li>
@@ -140,7 +138,7 @@ export default async function EarlyAccessPage({
               </span>
               <span className="mt-1 text-[2.4rem] leading-none font-semibold wd-condensed">
                 {p.monthly}
-                <span className="text-base font-bold text-ink-muted"> / month</span>
+                <span className="text-base font-semibold text-ink-muted"> / month</span>
               </span>
               <span className="mt-1 text-sm text-ink-muted">
                 or {p.yearly} a year, {p.yearlyNote}. Everything in the free hub, plus:
@@ -150,7 +148,7 @@ export default async function EarlyAccessPage({
                   <li key={f.title} className="flex gap-2 leading-snug">
                     <Tick color="var(--color-sticker-deep)" />
                     <span>
-                      <span className="font-bold">{f.title}</span>
+                      <span className="font-semibold">{f.title}</span>
                       <span className="block text-[0.95rem] text-ink-soft">{f.body}</span>
                     </span>
                   </li>
@@ -188,7 +186,7 @@ export default async function EarlyAccessPage({
       {/* ── The form ───────────────────────────────────────── */}
       <section id="join" className="scroll-mt-16 px-4 pb-14 sm:px-6 lg:px-8">
         <div className="panel mx-auto max-w-3xl p-6 sm:p-10">
-          <p className="mb-5 text-center text-xs font-bold uppercase tracking-[0.14em] text-sticker-deep">Free early access · a few quick taps</p>
+          <p className="mb-5 text-center text-sm font-semibold text-sticker-deep">Free early access · a few quick taps</p>
           <EarlyAccessForm angle={angle} price={price} />
         </div>
       </section>
@@ -196,7 +194,7 @@ export default async function EarlyAccessPage({
       <div className="mx-auto max-w-3xl px-4 pb-6 text-center sm:px-6">
         <p className="text-sm leading-relaxed text-ink-muted">
           DeckSprout is in development and not yet in the App Store. Screens show the app as it is being built. Want something today?{" "}
-          <Link href="/guides" className="font-bold text-ink underline underline-offset-4">
+          <Link href="/guides" className="font-semibold text-ink underline underline-offset-4">
             The parent guides
           </Link>{" "}
           are free and need no app.

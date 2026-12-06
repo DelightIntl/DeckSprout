@@ -61,7 +61,7 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
                 {/* eslint-disable-next-line @next/next/no-img-element -- local card scan */}
                 <img src={cardImage(compare)} alt={`For comparison: ${compare.name}, ${compare.set} ${compare.number}`} width={245} height={342} className="absolute inset-0 h-full w-full object-cover" />
               </div>
-              <p className="mt-1 rotate-6 text-center text-[0.7rem] font-bold text-sticker-mid">Regular: ~${Math.round(compare.price ?? 0)}</p>
+              <p className="mt-1 rotate-6 text-center text-[0.7rem] font-semibold text-sticker-mid">Regular: ~${Math.round(compare.price ?? 0)}</p>
             </div>
           ) : null}
         </ZoomView>
@@ -69,7 +69,7 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
         {/* The explanation */}
         <div className="flex min-w-0 flex-col p-4 sm:p-7">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-sm font-bold text-sticker-mid">{tour.title}</p>
+            <p className="text-sm font-semibold text-sticker-mid">{tour.title}</p>
             <p className="tnum text-sm font-semibold text-[#bdb6aa]">
               {i + 1} of {total}
             </p>
@@ -77,7 +77,7 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
 
           <div key={i} className="step-in mt-2.5 md:mt-4 md:min-h-[190px]" aria-live="polite">
             {step.tag ? (
-              <span className="mb-2 inline-block rounded-full bg-sticker px-2.5 py-0.5 text-xs font-bold text-ink">
+              <span className="mb-2 inline-block rounded-full bg-sticker px-2.5 py-0.5 text-xs font-semibold text-ink">
                 {step.tag}
               </span>
             ) : null}
@@ -89,7 +89,7 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
                   <path d="M4 5h16v11H9l-5 4V5Z" />
                 </svg>
                 <span>
-                  <span className="font-bold text-sticker-mid">Say to your child: </span>
+                  <span className="font-semibold text-sticker-mid">Say to your child: </span>
                   {step.say}
                 </span>
               </p>
@@ -106,7 +106,7 @@ export function CardTour({ id, compact = false }: { id: string; compact?: boolea
                 aria-selected={n === i}
                 aria-label={`Step ${n + 1}: ${s.title}`}
                 onClick={() => go(n)}
-                className={`flex h-8 min-w-0 items-center justify-center rounded-full text-xs font-bold transition-colors md:min-w-8 md:px-2 ${
+                className={`flex h-8 min-w-0 items-center justify-center rounded-full text-xs font-semibold transition-colors md:min-w-8 md:px-2 ${
                   n === i ? "bg-sticker text-ink" : n < i ? "bg-[#565a49] text-surface" : "bg-[#3e4237] text-[#bdb6aa] hover:bg-[#4a4e42]"
                 }`}
               >
@@ -197,7 +197,7 @@ function ZoomView({
           <img src={cardSrc} alt={alt} width={600} height={825} decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full rounded-[3%] object-cover" />
           <span
             aria-hidden="true"
-            className="absolute rounded-[4px] transition-all duration-700 ease-[var(--ease-case)]"
+            className="absolute rounded-[4px] transition-[left,top,width,height] duration-700 ease-[var(--ease-case)]"
             style={{
               left: `${box.x}%`,
               top: `${box.y}%`,
@@ -226,7 +226,7 @@ function ZoomView({
           <img src={thumbSrc} alt="" width={245} height={342} className="absolute inset-0 h-full w-full object-cover" />
           <span
             key={stepKey}
-            className="absolute rounded-[2px] ring-2 ring-sticker transition-all duration-500"
+            className="absolute rounded-[2px] ring-2 ring-sticker transition-[left,top,width,height] duration-500"
             style={{ left: `${box.x}%`, top: `${box.y}%`, width: `${box.w}%`, height: `${box.h}%`, background: "rgb(255 126 27 / 0.25)" }}
           />
         </div>

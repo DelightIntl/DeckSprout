@@ -37,7 +37,7 @@ function One({ k }: { k: VideoKey }) {
               className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
             />
             <span className="absolute inset-0 flex items-center justify-center">
-              <span className="sticker h-14 w-14 rounded-full transition-transform group-hover:scale-105">
+              <span className="sticker h-14 w-14 rounded-full transition-[filter] group-hover:brightness-95">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M8 5v14l11-7z" />
                 </svg>
@@ -65,7 +65,7 @@ export function Videos({ keys, title = "Watch it first: official videos" }: { ke
           href={VIDEO_SERIES_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm font-bold text-ink underline decoration-step-3 decoration-2 underline-offset-4"
+          className="text-sm font-semibold text-ink underline decoration-step-3 decoration-2 underline-offset-4"
         >
           All 25 on pokemon.com
         </a>

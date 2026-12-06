@@ -188,8 +188,8 @@ export function InterestPrompt({ auto = false }: { auto?: boolean }) {
         </div>
         <div className="p-5 pb-6 sm:p-8">
           {waitlist && !done ? (
-            <p className="mx-auto mb-4 w-fit rounded-full bg-sticker-soft px-3.5 py-1.5 text-xs font-bold tracking-[0.08em] text-sticker-deep uppercase">
-              Coming soon · Join the waitlist
+            <p className="mx-auto mb-4 flex w-fit items-center gap-2 text-sm font-semibold text-sticker-deep">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-step-4" /> Coming soon · join the waitlist
             </p>
           ) : null}
           <JoinFlow

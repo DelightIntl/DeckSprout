@@ -119,8 +119,8 @@ const SCENES: Scene[] = [
         title: <span className="text-[var(--color-step-3)]">The big day</span>,
         body: (
           <>
-            <span className="font-bold text-[var(--color-step-3)]">Eevee</span> is nervous about the{" "}
-            <b>big tournament</b>. <span className="font-bold text-[var(--color-step-3)]">Pikachu ex</span> has a
+            <span className="font-semibold text-[var(--color-step-3)]">Eevee</span> is nervous about the{" "}
+            <b>big tournament</b>. <span className="font-semibold text-[var(--color-step-3)]">Pikachu ex</span> has a
             <b> plan</b> to help. What is it?
           </>
         ),
@@ -199,7 +199,7 @@ export function HeroScene({ children, eyebrow }: { children?: ReactNode; eyebrow
       {/* Left on large screens, top on phones: the headline */}
       <div className="relative text-center lg:text-left">
         {eyebrow ? (
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-sticker-deep sm:text-sm">
+          <p className="mb-3 text-sm font-semibold text-sticker-deep">
             {eyebrow}
           </p>
         ) : null}
@@ -244,12 +244,12 @@ export function HeroScene({ children, eyebrow }: { children?: ReactNode; eyebrow
         >
           <div key={`${active.scene}-${active.prompt}`} className="step-in">
             {p.eyebrow ? (
-              <p className="mb-1 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-ink-muted">
+              <p className="mb-1 text-xs font-semibold text-ink-muted">
                 {p.eyebrow}
               </p>
             ) : null}
             <p className="text-[1.2rem] leading-tight font-semibold text-ink wd-condensed sm:text-[1.3rem]">{p.title}</p>
-            <p className="mx-auto mt-1 max-w-none text-[0.98rem] sm:mt-1.5 sm:max-w-[34ch] sm:text-[1rem] leading-relaxed text-ink-soft [&_b]:font-bold [&_b]:text-ink">
+            <p className="mx-auto mt-1 max-w-none text-[0.98rem] sm:mt-1.5 sm:max-w-[34ch] sm:text-[1rem] leading-relaxed text-ink-soft [&_b]:font-semibold [&_b]:text-ink">
               {p.body}
             </p>
           </div>

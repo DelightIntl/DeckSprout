@@ -80,7 +80,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               {guide.question}
             </h1>
             <p className="mt-4 max-w-[58ch] text-[1.1rem] leading-relaxed text-ink-soft">{guide.description}</p>
-            <ul className="tnum mt-5 flex flex-wrap gap-2 text-[0.85rem] font-bold">
+            <ul className="tnum mt-5 flex flex-wrap gap-2 text-[0.85rem] font-semibold">
               <li className="rounded-full bg-surface px-3 py-1.5 text-ink">{guide.readingMinutes} min read</li>
               {guide.glance.map((g) => (
                 <li key={g} className="rounded-full bg-surface px-3 py-1.5 text-ink">
@@ -105,7 +105,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               {prev ? (
                 <Link href={`/guides/${prev.slug}`} className="panel group p-5 transition-shadow hover:shadow-[var(--shadow-card)]">
                   <span className="text-sm font-semibold text-ink-muted">← Previous</span>
-                  <span className="mt-1 block text-[1.1rem] leading-snug font-bold">{prev.question}</span>
+                  <span className="mt-1 block text-[1.1rem] leading-snug font-semibold">{prev.question}</span>
                 </Link>
               ) : (
                 <span />
@@ -113,11 +113,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               {next ? (
                 <Link
                   href={`/guides/${next.slug}`}
-                  className="group rounded-[20px] p-5 text-right shadow-[var(--shadow-card)] transition-transform hover:-translate-y-0.5"
+                  className="group rounded-[20px] p-5 text-right ring-1 ring-transparent shadow-[var(--shadow-card)] transition-shadow hover:ring-ink/15"
                   style={{ background: STEP_LOOK[next.cluster].soft }}
                 >
                   <span className="text-sm font-semibold text-ink-soft">Next on the path →</span>
-                  <span className="mt-1 block text-[1.1rem] leading-snug font-bold">{next.question}</span>
+                  <span className="mt-1 block text-[1.1rem] leading-snug font-semibold">{next.question}</span>
                 </Link>
               ) : null}
             </nav>
@@ -133,7 +133,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         {/* Side rail: this step's guides (desktop) */}
         <aside className="hidden lg:block">
           <div className="sticky top-24">
-            <p className="text-sm font-bold text-ink-muted">{onPath ? `Step ${c.step}: ${c.title}` : c.title}</p>
+            <p className="text-sm font-semibold text-ink-muted">{onPath ? `Step ${c.step}: ${c.title}` : c.title}</p>
             <ul className="mt-3 flex flex-col gap-1">
               {siblings.map((g) => (
                 <li key={g.slug}>
@@ -141,7 +141,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                     href={`/guides/${g.slug}`}
                     aria-current={g.slug === guide.slug ? "page" : undefined}
                     className={`block rounded-xl px-3 py-2 text-[0.95rem] leading-snug ${
-                      g.slug === guide.slug ? "bg-surface font-bold text-ink shadow-[var(--shadow-card)]" : "text-ink-soft hover:bg-surface"
+                      g.slug === guide.slug ? "bg-surface font-semibold text-ink shadow-[var(--shadow-card)]" : "text-ink-soft hover:bg-surface"
                     }`}
                   >
                     {g.question}
@@ -149,7 +149,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 </li>
               ))}
             </ul>
-            <Link href="/guides" className="mt-4 inline-block text-sm font-bold text-ink underline decoration-sticker decoration-2 underline-offset-4">
+            <Link href="/guides" className="mt-4 inline-block text-sm font-semibold text-ink underline decoration-sticker decoration-2 underline-offset-4">
               See the whole path
             </Link>
           </div>

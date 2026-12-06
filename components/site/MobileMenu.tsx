@@ -51,7 +51,7 @@ export function MobileMenu({ items }: { items: MenuItem[] }) {
             <ul className="flex flex-col">
               {items.map((it) =>
                 "section" in it ? (
-                  <li key={`s-${it.section}`} className="px-4 pt-4 pb-1 text-xs font-bold tracking-[0.1em] text-ink-muted uppercase">
+                  <li key={`s-${it.section}`} className="px-4 pt-4 pb-1 text-sm font-semibold text-ink-muted">
                     {it.section}
                   </li>
                 ) : (

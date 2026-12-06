@@ -117,7 +117,7 @@ export default function AppPage() {
       <section className="pattern-stars relative overflow-hidden bg-gradient-to-b from-sticker-soft/70 to-ground">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-14 sm:px-6 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:px-8 lg:pt-16">
           <div className="min-w-0 text-center lg:text-left">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-sticker-deep sm:text-sm">The DeckSprout family app</p>
+            <p className="mb-3 text-sm font-semibold text-sticker-deep">The DeckSprout family app</p>
             <h1 className="text-[clamp(2.4rem,7vw,4.4rem)] leading-[1.02] font-semibold">{site.positioning}</h1>
             <p className="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-soft sm:text-lg lg:mx-0">
               Children learn maths, reading, budgeting and fair trading through the cards they already own, and earn their goals with homework and jobs
@@ -127,7 +127,6 @@ export default function AppPage() {
             <p className="mt-4 text-sm text-ink-muted">Collect. Learn. Grow. One family account, iPhone, iPad and Android.</p>
           </div>
           <div className="relative mx-auto w-full max-w-[600px]">
-            <span aria-hidden="true" className="absolute inset-[10%] rounded-full bg-step-3/20 blur-3xl" />
             <DevicePair
               priority
               tablet={{ src: "/app/ipad-home.webp", alt: "Ava’s home on iPad: her binders, scan cards, a challenge, the deck builder and trade check" }}
@@ -143,7 +142,7 @@ export default function AppPage() {
         <ul className="grid gap-4 md:grid-cols-3">
           {PILLARS.map((p) => (
             <li key={p.who} className="flex flex-col rounded-[24px] p-6" style={{ background: p.bg }}>
-              <span className="flex items-center gap-2 text-sm font-bold">
+              <span className="flex items-center gap-2 text-sm font-semibold">
                 <span className="h-2.5 w-2.5 rounded-full" style={{ background: p.dot }} />
                 {p.who}
               </span>
@@ -179,7 +178,7 @@ export default function AppPage() {
               <li key={s.name} className="flex flex-col overflow-hidden rounded-[22px] bg-surface shadow-[var(--shadow-card)] ring-1 ring-ink/5">
                 <span className="flex items-baseline justify-between px-5 py-4" style={{ background: s.bg, color: s.fg }}>
                   <span className="text-[1.5rem] font-semibold wd-condensed">{s.name}</span>
-                  <span className="text-sm font-bold">{s.ages}</span>
+                  <span className="text-sm font-semibold">{s.ages}</span>
                 </span>
                 <span className="flex flex-1 flex-col p-5" style={{ background: s.soft }}>
                   <span className="font-semibold">{s.line}</span>
@@ -200,7 +199,7 @@ export default function AppPage() {
         <h2 className="max-w-[20ch] text-[clamp(2rem,4.6vw,3.1rem)] leading-[1] font-semibold">Whether you’ve never played, or you play every week</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           <div className="panel p-6 sm:p-7">
-            <span className="text-sm font-bold text-sticker-deep">New to all this</span>
+            <span className="text-sm font-semibold text-sticker-deep">New to all this</span>
             <p className="mt-2 text-[1.5rem] leading-[1.1] font-semibold wd-condensed">&ldquo;I keep buying cards, but I don&rsquo;t understand what any of them do.&rdquo;</p>
             <p className="mt-3 leading-relaxed text-ink-soft">
               The hub starts with your next small step and plain questions: explain a card, where do we start, gift ideas, learn to play, and what our
@@ -208,7 +207,7 @@ export default function AppPage() {
             </p>
           </div>
           <div className="panel p-6 sm:p-7">
-            <span className="text-sm font-bold text-sticker-deep">Already a player or collector</span>
+            <span className="text-sm font-semibold text-sticker-deep">Already a player or collector</span>
             <p className="mt-2 text-[1.5rem] leading-[1.1] font-semibold wd-condensed">&ldquo;Skip the basics. Show me what my kid&rsquo;s deck is missing.&rdquo;</p>
             <p className="mt-3 leading-relaxed text-ink-soft">
               A Family Collector Hub with counts, deck checks, trade comparison and prices, plus suggestions for your family. Start with one binder or
@@ -285,7 +284,7 @@ export default function AppPage() {
                 <span className="sticker rounded-full px-3 py-1 text-xs">Every child</span>
               </span>
               <span className="mt-1 text-[2.4rem] leading-none font-semibold wd-condensed">
-                $5.99<span className="text-base font-bold text-ink-muted"> / month</span>
+                $5.99<span className="text-base font-semibold text-ink-muted"> / month</span>
               </span>
               <span className="mt-1 text-sm text-ink-muted">or $59.99 a year, about $5 a month</span>
               {/*
@@ -326,7 +325,7 @@ export default function AppPage() {
 
       <div className="mx-auto mt-10 max-w-3xl px-4 text-center sm:px-6">
         <p className="text-sm leading-relaxed text-ink-muted">
-          Prefer to start with the guides? <Link href="/guides" className="font-bold text-ink underline underline-offset-4">The parent path</Link> is open to
+          Prefer to start with the guides? <Link href="/guides" className="font-semibold text-ink underline underline-offset-4">The parent path</Link> is open to
           everyone and needs no app.
         </p>
         <p className="mt-4 text-xs leading-relaxed text-ink-muted">{site.disclaimer}</p>

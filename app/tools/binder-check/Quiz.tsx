@@ -135,7 +135,7 @@ export function Quiz() {
           type="button"
           disabled={!answeredAll}
           onClick={finish}
-          className="mt-10 h-12 rounded-xl bg-honey px-6 font-bold text-ink transition-colors hover:bg-honey-deep disabled:opacity-50"
+          className="mt-10 h-12 rounded-xl bg-honey px-6 font-semibold text-ink transition-colors hover:bg-honey-deep disabled:opacity-50"
         >
           {answeredAll ? "See the result" : "Answer all four"}
         </button>
@@ -155,7 +155,7 @@ export function Quiz() {
             <ul className="mt-6 flex flex-col gap-5">
               {flagged.map((q) => (
                 <li key={q.id} className="border-t border-rule pt-5">
-                  <p className="text-sm font-bold text-ink">{q.q}</p>
+                  <p className="text-sm font-semibold text-ink">{q.q}</p>
                   <p className="mt-1.5 max-w-[60ch] text-sm leading-relaxed text-ink-soft">
                     {q.options[answers[q.id]].note}
                   </p>

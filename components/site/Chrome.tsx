@@ -79,7 +79,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="The path" className="flex flex-col gap-2.5 text-[0.95rem]">
-            <span className="font-bold text-surface">The path</span>
+            <span className="font-semibold text-surface">The path</span>
             {PATH.map((id) => (
               <Link key={id} href={`/guides#${id}`} className="hover:text-surface">
                 {CLUSTERS[id].step}. {CLUSTERS[id].title}
@@ -88,7 +88,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Together" className="flex flex-col gap-2.5 text-[0.95rem]">
-            <span className="font-bold text-surface">Together</span>
+            <span className="font-semibold text-surface">Together</span>
             {HUBS.map((h) => (
               <Link key={h.slug} href={`/${h.slug}`} className="hover:text-surface">
                 {h.word}
@@ -97,7 +97,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="More" className="flex flex-col gap-2.5 text-[0.95rem]">
-            <span className="font-bold text-surface">More</span>
+            <span className="font-semibold text-surface">More</span>
             <Link href="/app" className="hover:text-surface">The family app</Link>
             <Link href="/guides#shelf" className="hover:text-surface">Safety and money</Link>
             <Link href="/tools/binder-check" className="hover:text-surface">Binder check</Link>

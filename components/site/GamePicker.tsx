@@ -41,7 +41,7 @@ export function GamePicker({ games, accent }: { games: Activity[]; accent: strin
   return (
     <section className="rounded-[28px] bg-surface p-5 shadow-[var(--shadow-card)] ring-1 ring-ink/5 sm:p-7">
       <h2 className="text-[1.6rem] leading-tight font-semibold text-ink sm:text-[1.9rem]">Find a game for your table</h2>
-      <p className="mt-4 text-sm font-bold text-ink-soft">Youngest player</p>
+      <p className="mt-4 text-sm font-semibold text-ink-soft">Youngest player</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {AGES.map((a) => (
           <button key={a.v} type="button" aria-pressed={age === a.v} onClick={() => setAge(age === a.v ? null : a.v)} className="chip">
@@ -49,7 +49,7 @@ export function GamePicker({ games, accent }: { games: Activity[]; accent: strin
           </button>
         ))}
       </div>
-      <p className="mt-4 text-sm font-bold text-ink-soft">How many?</p>
+      <p className="mt-4 text-sm font-semibold text-ink-soft">How many?</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {PLAYERS.map((p) => (
           <button key={p.v} type="button" aria-pressed={players === p.v} onClick={() => setPlayers(players === p.v ? null : p.v)} className="chip">
@@ -65,7 +65,7 @@ export function GamePicker({ games, accent }: { games: Activity[]; accent: strin
           <li key={g.name}>
             <a
               href={`#${g.name.toLowerCase().replace(/[^a-z]+/g, "-")}`}
-              className="flex min-h-12 items-center justify-between gap-3 rounded-2xl px-4 py-3 font-bold text-ink transition-transform hover:-translate-y-0.5"
+              className="flex min-h-12 items-center justify-between gap-3 rounded-2xl px-4 py-3 font-semibold text-ink transition-[filter] hover:brightness-95"
               style={{ background: `color-mix(in oklab, ${accent} 22%, white)` }}
             >
               <span>

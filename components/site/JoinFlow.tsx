@@ -210,7 +210,7 @@ export function JoinFlow({
             {ORDER.map((s, i) => (
               <span
                 key={s}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
+                className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
                   i <= index ? "w-6 bg-sticker" : "w-3 bg-rule"
                 }`}
               />
@@ -451,7 +451,7 @@ function Check({
   children: React.ReactNode;
 }) {
   return (
-    <label className="flex cursor-pointer items-start gap-3 text-[1.05rem] leading-snug font-bold text-ink">
+    <label className="flex cursor-pointer items-start gap-3 text-[1.05rem] leading-snug font-semibold text-ink">
       <input
         type="checkbox"
         checked={checked}

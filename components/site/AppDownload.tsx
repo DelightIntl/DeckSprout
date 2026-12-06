@@ -19,7 +19,7 @@ export function AppDownload({ title = "Get the DeckSprout family app", shot = "/
     return (
       <section className="pattern-stars-night relative flex items-center gap-5 overflow-hidden rounded-[28px] bg-night-guided p-6 text-surface sm:p-8">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold tracking-[0.14em] text-sticker-mid uppercase">{site.appStore ? "Family app" : "Coming soon · Family app"}</p>
+          <p className="text-sm font-semibold text-sticker-mid">{site.appStore ? "Family app" : "Coming soon · Family app"}</p>
           <h2 className="mt-1.5 text-[clamp(1.5rem,3.4vw,2.1rem)] leading-[1.05] font-semibold text-surface">{title}</h2>
           <p className="mt-2 max-w-[44ch] leading-relaxed text-[#eadbcd]">Every guide is in the app too, alongside a hub that learns what your child loves.</p>
           <StoreButtons tone="dark" className="mt-5" placement="download-compact" />
@@ -35,7 +35,7 @@ export function AppDownload({ title = "Get the DeckSprout family app", shot = "/
     <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div className="pattern-stars-night relative overflow-hidden rounded-[32px] bg-night-guided px-6 py-10 text-surface sm:px-10 md:grid md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-10 md:py-12">
         <div>
-          <p className="text-xs font-bold tracking-[0.14em] text-sticker-mid uppercase sm:text-sm">{site.appStore ? "Family app" : "Coming soon · Family app"}</p>
+          <p className="text-sm font-semibold text-sticker-mid">{site.appStore ? "Family app" : "Coming soon · Family app"}</p>
           <h2 className="mt-2 max-w-[18ch] text-[clamp(1.9rem,4.2vw,2.9rem)] leading-[1.02] font-semibold text-surface">{title}</h2>
           <ul className="mt-5 space-y-2.5">
             {POINTS.map((p) => (
@@ -49,7 +49,6 @@ export function AppDownload({ title = "Get the DeckSprout family app", shot = "/
           <p className="mt-4 text-sm text-[#cbb7a4]">For iPhone, iPad and Android. One family account for every child.</p>
         </div>
         <div className="relative mt-10 flex justify-center md:mt-0" aria-hidden="false">
-          <span aria-hidden="true" className="absolute top-[12%] left-1/2 h-[70%] w-[80%] -translate-x-1/2 rounded-full bg-sticker/25 blur-3xl" />
           <Phone src={shot} alt={alt} className="relative w-[58%] max-w-[250px] rotate-[3deg] md:w-[72%]" />
           {/* Sprout hands the phone over. */}
           <Sprout pose="card-reveal" width="31%" className="pointer-events-none absolute bottom-[-2%] left-[2%] max-w-[138px] md:left-[-4%]" />
