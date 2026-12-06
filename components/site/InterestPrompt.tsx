@@ -38,7 +38,8 @@ export function InterestPrompt({ auto = false }: { auto?: boolean }) {
   const [platform, setPlatform] = useState<"ios" | "android" | undefined>(undefined);
   const openedAt = useRef(Date.now());
 
-  const quietPage = pathname.startsWith("/legal");
+  // The ad landing page has its own form; a second prompt on top of it would be noise.
+  const quietPage = pathname.startsWith("/legal") || pathname.startsWith("/early-access");
 
   const show = useCallback(
     (t: PromptTrigger, force = false, appRequest = false, list = false, phone?: "ios" | "android") => {

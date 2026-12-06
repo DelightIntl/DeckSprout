@@ -27,14 +27,14 @@ const PILLARS = [
   {
     who: "For parents",
     line: "A hub that gets to know each child.",
-    items: ["What they love, explained and correctable", "The right first box, and gift ideas within budget", "A monthly hobby budget, wishlists and approximate prices", "Homework, jobs and quests you set, paid in points you price"],
+    items: ["What they love, explained and correctable", "The right first box, and gift ideas within budget", "A budget planner, wishlists with points goals, and approximate prices", "Homework, jobs and quests you set, paid in points you price"],
     bg: "var(--color-room-collector)",
     dot: "var(--color-step-3)",
   },
   {
     who: "For families",
     line: "Everyone plays, parents included.",
-    items: ["A profile for every child, and one for you", "Only a parent switches players, behind your PIN", "Games for the table with the cards you already own", "Points pooled towards one thing you do together"],
+    items: ["A profile for every child, and one for you, with Family", "Only a parent switches players, behind your PIN", "Games for the table with the cards you already own", "Points pooled towards one thing you do together"],
     bg: "var(--color-room-together)",
     dot: "var(--color-step-1)",
   },
@@ -99,8 +99,8 @@ const NEVER = [
   "No child data sold, shared or used to train AI",
 ];
 
-const BASIC = ["Card scanning and binders", "A profile for every child, and for you", "The Parent hub and “Where do we start?”", "Parent controls and family rules", "Every guide, including safety and trading"];
-const FAMILY = ["Everything in the Parent App", "Set completion for every child", "Weekly quest board: homework, jobs and off-screen challenges", "Full card explanations", "Gift finder, store visits and release planning", "Collection-aware suggestions", "Every family activity"];
+const BASIC = ["The Parent hub and “Where do we start?”", "The parent handbook and every guide, including safety and trading", "Ask DeckSprout: explain a card, check a trade", "The budget planner", "Parent controls and family rules"];
+const FAMILY = ["Everything in the free Parent hub", "Up to five profiles, children or adults", "Binders, scanning and set completion for each", "Wishlists with points goals and progress", "Weekly quest board: homework, jobs and off-screen challenges", "The Collector Academy", "Collection-aware suggestions and every family activity"];
 
 function Tick({ color = "var(--color-step-4)" }: { color?: string }) {
   return (
@@ -260,13 +260,13 @@ export default function AppPage() {
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
           <h2 className="text-center text-[clamp(2rem,4.6vw,3.1rem)] leading-[1] font-semibold">One plan for the whole family</h2>
           <p className="mx-auto mt-4 max-w-[50ch] text-center text-[1.05rem] leading-relaxed text-ink-soft">
-            Every child is included. Child safety, parent controls and trading guidance are included, always.
+            The parent hub is free. Profiles for your children come with Family, every child for one price. Child safety, parent controls and trading guidance are always free.
           </p>
           <div className="mx-auto mt-8 grid max-w-4xl gap-4 md:grid-cols-2">
             <div className="flex flex-col rounded-[24px] bg-surface p-6 ring-1 ring-rule sm:p-7">
-              <span className="text-lg font-semibold wd-condensed">Parent App</span>
+              <span className="text-lg font-semibold wd-condensed">Parent hub</span>
               <span className="mt-1 text-[2.4rem] leading-none font-semibold wd-condensed">$0</span>
-              <span className="mt-1 text-sm text-ink-muted">Genuinely useful on its own</span>
+              <span className="mt-1 text-sm text-ink-muted">For every parent, always</span>
               <ul className="mt-5 space-y-2">
                 {BASIC.map((f) => (
                   <li key={f} className="flex gap-2 leading-snug">
